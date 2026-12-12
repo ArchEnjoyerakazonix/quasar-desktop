@@ -1,0 +1,880 @@
+{
+    "version": 1,
+    "categories": [
+        {
+            "id": "home",
+            "title": "Home",
+            "icon": "home",
+            "component": "HomePage",
+            "phase": "P2"
+        },
+        {
+            "id": "system",
+            "title": "System",
+            "icon": "system",
+            "pages": [
+                {
+                    "id": "display",
+                    "title": "Display",
+                    "subtitle": "Monitors, resolution, scale, night light",
+                    "icon": "monitor",
+                    "component": "DisplaysPage",
+                    "keywords": [
+                        "monitor",
+                        "resolution",
+                        "vrr",
+                        "hidpi"
+                    ],
+                    "settings": [
+                        "system.display"
+                    ]
+                },
+                {
+                    "id": "sound",
+                    "title": "Sound",
+                    "subtitle": "Output, input, per-app volume",
+                    "icon": "volume-2",
+                    "component": "SoundPage",
+                    "keywords": [
+                        "audio",
+                        "pipewire",
+                        "volume"
+                    ],
+                    "settings": [
+                        "system.sound"
+                    ]
+                },
+                {
+                    "id": "notifications",
+                    "title": "Notifications",
+                    "subtitle": "Popups, do not disturb, history",
+                    "icon": "bell",
+                    "component": "NotificationsPage",
+                    "keywords": [
+                        "dnd",
+                        "focus",
+                        "toast"
+                    ],
+                    "settings": [
+                        "desktop.notifications"
+                    ]
+                },
+                {
+                    "id": "power",
+                    "title": "Power & session",
+                    "subtitle": "Profiles, idle timers, lid actions",
+                    "icon": "zap",
+                    "component": "PowerPage",
+                    "keywords": [
+                        "battery",
+                        "suspend",
+                        "hypridle"
+                    ],
+                    "settings": [
+                        "system.power"
+                    ]
+                },
+                {
+                    "id": "power/battery-health",
+                    "title": "Battery health & diagnostics",
+                    "subtitle": "Capacity, cycle count, live telemetry & limits",
+                    "icon": "heart-pulse",
+                    "component": "BatteryHealthPage",
+                    "keywords": [
+                        "battery",
+                        "health",
+                        "capacity",
+                        "cycles",
+                        "asusctl"
+                    ]
+                },
+                {
+                    "id": "power/recommendations",
+                    "title": "Recommendations & battery care",
+                    "subtitle": "Longevity tips, charging habits & FAQ",
+                    "icon": "sparkles",
+                    "component": "BatteryRecommendationsPage",
+                    "keywords": [
+                        "battery",
+                        "recommendations",
+                        "care",
+                        "faq",
+                        "lifespan"
+                    ]
+                },
+                {
+                    "id": "storage",
+                    "title": "Storage",
+                    "subtitle": "Disks, cache, cleanup",
+                    "icon": "hard-drive",
+                    "component": "StoragePage"
+                },
+                {
+                    "id": "storage/apps",
+                    "title": "Packages by size",
+                    "subtitle": "What each installed package occupies on disk",
+                    "icon": "boxes",
+                    "component": "StorageAppsPage",
+                    "keywords": [
+                        "packages",
+                        "pacman",
+                        "flatpak",
+                        "size",
+                        "uninstall",
+                        "disk"
+                    ]
+                },
+                {
+                    "id": "storage/temp",
+                    "title": "Temporary files",
+                    "subtitle": "Pacman package cache, logs, thumbnails & trash",
+                    "icon": "trash-2",
+                    "component": "StorageTempPage",
+                    "keywords": [
+                        "temp",
+                        "cache",
+                        "clean",
+                        "paccache",
+                        "trash",
+                        "logs"
+                    ]
+                },
+                {
+                    "id": "storage/cleanup",
+                    "title": "Cleanup recommendations",
+                    "subtitle": "Orphaned packages, large files & unused assets",
+                    "icon": "sparkles",
+                    "component": "StorageCleanupPage",
+                    "keywords": [
+                        "recommendations",
+                        "cleanup",
+                        "orphans",
+                        "large files"
+                    ]
+                },
+                {
+                    "id": "storage/disks",
+                    "title": "Disks & partitions",
+                    "subtitle": "Drives, partitions, mounting and what needs root",
+                    "icon": "disc",
+                    "component": "StorageDisksPage",
+                    "keywords": [
+                        "disks",
+                        "volumes",
+                        "partitions",
+                        "mount",
+                        "unmount",
+                        "nvme",
+                        "ssd",
+                        "smart",
+                        "udisks",
+                        "gparted",
+                        "format"
+                    ]
+                },
+                {
+                    "id": "storage/sense",
+                    "title": "Storage Sense",
+                    "subtitle": "Automatic background cleanup and space management",
+                    "icon": "gauge",
+                    "component": "StorageSensePage",
+                    "keywords": [
+                        "sense",
+                        "automatic",
+                        "schedule",
+                        "cleanup"
+                    ],
+                    "settings": [
+                        "system.storage"
+                    ]
+                },
+                {
+                    "id": "datetime",
+                    "title": "Date & language",
+                    "subtitle": "Time zone, formats, locale",
+                    "icon": "calendar",
+                    "component": "DateTimePage"
+                },
+                {
+                    "id": "about",
+                    "title": "About",
+                    "subtitle": "Device, kernel, Quasar build",
+                    "icon": "info",
+                    "component": "AboutPage",
+                    "settings": [
+                        "appearance.controlCenter"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "personalization",
+            "title": "Personalization",
+            "icon": "personalization",
+            "pages": [
+                {
+                    "id": "themes",
+                    "title": "Themes",
+                    "subtitle": "Bundles, light / dark, schedule",
+                    "icon": "palette",
+                    "component": "ThemesPage",
+                    "phase": "P4",
+                    "settings": [
+                        "appearance.theme",
+                        "appearance.density"
+                    ]
+                },
+                {
+                    "id": "wallpaper",
+                    "title": "Wallpaper",
+                    "subtitle": "Gallery, slideshow, per-monitor",
+                    "icon": "image",
+                    "keywords": [
+                        "background",
+                        "swww",
+                        "slideshow"
+                    ],
+                    "component": "WallpaperPage",
+                    "phase": "P4",
+                    "settings": [
+                        "desktop.wallpaper"
+                    ]
+                },
+                {
+                    "id": "wallpaper-hub",
+                    "title": "Wallpaper Hub",
+                    "subtitle": "Which picker Super+W opens",
+                    "icon": "layers",
+                    "component": "WallpaperHubPage",
+                    "keywords": [
+                        "picker",
+                        "switcher",
+                        "quickswitcher",
+                        "qml",
+                        "super+w",
+                        "hub"
+                    ],
+                    "settings": [
+                        "desktop.wallpaperHub"
+                    ]
+                },
+                {
+                    "id": "colors",
+                    "title": "Colors & accent",
+                    "subtitle": "Dynamic color from wallpaper, contrast",
+                    "icon": "sparkles",
+                    "component": "ColorsPage",
+                    "keywords": [
+                        "accent",
+                        "matugen",
+                        "palette"
+                    ],
+                    "settings": [
+                        "appearance.accentColor",
+                        "appearance.accentSource",
+                        "appearance.colorScheme",
+                        "appearance.colorizeBorders",
+                        "appearance.colorizeShell",
+                        "windowManager.borderColorActive",
+                        "windowManager.borderColorInactive"
+                    ]
+                },
+                {
+                    "id": "fonts",
+                    "title": "Fonts",
+                    "subtitle": "UI, monospace, size and scaling",
+                    "icon": "type",
+                    "component": "FontsPage",
+                    "settings": [
+                        "appearance.font",
+                        "appearance.fontFamily",
+                        "appearance.fontSize",
+                        "appearance.monospaceFont",
+                        "appearance.fontHinting",
+                        "appearance.fontAntialiasing",
+                        "appearance.fontSubpixel"
+                    ]
+                },
+                {
+                    "id": "cursors",
+                    "title": "Icons & cursors",
+                    "subtitle": "Icon theme, cursor theme and size",
+                    "icon": "mouse-pointer",
+                    "component": "CursorsPage",
+                    "settings": [
+                        "appearance.iconTheme",
+                        "appearance.cursorTheme",
+                        "appearance.cursorSize",
+                        "appearance.cursorShape",
+                        "appearance.cursorFillColor",
+                        "appearance.cursorOutlineColor",
+                        "appearance.presetCursorTheme"
+                    ]
+                },
+                {
+                    "id": "osd",
+                    "title": "Notifications & OSD",
+                    "subtitle": "Banner corner, volume and brightness badges",
+                    "icon": "notifications",
+                    "component": "OsdPage",
+                    "keywords": [
+                        "osd",
+                        "banner",
+                        "toast",
+                        "popup",
+                        "volume"
+                    ],
+                    "settings": [
+                        "desktop.osd"
+                    ]
+                },
+                {
+                    "id": "taskbar",
+                    "title": "Taskbar",
+                    "subtitle": "Position, appearance, widgets and dock",
+                    "icon": "layout-panel-top",
+                    "component": "TaskbarPage",
+                    "keywords": [
+                        "bar",
+                        "panel",
+                        "sidebar",
+                        "dock",
+                        "taskbar",
+                        "widgets"
+                    ]
+                },
+                {
+                    "id": "taskbar/layout",
+                    "title": "Position & behaviour",
+                    "subtitle": "Screen edge, autohide and bar thickness",
+                    "icon": "layout-panel-top",
+                    "component": "TaskbarLayoutPage",
+                    "keywords": [
+                        "position",
+                        "autohide",
+                        "edge",
+                        "height"
+                    ],
+                    "settings": [
+                        "appearance.sidebar.position",
+                        "appearance.sidebar.autohide",
+                        "appearance.sidebar.height"
+                    ]
+                },
+                {
+                    "id": "taskbar/appearance",
+                    "title": "Taskbar appearance",
+                    "subtitle": "Background, colours, transparency and shape",
+                    "icon": "palette",
+                    "component": "TaskbarAppearancePage",
+                    "keywords": [
+                        "colour",
+                        "color",
+                        "opacity",
+                        "glass",
+                        "radius",
+                        "border"
+                    ],
+                    "settings": [
+                        "appearance.sidebar.colorMode",
+                        "appearance.sidebar.customColor",
+                        "appearance.sidebar.widgetColor",
+                        "appearance.sidebar.widgetColorMode",
+                        "appearance.sidebar.perWidgetColors",
+                        "appearance.sidebar.widgetFrames",
+                        "appearance.sidebar.widgetRadius",
+                        "appearance.sidebar.textColor",
+                        "appearance.sidebar.textColorMode",
+                        "appearance.sidebar.opacity",
+                        "appearance.sidebar.blur",
+                        "appearance.sidebar.border",
+                        "appearance.sidebar.backgroundMode",
+                        "appearance.sidebar.showDividers",
+                        "appearance.sidebar.showWindowContent",
+                        "appearance.sidebar.windowTitleWidth",
+                        "appearance.sidebar.iconSize",
+                        "appearance.sidebar.iconStyle",
+                        "appearance.sidebar.dockRoundIcons"
+                    ]
+                },
+                {
+                    "id": "taskbar/widgets",
+                    "title": "Widgets & modules",
+                    "subtitle": "Blocks shown on the bar and the sensors they report",
+                    "icon": "layout-grid",
+                    "component": "TaskbarWidgetsPage",
+                    "keywords": [
+                        "modules",
+                        "workspaces",
+                        "clock",
+                        "telemetry",
+                        "media"
+                    ],
+                    "settings": [
+                        "appearance.sidebar.modules",
+                        "appearance.sidebar.telemetryModules",
+                        "appearance.sidebar.workspacesCount"
+                    ]
+                },
+                {
+                    "id": "taskbar/dock",
+                    "title": "Dock & applications",
+                    "subtitle": "Task view, running apps and pinned apps",
+                    "icon": "apps",
+                    "component": "TaskbarDockPage",
+                    "keywords": [
+                        "dock",
+                        "pinned",
+                        "running",
+                        "task view"
+                    ],
+                    "settings": [
+                        "appearance.sidebar.pinnedApps",
+                        "appearance.sidebar.showPinnedApps",
+                        "appearance.sidebar.showRunningApps",
+                        "appearance.sidebar.showTaskView"
+                    ]
+                },
+                {
+                    "id": "effects",
+                    "title": "Effects & animations",
+                    "subtitle": "Blur, rounding, shadows, motion speed",
+                    "icon": "wand-2",
+                    "component": "EffectsPage",
+                    "keywords": [
+                        "blur",
+                        "opacity",
+                        "animation"
+                    ],
+                    "settings": [
+                        "appearance.effects",
+                        "appearance.cornerRadius",
+                        "windowManager.animations"
+                    ]
+                },
+                {
+                    "id": "lockscreen",
+                    "title": "Lock screen",
+                    "subtitle": "Backdrop, clock, greeting, widgets and idle locking",
+                    "icon": "lock",
+                    "component": "LockScreenPage",
+                    "settings": [
+                        "lockscreen"
+                    ],
+                    "keywords": [
+                        "lock",
+                        "lockscreen",
+                        "hyprlock",
+                        "idle",
+                        "password",
+                        "screensaver",
+                        "blur"
+                    ]
+                },
+                {
+                    "id": "ai",
+                    "title": "AI",
+                    "subtitle": "Agents, commands and the assistant panel",
+                    "icon": "bot",
+                    "component": "AiPage",
+                    "keywords": [
+                        "ai",
+                        "agent",
+                        "assistant",
+                        "claude",
+                        "codex",
+                        "hermes",
+                        "antigravity",
+                        "chat"
+                    ],
+                    "settings": [
+                        "ai.mode"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "desktop",
+            "title": "Desktop & windows",
+            "icon": "desktop",
+            "pages": [
+                {
+                    "id": "workspaces",
+                    "title": "Workspaces",
+                    "subtitle": "Dynamic or fixed, per-monitor binding",
+                    "icon": "layout",
+                    "component": "WorkspacesPage",
+                    "settings": [
+                        "desktop.workspaces"
+                    ]
+                },
+                {
+                    "id": "tiling",
+                    "title": "Tiling & layout",
+                    "subtitle": "Layout engine, gaps, borders, focus",
+                    "icon": "columns",
+                    "component": "TilingPage",
+                    "keywords": [
+                        "dwindle",
+                        "master",
+                        "gaps"
+                    ],
+                    "settings": [
+                        "windowManager.gapsIn",
+                        "windowManager.gapsOut",
+                        "windowManager.borderSize",
+                        "windowManager.layout",
+                        "windowManager.tiling",
+                        "windowManager.focusFollowsMouse"
+                    ]
+                },
+                {
+                    "id": "switcher",
+                    "title": "Window Switcher",
+                    "subtitle": "Style, behavior and preview",
+                    "icon": "copy",
+                    "component": "WindowSwitcherPage",
+                    "phase": "P2",
+                    "keywords": [
+                        "alt-tab",
+                        "alt tab",
+                        "task switcher",
+                        "isometric",
+                        "windows",
+                        "grid"
+                    ],
+                    "settings": [
+                        "windowManager.switcher"
+                    ]
+                },
+                {
+                    "id": "rules",
+                    "title": "Window rules",
+                    "subtitle": "Match windows and force behavior",
+                    "icon": "split",
+                    "component": "WindowRulesPage",
+                    "settings": [
+                        "desktop.rules"
+                    ]
+                },
+                {
+                    "id": "gestures",
+                    "title": "Gestures",
+                    "subtitle": "Touchpad swipes and workspace motion",
+                    "icon": "hand",
+                    "component": "GesturesPage",
+                    "settings": [
+                        "desktop.gestures"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "devices",
+            "title": "Bluetooth & devices",
+            "icon": "bluetooth",
+            "pages": [
+                {
+                    "id": "bluetooth",
+                    "title": "Bluetooth",
+                    "subtitle": "Pair, connect, codecs",
+                    "icon": "bluetooth",
+                    "component": "BluetoothPage"
+                },
+                {
+                    "id": "mouse",
+                    "title": "Mouse",
+                    "subtitle": "Speed, acceleration, scrolling",
+                    "icon": "mouse",
+                    "component": "MousePage",
+                    "settings": [
+                        "input.mouse"
+                    ]
+                },
+                {
+                    "id": "touchpad",
+                    "title": "Touchpad",
+                    "subtitle": "Tap to click, natural scroll",
+                    "icon": "tablet-smartphone",
+                    "component": "TouchpadPage",
+                    "settings": [
+                        "input.touchpad"
+                    ]
+                },
+                {
+                    "id": "printers",
+                    "title": "Printers & scanners",
+                    "subtitle": "CUPS devices",
+                    "icon": "printer",
+                    "component": "PrintersPage"
+                },
+                {
+                    "id": "removable",
+                    "title": "Removable media",
+                    "subtitle": "Automount and default actions",
+                    "icon": "usb",
+                    "component": "RemovableMediaPage",
+                    "settings": [
+                        "system.removableMedia"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "network",
+            "title": "Network & internet",
+            "icon": "globe",
+            "pages": [
+                {
+                    "id": "wifi",
+                    "title": "Wi-Fi",
+                    "subtitle": "Networks, saved connections",
+                    "icon": "wifi",
+                    "component": "WifiPage"
+                },
+                {
+                    "id": "wired",
+                    "title": "Wired",
+                    "subtitle": "Ethernet profiles",
+                    "icon": "cable",
+                    "component": "WiredPage"
+                },
+                {
+                    "id": "vpn",
+                    "title": "VPN",
+                    "subtitle": "WireGuard and OpenVPN",
+                    "icon": "shield",
+                    "component": "VpnPage"
+                },
+                {
+                    "id": "proxy",
+                    "title": "Proxy & DNS",
+                    "subtitle": "System proxy, DoH resolvers",
+                    "icon": "server",
+                    "component": "ProxyDnsPage"
+                },
+                {
+                    "id": "firewall",
+                    "title": "Firewall",
+                    "subtitle": "Zones and open ports",
+                    "icon": "flame",
+                    "component": "FirewallPage"
+                }
+            ]
+        },
+        {
+            "id": "input",
+            "title": "Keyboard & input",
+            "icon": "keyboard",
+            "pages": [
+                {
+                    "id": "layouts",
+                    "title": "Layouts & typing",
+                    "subtitle": "Layouts, switch key, repeat rate",
+                    "icon": "languages",
+                    "component": "LayoutsPage",
+                    "settings": [
+                        "input.keyboard"
+                    ]
+                },
+                {
+                    "id": "shortcuts",
+                    "title": "Shortcuts",
+                    "subtitle": "Keybinds and conflicts",
+                    "icon": "command",
+                    "component": "ShortcutsPage",
+                    "keywords": [
+                        "keybind",
+                        "hotkey",
+                        "bind"
+                    ],
+                    "settings": [
+                        "input.shortcuts"
+                    ]
+                },
+                {
+                    "id": "ime",
+                    "title": "Input methods",
+                    "subtitle": "fcitx5 / ibus integration",
+                    "icon": "keyboard",
+                    "component": "ImePage"
+                },
+                {
+                    "id": "tablet",
+                    "title": "Tablet",
+                    "subtitle": "Stylus mapping and pressure",
+                    "icon": "pen-tool",
+                    "component": "TabletPage"
+                }
+            ]
+        },
+        {
+            "id": "games",
+            "title": "Games",
+            "icon": "gamepad",
+            "pages": [
+                {
+                    "id": "tools",
+                    "title": "Game mode & launch",
+                    "subtitle": "GameMode, gamescope, MangoHud, Steam and Proton",
+                    "icon": "gamepad",
+                    "component": "GamesPage",
+                    "keywords": [
+                        "games",
+                        "gaming",
+                        "steam",
+                        "proton",
+                        "gamemode",
+                        "gamescope",
+                        "mangohud",
+                        "fps",
+                        "launch options",
+                        "protontricks",
+                        "lutris"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "apps",
+            "title": "Apps",
+            "icon": "layout-grid",
+            "pages": [
+                {
+                    "id": "defaults",
+                    "title": "Default apps",
+                    "subtitle": "Browser, terminal, file manager",
+                    "icon": "layout-grid",
+                    "component": "DefaultAppsPage",
+                    "settings": [
+                        "apps.defaults"
+                    ]
+                },
+                {
+                    "id": "installed",
+                    "title": "Installed apps",
+                    "subtitle": "Applications with a launcher entry",
+                    "icon": "package",
+                    "component": "InstalledAppsPage",
+                    "keywords": [
+                        "apps",
+                        "applications",
+                        "launcher",
+                        "desktop entry"
+                    ]
+                },
+                {
+                    "id": "startup",
+                    "title": "Startup",
+                    "subtitle": "Autostart entries",
+                    "icon": "rocket",
+                    "component": "StartupAppsPage",
+                    "settings": [
+                        "apps.autostart"
+                    ]
+                },
+                {
+                    "id": "permissions",
+                    "title": "Portal & app access",
+                    "subtitle": "Screen share, clipboard, files",
+                    "icon": "key",
+                    "component": "PortalPermissionsPage"
+                }
+            ]
+        },
+        {
+            "id": "accounts",
+            "title": "Accounts & privacy",
+            "icon": "user",
+            "pages": [
+                {
+                    "id": "profile",
+                    "title": "Profile",
+                    "subtitle": "Avatar and display name",
+                    "icon": "user",
+                    "component": "ProfilePage"
+                },
+                {
+                    "id": "session",
+                    "title": "Session & login",
+                    "subtitle": "Login target, restore, greeter",
+                    "icon": "power",
+                    "component": "SessionAutostartPage"
+                },
+                {
+                    "id": "users",
+                    "title": "Users",
+                    "subtitle": "User accounts, passwords & authentication",
+                    "icon": "users",
+                    "component": "UsersPage",
+                    "keywords": [
+                        "user",
+                        "account",
+                        "password",
+                        "fingerprint",
+                        "admin",
+                        "sudo"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "accessibility",
+            "title": "Accessibility",
+            "icon": "accessibility",
+            "pages": [],
+            "component": "AccessibilityPage",
+            "settings": [
+                "accessibility",
+                "appearance.contrast",
+                "appearance.reduceMotion",
+                "appearance.reduceTransparency"
+            ]
+        },
+        {
+            "id": "advanced",
+            "title": "Advanced",
+            "icon": "advanced",
+            "pages": [
+                {
+                    "id": "json",
+                    "title": "settings.json",
+                    "subtitle": "Raw editor with schema validation",
+                    "icon": "file-code",
+                    "component": "RawJsonEditorPage"
+                },
+                {
+                    "id": "profiles",
+                    "title": "Profiles",
+                    "subtitle": "Export, import, switch",
+                    "icon": "layers",
+                    "component": "ProfilesPage"
+                },
+                {
+                    "id": "dbus",
+                    "title": "D-Bus monitor",
+                    "subtitle": "Watch and emit settings signals",
+                    "icon": "terminal",
+                    "component": "DbusMonitorPage"
+                },
+                {
+                    "id": "flags",
+                    "title": "Feature flags",
+                    "subtitle": "Experimental toggles",
+                    "icon": "flag",
+                    "component": "FeatureFlagsPage",
+                    "settings": [
+                        "advanced"
+                    ]
+                },
+                {
+                    "id": "reset",
+                    "title": "Reset",
+                    "subtitle": "Restore defaults per section",
+                    "icon": "rotate-ccw",
+                    "component": "ResetPage"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+{"type": "system", "subtype": "hook_started"}
+{"type": "rate_limit_event"}
+{"type": "system", "subtype": "init", "cwd": "/home/example", "session_id": "00000000-0000-4000-8000-000000000000", "slash_commands": ["help"]}
+{"type": "assistant", "message": {"content": [{"type": "text", "text": "ok"}]}}
+{"type": "result", "subtype": "success", "result": "ok"}

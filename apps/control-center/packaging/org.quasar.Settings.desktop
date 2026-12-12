@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=Control Center
+Comment=Configure the Quasar desktop
+Exec=quasar-control-center %u
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;Qt;
+Keywords=settings;preferences;control center;wallpaper;switcher;hyprland;quickshell;
+StartupNotify=true
+StartupWMClass=quasar-control-center
+MimeType=x-scheme-handler/quasar-settings;
+X-GNOME-SingleWindow=true

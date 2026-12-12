@@ -1,0 +1,43 @@
+{
+  "adapter": {
+    "name": "hci0",
+    "alias": "archlinux-desktop",
+    "powered": true,
+    "discoverable": false,
+    "discovering": false
+  },
+  "devices": [
+    {
+      "mac": "38:18:4C:AA:BB:CC",
+      "alias": "Sony WH-1000XM4",
+      "icon": "audio-headphones",
+      "paired": true,
+      "connected": true,
+      "battery_percentage": 80
+    },
+    {
+      "mac": "DC:2C:26:11:22:33",
+      "alias": "Keychron K2 Keyboard",
+      "icon": "input-keyboard",
+      "paired": true,
+      "connected": false,
+      "battery_percentage": null
+    },
+    {
+      "mac": "F4:4E:FC:44:55:66",
+      "alias": "MX Master 3S Mouse",
+      "icon": "input-mouse",
+      "paired": true,
+      "connected": true,
+      "battery_percentage": 95
+    },
+    {
+      "mac": "AA:BB:CC:00:11:22",
+      "alias": "Unknown BLE Sensor",
+      "icon": "dialog-question",
+      "paired": false,
+      "connected": false,
+      "battery_percentage": null
+    }
+  ]
+}

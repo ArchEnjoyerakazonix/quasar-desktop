@@ -1,0 +1,3 @@
+module notifications
+Notifications 1.0 Notifications.qml
+NotificationView 1.0 NotificationView.qml

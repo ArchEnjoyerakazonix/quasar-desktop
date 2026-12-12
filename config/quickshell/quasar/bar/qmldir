@@ -1,0 +1,27 @@
+module bar
+StatusBar 1.0 StatusBar.qml
+WorkspacesWidget 1.0 WorkspacesWidget.qml
+ClockWidget 1.0 ClockWidget.qml
+SystemTrayWidget 1.0 SystemTrayWidget.qml
+QuickSettingsToggle 1.0 QuickSettingsToggle.qml
+HermesTrigger 1.0 HermesTrigger.qml
+BatteryWidget 1.0 BatteryWidget.qml
+VolumeWidget 1.0 VolumeWidget.qml
+NetworkWidget 1.0 NetworkWidget.qml
+ControlCenterWidget 1.0 ControlCenterWidget.qml
+FilesMenu 1.0 FilesMenu.qml
+WindowMenu 1.0 WindowMenu.qml
+ShortcutsMenu 1.0 ShortcutsMenu.qml
+LanguageWidget 1.0 LanguageWidget.qml
+InfoMenu 1.0 InfoMenu.qml
+TasksMenu 1.0 TasksMenu.qml
+AudioMenu 1.0 AudioMenu.qml
+AmbientMenu 1.0 AmbientMenu.qml
+CompanionMenu 1.0 CompanionMenu.qml
+BarIsland 1.0 BarIsland.qml
+MediaPill 1.0 MediaPill.qml
+CalendarView 1.0 CalendarView.qml
+
+
+MangoBar 1.0 QuasarBar.qml
+QuasarBar 1.0 QuasarBar.qml

@@ -1,0 +1,76 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+  <!--
+    Quasar Control Center IPC contract.
+
+    Bus name : org.quasar.Settings   (session bus, owned by the running app)
+    Object   : /org/quasar/Settings
+
+    Clients (Quickshell, the Hyprland reload helper, scripts) should watch
+    SettingsChanged and hot-reload only the section they care about. One user
+    gesture produces exactly one signal because writes are debounced 400 ms.
+  -->
+  <interface name="org.quasar.Settings1">
+
+    <property name="Revision" type="t" access="read"/>
+    <property name="SchemaVersion" type="u" access="read"/>
+
+    <!-- Flattened effective tree: { "windowManager.switcher.style": <"ribbon">, ... } -->
+    <method name="GetAll">
+      <arg name="settings" type="a{sv}" direction="out"/>
+    </method>
+
+    <method name="Get">
+      <arg name="path" type="s" direction="in"/>
+      <arg name="value" type="v" direction="out"/>
+    </method>
+
+    <!-- Returns false when the key is unknown or the value fails validation. -->
+    <method name="Set">
+      <arg name="path" type="s" direction="in"/>
+      <arg name="value" type="v" direction="in"/>
+      <arg name="accepted" type="b" direction="out"/>
+    </method>
+
+    <!-- All-or-nothing multi-key write. -->
+    <method name="SetMany">
+      <arg name="patch" type="a{sv}" direction="in"/>
+      <arg name="accepted" type="b" direction="out"/>
+    </method>
+
+    <!-- Drops the user override for a key or a whole section. -->
+    <method name="Reset">
+      <arg name="path" type="s" direction="in"/>
+      <arg name="accepted" type="b" direction="out"/>
+    </method>
+
+    <!-- Single instance: raise the window, optionally follow a deep link
+         such as quasar-settings://desktop/switcher?highlight=style -->
+    <method name="Activate">
+      <arg name="deepLink" type="s" direction="in"/>
+    </method>
+
+    <method name="Ping">
+      <arg name="identity" type="s" direction="out"/>
+    </method>
+
+    <!-- section is the deepest common prefix of the patch, or "*" after an
+         external edit of settings.json. -->
+    <signal name="SettingsChanged">
+      <arg name="section" type="s"/>
+      <arg name="patch" type="a{sv}"/>
+      <arg name="revision" type="t"/>
+      <arg name="origin" type="s"/>
+    </signal>
+
+    <signal name="ThemeApplied">
+      <arg name="themeId" type="s"/>
+    </signal>
+
+    <signal name="ReloadRequested">
+      <arg name="target" type="s"/>
+    </signal>
+
+  </interface>
+</node>

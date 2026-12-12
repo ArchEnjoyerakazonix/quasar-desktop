@@ -1,0 +1,3 @@
+Upstream: https://github.com/GhostNaN/mpvpaper
+Commit: fc5ed285d657c31fbd063b854884ea00e72d2d51
+License: GPL-3.0; see LICENSE in this directory.

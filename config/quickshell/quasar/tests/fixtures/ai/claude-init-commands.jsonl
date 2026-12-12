@@ -1,0 +1,1 @@
+{"cwd": "/home/user", "model": "claude-opus-5", "permissionMode": "default", "session_id": "00000000-0000-0000-0000-000000000000", "slash_commands": ["design", "design-sync", "dataviz", "update-config", "verify", "debug", "code-review", "simplify", "batch", "fewer-permission-prompts", "doctor", "loop"], "subtype": "init", "type": "system"}

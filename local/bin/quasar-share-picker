@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Opt-in GTK source picker for xdg-desktop-portal-hyprland 1.5."""
+import os
+import re
+import subprocess
+import sys
+
+
+def outputs(value):
+    data = value.encode('utf-8')
+    found = []
+    while data:
+        length, sep, rest = data.partition(b':')
+        if not sep or not length.isdigit():
+            break
+        size = int(length)
+        if size > len(rest):
+            break
+        name, rest = rest[:size], rest[size:]
+        if not rest.startswith(b':') or b';' not in rest:
+            break
+        fields, data = rest[1:].split(b';', 1)
+        try:
+            decoded = name.decode('utf-8')
+            geometry = [int(x) for x in fields.split(b':')]
+            if len(geometry) == 4 and geometry[2] > 0 and geometry[3] > 0 and not any(ord(c) < 32 for c in decoded):
+                found.append(decoded)
+        except (ValueError, UnicodeDecodeError):
+            break
+    return found
+
+
+def windows(value):
+    found = []
+    pattern = re.compile(r'(\d+)\[HC>\](.*?)\[HT>\](.*?)\[HE>\](.*?)\[HA>\]', re.S)
+    for match in pattern.finditer(value):
+        ident, cls, title, _ = match.groups()
+        if int(ident) <= 0xffffffff:
+            label = ' '.join((title or cls or 'Window').split())[:160]
+            found.append((ident, label))
+    return found
+
+
+def workspaces(value):
+    data = value.encode('utf-8')
+    found = []
+    try:
+        while data:
+            ident, data = data.split(b'[HN>]', 1)
+            length, data = data.split(b':', 1)
+            if not ident.isdigit() or not length.isdigit():
+                break
+            size = int(length)
+            name, data = data[:size], data[size:]
+            if len(name) != size or not data.startswith(b'[HM>]'):
+                break
+            count, data = data[len(b'[HM>]'):].split(b':', 1)
+            if not count.isdigit() or int(count) > 128:
+                break
+            for _ in range(int(count)):
+                outlen, data = data.split(b':', 1)
+                if not outlen.isdigit() or int(outlen) > len(data):
+                    return found
+                data = data[int(outlen):]
+            if not data.startswith(b'[HE>]'):
+                break
+            data = data[len(b'[HE>]'):]
+            if int(ident) > 0:
+                found.append((ident.decode(), ' '.join(name.decode('utf-8').split())[:160]))
+    except (ValueError, UnicodeDecodeError):
+        pass
+    return found
+
+
+def main():
+    screens = outputs(os.environ.get('XDPH_OUTPUT_SHARING_LIST', ''))
+    choices = [('screen:' + name, 'Screen: ' + name) for name in screens]
+    choices += [('window:' + ident, 'Window: ' + label) for ident, label in windows(os.environ.get('XDPH_WINDOW_SHARING_LIST', ''))]
+    choices += [('workspace-id:' + ident, 'Workspace: ' + label) for ident, label in workspaces(os.environ.get('XDPH_WORKSPACE_SHARING_LIST_V3', ''))]
+    if screens:
+        choices.append(('region', 'Select a region'))
+    if not choices:
+        return 1
+    args = ['zenity', '--list', '--title=Share your screen',
+            '--text=Choose carefully: the application may have requested a narrower source.',
+            '--width=620', '--height=440', '--column=ID', '--column=Source', '--hide-column=1', '--print-column=1']
+    try:
+        result = subprocess.run(args + [x for pair in choices for x in pair], text=True, capture_output=True, check=False)
+        selected = result.stdout.strip()
+        if result.returncode or selected not in {x[0] for x in choices}:
+            return 1
+        if selected == 'region':
+            region = subprocess.run(['slurp', '-f', '%o %X %Y %W %H'], text=True, capture_output=True, check=False)
+            fields = region.stdout.strip().rsplit(' ', 4)
+            if region.returncode or len(fields) != 5 or fields[0] not in screens:
+                return 1
+            x, y, width, height = (int(i) for i in fields[1:])
+            if x < 0 or y < 0 or width <= 0 or height <= 0:
+                return 1
+            selected = f'region:{fields[0]}@{x},{y},{width},{height}'
+        print('[SELECTION]/' + selected)
+        return 0
+    except (OSError, ValueError):
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

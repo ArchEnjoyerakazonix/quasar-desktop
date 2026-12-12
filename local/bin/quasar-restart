@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Перезапуск оболочки quasar ровно в одну копию.
+#
+# Прежняя клавиша делала `killall qs quickshell; qs -c quasar &`. Quickshell
+# на SIGTERM не всегда выходит, и старая копия оставалась жить рядом с новой:
+# два бара, два дока, две шторки друг над другом.
+#
+# Поэтому: вежливо просим, ждём до двух секунд, недобитых снимаем SIGKILL и
+# только потом поднимаем одну новую копию.
+#
+# Два перезапуска подряд (клавиша плюс чей-то вызов из терминала) тоже давали
+# две копии: каждый гасил старую и поднимал свою. Теперь запуски идут по
+# очереди под замком, и тот, кто дождался своей очереди меньше чем через три
+# секунды после чужого перезапуска, ничего не делает.
+
+lock="${XDG_RUNTIME_DIR:-/tmp}/quasar-restart.lock"
+stamp="${XDG_RUNTIME_DIR:-/tmp}/quasar-restart.stamp"
+
+exec 9>"$lock"
+flock -w 10 9 || exit 1
+
+now=$(date +%s)
+last=$(cat "$stamp" 2>/dev/null || echo 0)
+if [ $((now - last)) -lt 3 ] && pgrep -x qs >/dev/null; then
+    exit 0
+fi
+
+pids() { pgrep -x quickshell; pgrep -x qs; }
+
+pkill -x ydotool 2>/dev/null
+kill $(pids) 2>/dev/null
+
+for _ in $(seq 20); do
+    [ -z "$(pids)" ] && break
+    sleep 0.1
+done
+
+left="$(pids)"
+[ -n "$left" ] && kill -9 $left 2>/dev/null
+sleep 0.2
+
+# Замок не должен уехать в саму оболочку: -d уходит в фон, но дескриптор 9
+# унаследовался бы и держал замок, пока она жива. Закрываем его для потомка.
+qs -c quasar -d 9>&-
+qs -c chibi-pet -d 9>&-
+date +%s > "$stamp"

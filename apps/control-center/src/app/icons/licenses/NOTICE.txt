@@ -1,0 +1,5 @@
+Most icons are marked lucide-static 1.39.0. Several unmarked UI aliases have
+geometry matching the included Lucide icons. The device-desktop, device-gamepad,
+and window-maximize files retain Tabler metadata and resemble Tabler icons;
+the Tabler MIT notice is included as well. The accessibility icon is the
+included Lucide accessibility icon with its stroke color adapted to the UI.

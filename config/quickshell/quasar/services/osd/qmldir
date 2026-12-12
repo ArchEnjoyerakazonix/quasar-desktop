@@ -1,0 +1,4 @@
+module services.osd
+singleton OsdManager 1.0 OsdManager.qml
+Osd 1.0 Osd.qml
+OsdView 1.0 OsdView.qml

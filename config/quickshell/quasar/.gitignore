@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Superseded copies kept on disk while a rewrite was in flight. The history is
+# the backup now.
+*.bak
+*.orig

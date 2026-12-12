@@ -1,0 +1,4 @@
+singleton ScreenshotManager 1.0 ScreenshotManager.qml
+ScreenshotToast 1.0 ScreenshotToast.qml
+ScreenshotSnippingOverlay 1.0 ScreenshotSnippingOverlay.qml
+Screenshot 1.0 Screenshot.qml

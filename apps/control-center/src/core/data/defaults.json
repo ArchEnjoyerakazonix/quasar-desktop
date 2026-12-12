@@ -1,0 +1,355 @@
+{
+  "$schema": "https://quasar.desktop/schema/settings-1.json",
+  "schemaVersion": 7,
+  "appearance": {
+    "colorScheme": "dark",
+    "accentSource": "wallpaper",
+    "accentColor": "#7CD9A2",
+    "contrast": "standard",
+    "colorizeBorders": true,
+    "colorizeShell": true,
+    "themeSync": {
+      "enabled": true,
+      "shell": true,
+      "launcher": true,
+      "borders": true,
+      "settingsApp": true,
+      "desktopApps": true
+    },
+    "cornerRadius": 12,
+    "density": "comfortable",
+    "reduceMotion": false,
+    "reduceTransparency": false,
+    "font": {
+      "interface": "Inter",
+      "monospace": "JetBrainsMono Nerd Font",
+      "sizePt": 10,
+      "hinting": "slight"
+    },
+    "fontFamily": "Inter",
+    "monospaceFont": "JetBrainsMono Nerd Font",
+    "fontSize": 10,
+    "fontHinting": "slight",
+    "fontAntialiasing": true,
+    "fontSubpixel": "rgb",
+    "iconTheme": "Papirus-Dark",
+    "cursorTheme": "Bibata-Modern-Classic",
+    "presetCursorTheme": "Bibata-Modern-Classic",
+    "cursorSize": 24,
+    "cursorShape": "modern",
+    "cursorFillColor": "#FFFFFF",
+    "cursorOutlineColor": "#000000",
+    "effects": {
+      "blurEnabled": true,
+      "blurPasses": 3,
+      "blurSize": 8,
+      "shadows": true,
+      "shadowRange": 20,
+      "opacityActive": 1.0,
+      "opacityInactive": 0.94
+    },
+    "dock": {
+      "enabled": false,
+      "iconSize": 34,
+      "autohide": "none",
+      "backgroundMode": "system",
+      "backgroundColor": "#1E1E2E",
+      "backgroundOpacity": 92
+    },
+    "sidebar": {
+      "colorMode": "default",
+      "customColor": "#171C1A",
+      "widgetColorMode": "default",
+      "widgetColor": "#8da877",
+      "widgetFrames": true,
+      "widgetRadius": 4,
+      "dockRoundIcons": false,
+      "textColorMode": "auto",
+      "textColor": "#ffffff",
+      "opacity": 100,
+      "blur": true,
+      "border": true,
+      "iconSize": 18,
+      "iconStyle": "colored",
+      "position": "top",
+      "autohide": "none",
+      "modules": [
+        "workspaces",
+        "menus",
+        "windowTitle",
+        "media",
+        "telemetry",
+        "pinnedApps",
+        "launcher",
+        "tasks"
+      ],
+      "pinnedApps": [
+        "kitty",
+        "zen-browser",
+        "dolphin",
+        "telegram-desktop"
+      ],
+      "workspacesCount": 5,
+      "telemetryModules": [
+        "cpu",
+        "temp",
+        "ram",
+        "swap",
+        "volume",
+        "network",
+        "brightness",
+        "battery",
+        "clock"
+      ],
+      "showDividers": true,
+      "showWindowContent": true,
+      "windowTitleWidth": 280,
+      "showTaskView": true,
+      "showRunningApps": true,
+      "showPinnedApps": true,
+      "backgroundMode": "glass",
+      "height": 36,
+      "shape": "edge",
+      "islandGap": 8,
+      "islandRadius": 0
+    },
+    "theme": "quasar",
+    "controlCenter": {
+      "mode": "auto",
+      "width": 240,
+      "showProfile": true,
+      "showSearch": true,
+      "windowWidth": 1180,
+      "windowHeight": 780,
+      "rememberPage": true,
+      "lastPage": "home"
+    }
+  },
+  "windowManager": {
+    "gapsIn": 6,
+    "gapsOut": 12,
+    "borderSize": 2,
+    "focusFollowsMouse": true,
+    "layout": "dwindle",
+    "animations": {
+      "enabled": true,
+      "preset": "smooth",
+      "speedMultiplier": 1.0,
+      "curve": "emphasized"
+    },
+    "switcher": {
+      "style": "isometric3d"
+    },
+    "borderColorActive": "#7CD9A2",
+    "borderColorInactive": "#39423D",
+    "tiling": {
+      "followMouse": 1,
+      "preserveSplit": true,
+      "smartSplit": false,
+      "floatOnTop": true
+    }
+  },
+  "desktop": {
+    "wallpaper": {
+      "mode": "single",
+      "path": "",
+      "slideshow": {
+        "enabled": false,
+        "folder": "",
+        "intervalMinutes": 30,
+        "shuffle": true
+      },
+      "folders": []
+    },
+    "wallpaperHub": "quickswitcher",
+    "osd": {
+      "anchor": "topRight",
+      "style": "compact"
+    },
+    "notifications": {
+      "position": "topRight",
+      "timeoutMs": 5000,
+      "dnd": false,
+      "banners": true,
+      "lockScreen": false,
+      "sound": true,
+      "suppressFullscreen": true,
+      "durationIndex": 1,
+      "apps": {
+        "quasar": true,
+        "browser": true,
+        "terminal": true,
+        "messaging": true
+      }
+    },
+    "gestures": {
+      "workspaceSwipe": true,
+      "swipeFingers": 3,
+      "swipeDistance": 300,
+      "swipeInvert": false,
+      "pinchOverview": true
+    },
+    "workspaces": {
+      "mode": "dynamic",
+      "count": 5,
+      "perMonitor": false,
+      "scratchpad": true,
+      "cycle": true
+    },
+    "rules": {
+      "list": []
+    },
+    "weather": {
+      "city": ""
+    }
+  },
+  "input": {
+    "keyboard": {
+      "layout": "us",
+      "variant": "",
+      "options": "",
+      "repeatRate": 25,
+      "repeatDelayMs": 600,
+      "numlockOnBoot": true
+    },
+    "mouse": {
+      "sensitivity": 0.0,
+      "accelProfile": "adaptive",
+      "naturalScroll": false,
+      "scrollFactor": 1.0,
+      "leftHanded": false,
+      "middleEmulation": false
+    },
+    "touchpad": {
+      "enabled": true,
+      "tapToClick": true,
+      "naturalScroll": true,
+      "disableWhileTyping": true,
+      "twoFingerScroll": true,
+      "scrollFactor": 1.0,
+      "tapAndDrag": true,
+      "clickfinger": true,
+      "sensitivity": 0.0
+    }
+  },
+  "system": {
+    "power": {
+      "profile": "balanced",
+      "screenOffMinutes": 10,
+      "suspendMinutes": 30,
+      "lidCloseAction": "suspend",
+      "showBatteryPercent": true,
+      "screenOffIndex": 1,
+      "sleepIndex": 1,
+      "lidActionIndex": 0,
+      "chargeLimit": 80
+    },
+    "display": {
+      "nightLight": {
+        "enabled": false,
+        "temperature": 4000,
+        "schedule": "sunset"
+      },
+      "vrr": "off"
+    },
+    "sound": {
+      "muteOnLock": false,
+      "feedbackSounds": true
+    },
+    "storage": {
+      "sense": {
+        "enabled": false,
+        "threshold": 90,
+        "schedule": 0,
+        "trashDays": 30
+      }
+    },
+    "removableMedia": {
+      "automount": true,
+      "openFolder": false
+    }
+  },
+  "accessibility": {
+    "largeText": false,
+    "textScale": 1.0,
+    "screenReader": false,
+    "focusRingAlwaysVisible": false,
+    "cursorTimeout": 0
+  },
+  "apps": {
+    "defaults": {
+      "terminal": "kitty",
+      "browser": "firefox",
+      "fileManager": "nautilus",
+      "editor": "code"
+    },
+    "autostart": []
+  },
+  "advanced": {
+    "developerMode": false,
+    "experimentalFeatures": false,
+    "hyprland": {
+      "writeGeneratedConf": true,
+      "generatedConfPath": "~/.config/hypr/custom/quasar-generated.lua",
+      "reloadOnWrite": false
+    },
+    "quickshell": {
+      "configPath": "~/.config/quickshell"
+    },
+    "activeProfile": ""
+  },
+  "lockscreen": {
+    "enabled": true,
+    "engine": "quickshell",
+    "wallpaperType": "image",
+    "wallpaperPath": "",
+    "wallpaperBlur": 24,
+    "wallpaperDim": 40,
+    "clockStyle": "modern",
+    "clockFormat": "24h",
+    "clockFontSize": 84,
+    "showClock": true,
+    "showDate": true,
+    "dateFormat": "full",
+    "showGreeting": true,
+    "greetingText": "Welcome back",
+    "userDisplayName": "",
+    "userAvatarPath": "",
+    "avatarShape": "circle",
+    "showCapsLockWarning": true,
+    "showMedia": true,
+    "showStatusPills": true,
+    "showPowerButtons": true,
+    "glassAcrylic": true,
+    "idleLockMinutes": 10
+  },
+  "ai": {
+    "mode": "hermes",
+    "permissions": {
+      "hermes": "ask",
+      "antigravity": "all",
+      "claude": "ask",
+      "codex": "ask"
+    },
+    "recentFolders": [],
+    "panelWidth": 392,
+    "openExpanded": false,
+    "showThoughts": true,
+    "warmOnOpen": true,
+    "sendOnEnter": true,
+    "reuseLastFolder": false,
+    "terminal": "kitty",
+    "disabledAgents": [],
+    "maxBudgetUsd": 0,
+    "models": {
+      "antigravity": "",
+      "claude": "",
+      "codex": ""
+    },
+    "efforts": {
+      "antigravity": "",
+      "claude": ""
+    },
+    "extraDirs": []
+  }
+}

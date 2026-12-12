@@ -1,0 +1,12 @@
+The bundled font binaries identify the following copyright holders in their
+metadata. Each font is licensed under SIL Open Font License 1.1; the matching
+license texts are included in this directory.
+
+Syne: Copyright 2019 The Syne Project Authors
+https://gitlab.com/bonjour-monde/fonderie/syne-typeface
+Unbounded: Copyright 2022 The Unbounded Project Authors
+https://github.com/googlefonts/unbounded
+Plus Jakarta Sans: Copyright 2020 The Plus Jakarta Sans Project Authors
+https://github.com/tokotype/PlusJakartaSans
+Outfit: Copyright 2021 The Outfit Project Authors
+https://github.com/Outfitio/Outfit-Fonts

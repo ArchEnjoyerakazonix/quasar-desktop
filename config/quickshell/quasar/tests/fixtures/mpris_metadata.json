@@ -1,0 +1,62 @@
+{
+  "spotify": {
+    "identity": "Spotify",
+    "bus_name": "org.mpris.MediaPlayer2.spotify",
+    "playback_status": "Playing",
+    "can_control": true,
+    "can_play": true,
+    "can_pause": true,
+    "can_go_next": true,
+    "can_go_previous": true,
+    "volume": 0.85,
+    "position": 120000000,
+    "metadata": {
+      "mpris:trackid": "/org/mpris/MediaPlayer2/Track/12345",
+      "mpris:length": 240000000,
+      "mpris:artUrl": "https://i.scdn.co/image/ab67616d0000b273sample",
+      "xesam:title": "Midnight City",
+      "xesam:artist": ["M83"],
+      "xesam:album": "Hurry Up, We're Dreaming"
+    }
+  },
+  "mpv": {
+    "identity": "mpv",
+    "bus_name": "org.mpris.MediaPlayer2.mpv",
+    "playback_status": "Paused",
+    "can_control": true,
+    "can_play": true,
+    "can_pause": true,
+    "can_go_next": false,
+    "can_go_previous": false,
+    "volume": 1.0,
+    "position": 45000000,
+    "metadata": {
+      "mpris:trackid": "/org/mpris/MediaPlayer2/Track/mpv1",
+      "mpris:length": 90000000,
+      "mpris:artUrl": "",
+      "xesam:title": "Big Buck Bunny 4K",
+      "xesam:artist": ["Blender Foundation"],
+      "xesam:album": "Open Source Cinema"
+    }
+  },
+  "browser": {
+    "identity": "Chromium",
+    "bus_name": "org.mpris.MediaPlayer2.chromium.instance1234",
+    "playback_status": "Stopped",
+    "can_control": true,
+    "can_play": true,
+    "can_pause": false,
+    "can_go_next": true,
+    "can_go_previous": false,
+    "volume": 0.5,
+    "position": 0,
+    "metadata": {
+      "mpris:trackid": "/org/mpris/MediaPlayer2/Track/0",
+      "mpris:length": 0,
+      "mpris:artUrl": "",
+      "xesam:title": "Podcast Episode 42: Building Wayland Desktops",
+      "xesam:artist": ["Tech Talk"],
+      "xesam:album": "Tech Talk Daily"
+    }
+  }
+}

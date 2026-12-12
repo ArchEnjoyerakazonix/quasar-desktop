@@ -1,0 +1,8 @@
+[
+    {
+        "name": "/example",
+        "command": "notify-send 'Hello from Quasar'",
+        "icon": "dialog-information",
+        "description": "Example custom user action"
+    }
+]

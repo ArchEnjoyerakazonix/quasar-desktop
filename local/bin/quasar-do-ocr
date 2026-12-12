@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+INPUT="$1"
+
+if [ -z "$INPUT" ] || [ ! -f "$INPUT" ]; then
+    notify-send -a "Quasar" -i "dialog-error" "OCR Ошибка" "Файл изображения не найден"
+    exit 1
+fi
+
+TMP_PREP=$(mktemp /tmp/ocr_prep_XXXXXX.png)
+
+# Preprocessing:
+# Upscale 2.5x with Mitchell filter, normalize contrast, slight unsharp mask.
+magick "$INPUT" \
+    -filter Mitchell \
+    -resize 250% \
+    -colorspace Gray \
+    -unsharp 0x1+1.0+0.05 \
+    "$TMP_PREP" 2>/dev/null || cp -f "$INPUT" "$TMP_PREP"
+
+RAW_TEXT=$(tesseract "$TMP_PREP" stdout -l rus+eng --oem 1 --psm 6 2>/dev/null)
+if [ -z "$(echo "$RAW_TEXT" | tr -d '[:space:]')" ]; then
+    RAW_TEXT=$(tesseract "$TMP_PREP" stdout -l rus+eng 2>/dev/null)
+fi
+
+rm -f "$TMP_PREP"
+
+# Post-processing via Python cleanly via stdin
+CLEANED=$(python3 - "$RAW_TEXT" << 'PYEOF'
+import sys, re
+
+text = sys.argv[1] if len(sys.argv) > 1 else sys.stdin.read()
+if not text.strip():
+    sys.exit(0)
+
+# Strip edge noise & symbols
+lines = [l.strip() for l in text.splitlines()]
+lines = [l for l in lines if l]
+text = '\n'.join(lines)
+
+# Fix common OCR confusion on keyboard hotkeys (e.g. shift + 5 -> shift + s, super + 5 -> super + s)
+text = re.sub(r'(\b(?:super|shift|ctrl|alt)\s*\+\s*)5\b', r'\g<1>s', text, flags=re.IGNORECASE)
+text = re.sub(r'(\b(?:super|shift|ctrl|alt)\s*\+\s*)х\b', r'\g<1>x', text, flags=re.IGNORECASE)
+text = re.sub(r'(\b(?:super|shift|ctrl|alt)\s*\+\s*)с\b', r'\g<1>c', text, flags=re.IGNORECASE)
+
+# Fix tech terms & acronyms commonly confused between cyrillic/latin
+text = re.sub(r'\bост\b', 'ocr', text, flags=re.IGNORECASE)
+text = re.sub(r'\bзирег\b', 'super', text, flags=re.IGNORECASE)
+text = re.sub(r'\bзирет\b', 'super', text, flags=re.IGNORECASE)
+
+# Fix URLs (e.g. https :// -> https://)
+text = re.sub(r'\b(https?)\s*:\s*//\s*', r'\1://', text, flags=re.IGNORECASE)
+
+# Remove leading stray quotes/bullets
+text = re.sub(r'^[‘`\'"~•-]\s*', '', text, flags=re.MULTILINE)
+
+sys.stdout.write(text.strip())
+PYEOF
+)
+
+if [ -n "$CLEANED" ]; then
+    printf "%s" "$CLEANED" | wl-copy
+    PREVIEW=$(echo "$CLEANED" | head -n 3)
+    notify-send -a "Quasar" -i "edit-copy" "OCR скопирован в буфер" "$PREVIEW"
+else
+    notify-send -a "Quasar" -i "dialog-warning" "OCR" "Текст не обнаружен"
+fi

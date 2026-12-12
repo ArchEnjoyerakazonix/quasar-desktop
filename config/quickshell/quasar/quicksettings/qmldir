@@ -1,0 +1,14 @@
+module quicksettings
+QuickPanel 1.0 QuickPanel.qml
+QuickToggle 1.0 QuickToggle.qml
+SliderControl 1.0 SliderControl.qml
+MediaCard 1.0 MediaCard.qml
+NetworkSubpage 1.0 NetworkSubpage.qml
+BluetoothSubpage 1.0 BluetoothSubpage.qml
+CustomizeSubpage 1.0 CustomizeSubpage.qml
+CCCard 1.0 CCCard.qml
+CCSwitch 1.0 CCSwitch.qml
+CCIconButton 1.0 CCIconButton.qml
+PerformanceCard 1.0 PerformanceCard.qml
+NotificationsCard 1.0 NotificationsCard.qml
+PanelCalendar 1.0 PanelCalendar.qml

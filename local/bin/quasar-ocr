@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+TMP=$(mktemp /tmp/ocr_snip_XXXXXX.png)
+GEOM=$(slurp 2>/dev/null)
+if [ -n "$GEOM" ]; then
+    grim -g "$GEOM" "$TMP" 2>/dev/null
+    if [ -f "$TMP" ]; then
+        ${HOME}/.local/bin/quasar-do-ocr "$TMP"
+        rm -f "$TMP"
+    fi
+fi

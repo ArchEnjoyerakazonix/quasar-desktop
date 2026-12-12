@@ -1,0 +1,8 @@
+module pages
+DisplaysPage 1.0 DisplaysPage.qml
+AppearancePage 1.0 AppearancePage.qml
+AudioPage 1.0 AudioPage.qml
+ConnectivityPage 1.0 ConnectivityPage.qml
+AutostartPage 1.0 AutostartPage.qml
+HermesConfigPage 1.0 HermesConfigPage.qml
+KeybindsPage 1.0 KeybindsPage.qml

@@ -1,0 +1,4 @@
+module visualizer
+KurveCanvas 1.0 KurveCanvas.qml
+KurveCard 1.0 KurveCard.qml
+KurveWindow 1.0 KurveWindow.qml

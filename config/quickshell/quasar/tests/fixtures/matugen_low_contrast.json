@@ -1,0 +1,12 @@
+{
+  "colors": {
+    "dark": {
+      "primary": "#202020",
+      "on_primary": "#222222",
+      "surface": "#121212",
+      "on_surface": "#151515",
+      "background": "#101010",
+      "on_background": "#131313"
+    }
+  }
+}

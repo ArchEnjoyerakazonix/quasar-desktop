@@ -1,0 +1,8 @@
+module ai
+AiPanel 1.0 AiPanel.qml
+AiConversation 1.0 AiConversation.qml
+AiModeChips 1.0 AiModeChips.qml
+AiSetupCard 1.0 AiSetupCard.qml
+AiCommandPopup 1.0 AiCommandPopup.qml
+AiFolderPicker 1.0 AiFolderPicker.qml
+AiSessionList 1.0 AiSessionList.qml

@@ -1,0 +1,52 @@
+{
+  "simple": {
+    "app_name": "Terminal",
+    "replaces_id": 0,
+    "app_icon": "utilities-terminal",
+    "summary": "Build Finished",
+    "body": "Quickshell quasar built successfully in 1.42s",
+    "actions": [],
+    "hints": {"urgency": 1},
+    "timeout": 5000
+  },
+  "interactive": {
+    "app_name": "Slack",
+    "replaces_id": 0,
+    "app_icon": "slack",
+    "summary": "Alice sent a message",
+    "body": "Hey team, the new release build is ready for E2E validation.",
+    "actions": ["reply", "Reply", "view", "View in Channel"],
+    "hints": {"urgency": 2, "category": "im.received"},
+    "timeout": 8000
+  },
+  "large_text": {
+    "app_name": "System Monitor",
+    "replaces_id": 0,
+    "app_icon": "dialog-warning",
+    "summary": "Kernel Log Warning",
+    "body": "Repeated error log message payload with extended stack trace details and extensive diagnostic dumps containing multiline structured text and memory map diagnostics over multiple kilobytes of data.",
+    "actions": ["ack", "Acknowledge"],
+    "hints": {"urgency": 2},
+    "timeout": 10000
+  },
+  "empty_fields": {
+    "app_name": "",
+    "replaces_id": 0,
+    "app_icon": "",
+    "summary": "",
+    "body": "",
+    "actions": [],
+    "hints": {},
+    "timeout": 0
+  },
+  "special_chars": {
+    "app_name": "Test & <Script>",
+    "replaces_id": 0,
+    "app_icon": "help-about",
+    "summary": "Special chars: & < > \" ' ` $ % @ #",
+    "body": "Unicode check: 🚀 日本語 🎧 🌟 \nNewline\tTab\rCarriage",
+    "actions": ["act1", "Action & 1", "act2", "Action <2>"],
+    "hints": {"sound-file": "/usr/share/sounds/bell.oga"},
+    "timeout": 6000
+  }
+}

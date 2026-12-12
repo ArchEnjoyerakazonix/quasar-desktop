@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Enable or disable the opt-in GTK screen-share picker without overwrites."""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=('on', 'off'))
+    args = parser.parse_args()
+    home = Path.home()
+    config = Path(os.environ.get('XDG_CONFIG_HOME', str(home / '.config'))) / 'hypr' / 'xdph.conf'
+    picker = home / '.local/bin/quasar-share-picker'
+    if any(c in str(picker) for c in '\n\r#\\"'):
+        raise ValueError('Home path contains characters unsupported by this configuration helper.')
+    content = ('# Managed by quasar-share-fallback. Disable with: install.sh --share-fallback off\n'
+               'screencopy {\n'
+               f'    custom_picker_binary = {picker}\n'
+               '    force_shm = 1\n'
+               '}\n')
+    if any(path.is_symlink() for path in (config, config.parent, config.parent.parent)):
+        raise ValueError('Refusing to modify a symlinked portal configuration.')
+    if args.action == 'on':
+        if not picker.is_file() or not os.access(picker, os.X_OK) or not shutil.which('zenity'):
+            raise ValueError('Install Quasar and zenity before enabling the fallback.')
+        config.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with config.open('x', encoding='utf-8') as stream:
+                stream.write(content)
+        except FileExistsError:
+            if config.is_file() and config.read_text(encoding='utf-8') == content:
+                print('Screen-share fallback is already enabled.')
+                return
+            raise ValueError(f'{config} already exists; it was not changed. See the README for manual integration.')
+        config.chmod(0o600)
+    else:
+        if not config.exists():
+            print('Screen-share fallback is not enabled.')
+            return
+        if not config.is_file() or config.read_text(encoding='utf-8') != content:
+            raise ValueError(f'{config} is not an unchanged Quasar-managed file; it was not removed.')
+        config.unlink()
+    print('Screen-share fallback ' + ('enabled' if args.action == 'on' else 'disabled') + '. Log out and back in to apply.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)

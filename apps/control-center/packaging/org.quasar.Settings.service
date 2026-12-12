@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.quasar.Settings
+Exec=/usr/bin/quasar-control-center
+SystemdService=quasar-control-center.service

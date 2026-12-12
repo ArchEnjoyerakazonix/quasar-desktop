@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Safely preview and restore a Quasar installer backup."""
+import argparse
+import datetime
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import sys
+import tempfile
+
+
+def present(path):
+    return path.exists() or path.is_symlink()
+
+
+def parents_safe(root, path):
+    parent = path.parent
+    while parent != root:
+        if parent.is_symlink() or (present(parent) and not parent.is_dir()):
+            raise ValueError(f'Unsafe parent: {parent}')
+        parent = parent.parent
+
+
+def read_backup(home, root, name):
+    if not name or name in ('.', '..') or Path(name).name != name:
+        raise ValueError('Specify a backup name from --list')
+    backup = root / name
+    if backup.is_symlink() or not backup.is_dir():
+        raise ValueError('Backup is missing or is a symlink')
+    parents_safe(home, backup / 'manifest.json')
+    manifest_file = backup / 'manifest.json'
+    if manifest_file.is_symlink() or not manifest_file.is_file():
+        raise ValueError('Backup manifest is missing or is a symlink')
+    manifest = json.loads(manifest_file.read_text(encoding='utf-8'))
+    if not isinstance(manifest, dict) or manifest.get('target_home') != str(home) or not isinstance(manifest.get('entries'), list) or not manifest['entries']:
+        raise ValueError('Backup does not belong to this home or has an invalid manifest')
+    entries = []
+    allowed = ('.config/hypr', '.config/quickshell/quasar', '.config/quickshell/chibi-pet',
+               '.config/systemd/user/', '.local/bin/', '.local/lib/', '.local/libexec/',
+               '.local/share/', '.local/state/chibi-pet/avatars/')
+    for item in manifest['entries']:
+        if not isinstance(item, dict) or type(item.get('previously_existed')) is not bool or not isinstance(item.get('path'), str):
+            raise ValueError('Invalid backup entry')
+        raw = item['path']
+        pure = PurePosixPath(raw)
+        if pure.is_absolute() or any(part in ('', '.', '..') for part in raw.split('/')) or not any(raw == a or (a.endswith('/') and raw.startswith(a)) for a in allowed):
+            raise ValueError(f'Unsafe backup path: {raw}')
+        rel = Path(raw)
+        if any(rel == old or rel in old.parents or old in rel.parents for old, _ in entries):
+            raise ValueError('Duplicate or overlapping backup paths')
+        parents_safe(home, home / rel)
+        parents_safe(backup, backup / rel)
+        if item['previously_existed'] and not present(backup / rel):
+            raise ValueError(f'Backup content is missing: {rel}')
+        entries.append((rel, item['previously_existed']))
+    return backup, entries
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--list', action='store_true', help='List available backup names')
+    group.add_argument('--restore', metavar='NAME', help='Restore this backup')
+    parser.add_argument('--dry-run', action='store_true', help='Preview changes without writing')
+    parser.add_argument('--yes', action='store_true', help='Confirm restoration without a prompt')
+    args = parser.parse_args()
+    home = Path.home().resolve(strict=True)
+    root = home / '.local/state/quasar-installer/backups'
+    parents_safe(home, root / 'placeholder')
+    if args.list:
+        if root.is_dir():
+            for item in sorted(root.iterdir(), reverse=True):
+                if item.is_dir() and not item.is_symlink() and (item / 'manifest.json').is_file():
+                    print(item.name)
+        return
+    backup, entries = read_backup(home, root, args.restore)
+    print(f'Restore {backup.name} into {home}:')
+    for rel, existed in entries:
+        print(f'  {"restore previous" if existed else "remove installed (save current)"}: {rel}')
+    print('Current versions will be saved in a new backup; packages and system services are not changed.')
+    if os.environ.get('HYPRLAND_INSTANCE_SIGNATURE'):
+        print('The current desktop may still write settings. For safer recovery, log out and run this command from a TTY.')
+    if args.dry_run:
+        return
+    if not args.yes:
+        if not sys.stdin.isatty():
+            raise ValueError('Use --yes to confirm a non-interactive restore')
+        if input('Restore this backup? [y/N] ').strip().lower() not in ('y', 'yes'):
+            return
+    root.mkdir(parents=True, exist_ok=True)
+    safety = Path(tempfile.mkdtemp(prefix='restore-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S-'), dir=root))
+    completed = []
+    try:
+        for rel, existed in entries:
+            target, previous, saved = home / rel, backup / rel, safety / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            had_current = present(target)
+            if had_current:
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(target), str(saved))
+            completed.append((rel, had_current))
+            if existed:
+                if previous.is_symlink():
+                    target.symlink_to(os.readlink(previous))
+                elif previous.is_dir():
+                    shutil.copytree(previous, target, symlinks=True)
+                else:
+                    shutil.copy2(previous, target)
+        (safety / 'manifest.json').write_text(json.dumps({
+            'target_home': str(home),
+            'entries': [{'path': str(rel), 'previously_existed': had} for rel, had in completed],
+        }, indent=2) + '\n', encoding='utf-8')
+    except BaseException:
+        for rel, had in reversed(completed):
+            target, saved = home / rel, safety / rel
+            if target.is_symlink() or target.is_file(): target.unlink(missing_ok=True)
+            elif target.is_dir(): shutil.rmtree(target)
+            if had and present(saved):
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(saved), str(target))
+        raise
+    print(f'Restored. Current versions saved in: {safety}')
+    print('Log out and back in to use the restored configuration.')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+        print(f'Restore failed: {exc}', file=sys.stderr)
+        raise SystemExit(1)

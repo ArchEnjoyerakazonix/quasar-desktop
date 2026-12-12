@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Show first-run status or display the one-time desktop welcome."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import time
+from urllib.parse import urlsplit
+
+
+def read_json(path):
+    try:
+        value = json.loads(path.read_text(encoding='utf-8'))
+        return value if isinstance(value, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def report():
+    home = Path.home()
+    state = Path(os.environ.get('XDG_STATE_HOME', home / '.local/state')) / 'chibi-pet'
+    lines = []
+    for title, binary in (('Hyprland', 'Hyprland'), ('Quickshell', 'qs')):
+        lines.append(f'{title}: {"installed" if shutil.which(binary) else "not found"}')
+    lines.append('Session: ' + ('Hyprland is running' if os.environ.get('HYPRLAND_INSTANCE_SIGNATURE') else
+                                'log in to a Hyprland session to start the desktop'))
+    gpu = list(Path('/dev/dri').glob('renderD*'))
+    lines.append('Graphics: ' + ('render device available' if any(os.access(p, os.R_OK | os.W_OK) for p in gpu)
+                                 else 'no accessible render device detected; check graphics drivers and permissions'))
+    selection = read_json(state / 'selection.json')
+    agent = selection.get('selected_backend', 'antigravity')
+    if not isinstance(agent, str):
+        agent = 'antigravity'
+    if agent == 'direct':
+        cfg = read_json(state / 'model_connection.json')
+        presets = {'ollama': ('http://127.0.0.1:11434/v1', ''),
+                   'lmstudio': ('http://127.0.0.1:1234/v1', ''),
+                   'deepseek': ('https://api.deepseek.com', 'deepseek-flash')}
+        legacy = cfg.get('provider', 'ollama')
+        if not isinstance(legacy, str):
+            legacy = 'ollama'
+        url = cfg.get('url', presets.get(legacy, presets['ollama'])[0])
+        profiles = cfg.get('profiles', {})
+        profile = profiles.get(url, {}) if isinstance(profiles, dict) and isinstance(url, str) else {}
+        provider = next((name for name, preset in presets.items() if preset[0] == url), 'custom')
+        models = cfg.get('models', {})
+        fallback = models.get(provider, presets.get(provider, ('', ''))[1]) if isinstance(models, dict) else ''
+        model = profile.get('model', fallback) if isinstance(profile, dict) else fallback
+        if not model:
+            lines.append('AI: select a model in AI → Backend → Direct chat')
+        else:
+            try:
+                endpoint = urlsplit(url)
+                if endpoint.hostname in ('127.0.0.1', 'localhost', '::1'):
+                    with socket.create_connection((endpoint.hostname, endpoint.port or (443 if endpoint.scheme == 'https' else 80)), timeout=.5):
+                        pass
+                    lines.append(f'AI: local endpoint reachable; model {model} selected (response not tested)')
+                else:
+                    lines.append(f'AI: model {model} selected; remote connection and credentials not tested')
+            except (OSError, TypeError, ValueError):
+                lines.append(f'AI: model {model} selected, but local endpoint is not reachable')
+    else:
+        names = {'antigravity': 'agy', 'codex': 'codex-acp', 'hermes': 'hermes-acp', 'claude': 'claude-agent-acp'}
+        executable = names.get(agent)
+        paths = read_json(state / 'agent_paths.json')
+        candidate = paths.get(agent, '')
+        if isinstance(candidate, str) and candidate:
+            expanded = Path(os.path.expandvars(os.path.expanduser(candidate)))
+            found = expanded.is_absolute() and expanded.is_file() and os.access(expanded, os.X_OK)
+        else:
+            candidates = []
+            if executable:
+                candidates.extend((home / '.local/bin' / executable, home / '.npm-global/bin' / executable,
+                                   home / '.npm/bin' / executable))
+            if agent in ('codex', 'claude'):
+                candidates.append(home / '.local/share/chibi-pet/adapters-next/node_modules/.bin' / executable)
+            if agent == 'hermes':
+                candidates.extend((home / '.local/share/chibi-pet/hermes-agent/.venv/bin/hermes-acp',
+                                   home / '.hermes/hermes-agent/venv/bin/hermes-acp',
+                                   home / '.hermes/hermes-agent/.venv/bin/hermes-acp'))
+            found = bool(executable and (shutil.which(executable) or any(p.is_file() and os.access(p, os.X_OK) for p in candidates)))
+        lines.append(f'AI: {agent} ' + ('executable found; authentication not tested' if found else
+                                      'not detected; select a configured agent or direct model in AI → Backend'))
+    lines.append('Voice: select a provider and configure its credentials in AI → Voice; microphone and connection are not tested')
+    lines.append('Recovery: run ~/.local/bin/quasar-restore --list, then --restore NAME --dry-run')
+    return lines
+
+
+def welcome():
+    home = Path.home()
+    directory = home / '.local/state/quasar-installer'
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    marker = directory / 'first-login-v1'
+    with (directory / 'first-login.lock').open('w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if marker.exists():
+            return
+        if not shutil.which('notify-send'):
+            return
+        try:
+            attempts = max(1, min(60, int(os.environ.get('QUASAR_WELCOME_RETRIES', '30'))))
+        except ValueError:
+            attempts = 30
+        message = ('Open the AI tab to choose a model and voice.\n'
+                   'Run ~/.local/bin/quasar-check for setup status and recovery instructions.')
+        for attempt in range(attempts):
+            try:
+                result = subprocess.run(['notify-send', '-a', 'Quasar', '-t', '0', 'Welcome to Quasar', message],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+                if result.returncode == 0:
+                    marker.write_text('shown\n', encoding='utf-8')
+                    return
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+            if attempt + 1 < attempts:
+                time.sleep(1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--notify-once', action='store_true', help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.notify_once:
+        welcome()
+    else:
+        print('\n'.join(report()))
+
+
+if __name__ == '__main__':
+    main()

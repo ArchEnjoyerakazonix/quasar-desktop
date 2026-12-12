@@ -1,0 +1,41 @@
+module services
+ShellRoot 1.0 ShellRoot.qml
+AiSession 1.0 AiSession.qml
+singleton AiService 1.0 AiService.qml
+singleton AiModes 1.0 AiModes.qml
+singleton AiCommands 1.0 AiCommands.qml
+singleton CompanionService 1.0 CompanionService.qml
+singleton GestureService 1.0 GestureService.qml
+singleton AudioService 1.0 AudioService.qml
+singleton BrightnessService 1.0 BrightnessService.qml
+singleton ScreencopyService 1.0 ScreencopyService.qml
+singleton ClipboardService 1.0 ClipboardService.qml
+singleton NotificationService 1.0 NotificationService.qml
+singleton AppearanceService 1.0 AppearanceService.qml
+singleton NetworkService 1.0 NetworkService.qml
+singleton BluetoothService 1.0 BluetoothService.qml
+singleton MprisService 1.0 MprisService.qml
+singleton GlobalService 1.0 GlobalService.qml
+singleton BarSurface 1.0 BarSurface.qml
+singleton QuasarService 1.0 QuasarService.qml
+singleton HermesService 1.0 HermesService.qml
+singleton SystemMonitorService 1.0 SystemMonitorService.qml
+singleton MenuBarService 1.0 MenuBarService.qml
+singleton CCTheme 1.0 CCTheme.qml
+singleton PowerProfileService 1.0 PowerProfileService.qml
+singleton LockscreenService 1.0 LockscreenService.qml
+singleton SensorsService 1.0 SensorsService.qml
+singleton BatteryService 1.0 BatteryService.qml
+singleton ProcessListService 1.0 ProcessListService.qml
+singleton KeyboardService 1.0 KeyboardService.qml
+
+singleton TaskService 1.0 TaskService.qml
+singleton AudiobookService 1.0 AudiobookService.qml
+singleton AmbientService 1.0 AmbientService.qml
+singleton DesktopToggles 1.0 DesktopToggles.qml
+singleton WeatherService 1.0 WeatherService.qml
+singleton NewsService 1.0 NewsService.qml
+singleton UpdatesService 1.0 UpdatesService.qml
+singleton LocaleService 1.0 LocaleService.qml
+singleton CavaService 1.0 CavaService.qml
+singleton ScreenTimeService 1.0 ScreenTimeService.qml

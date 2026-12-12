@@ -1,0 +1,24 @@
+RippleButton 1.0 RippleButton.qml
+StyledText 1.0 StyledText.qml
+StyledShadow 1.0 StyledShadow.qml
+MaterialSymbol 1.0 MaterialSymbol.qml
+BarCapsule 1.0 BarCapsule.qml
+DotGridTexture 1.0 DotGridTexture.qml
+PopupShadow 1.0 PopupShadow.qml
+PopupHeader 1.0 PopupHeader.qml
+MenuItemRow 1.0 MenuItemRow.qml
+MenuSeparator 1.0 MenuSeparator.qml
+KeyChips 1.0 KeyChips.qml
+StatBar 1.0 StatBar.qml
+BarTextButton 1.0 BarTextButton.qml
+PopupCard 1.0 PopupCard.qml
+
+MacControlCenterIcon 1.0 MacControlCenterIcon.qml
+InvertedCorner 1.0 InvertedCorner.qml
+PanelAnchor 1.0 PanelAnchor.qml
+Gauge 1.0 Gauge.qml
+Sparkline 1.0 Sparkline.qml
+MeterBar 1.0 MeterBar.qml
+CircleButton 1.0 CircleButton.qml
+AudioVisualizer 1.0 AudioVisualizer.qml
+PopoverSlider 1.0 PopoverSlider.qml

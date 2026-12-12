@@ -1,0 +1,1714 @@
+{
+  "$comment": "Constraints and search metadata. Types and defaults are inferred from defaults.json; only keys that need a range, an enum, a nicer title, search keywords or a backend hint appear here.",
+  "schemaVersion": 4,
+  "keys": {
+    "appearance.dock.backgroundMode": {
+      "title": "Dock background",
+      "enum": [
+        "system",
+        "custom",
+        "none"
+      ],
+      "keywords": [
+        "dock",
+        "background",
+        "plate",
+        "transparent"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.dock.backgroundColor": {
+      "title": "Dock background colour",
+      "type": "string",
+      "keywords": [
+        "dock",
+        "colour",
+        "color",
+        "rgb",
+        "hex"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.dock.backgroundOpacity": {
+      "title": "Dock background opacity",
+      "type": "int",
+      "min": 0,
+      "max": 100,
+      "keywords": [
+        "dock",
+        "opacity",
+        "transparency"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.colorScheme": {
+      "title": "Colour scheme",
+      "enum": [
+        "light",
+        "dark",
+        "auto"
+      ],
+      "keywords": [
+        "theme",
+        "dark mode",
+        "light mode"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.accentSource": {
+      "title": "Accent source",
+      "enum": [
+        "wallpaper",
+        "curated",
+        "custom"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.contrast": {
+      "title": "Contrast level",
+      "enum": [
+        "standard",
+        "medium",
+        "high"
+      ]
+    },
+    "appearance.colorizeBorders": {
+      "title": "Colorize borders",
+      "type": "bool"
+    },
+    "appearance.themeSync.enabled": {
+      "title": "Follow the wallpaper",
+      "type": "boolean",
+      "keywords": [
+        "dynamic",
+        "colour",
+        "color",
+        "wallpaper",
+        "palette",
+        "sync"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.themeSync.shell": {
+      "title": "Colour the shell",
+      "type": "boolean",
+      "keywords": [
+        "bar",
+        "panel",
+        "popup",
+        "sidebar",
+        "widgets"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.themeSync.launcher": {
+      "title": "Colour the launcher",
+      "type": "boolean",
+      "keywords": [
+        "quasar",
+        "launcher",
+        "theme"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.themeSync.borders": {
+      "title": "Colour window borders",
+      "type": "boolean",
+      "keywords": [
+        "hyprland",
+        "border",
+        "focus"
+      ]
+    },
+    "appearance.themeSync.settingsApp": {
+      "title": "Colour this application",
+      "type": "boolean",
+      "keywords": [
+        "settings",
+        "control centre",
+        "control center"
+      ]
+    },
+    "appearance.themeSync.desktopApps": {
+      "title": "Colour other applications",
+      "type": "boolean",
+      "keywords": [
+        "gtk",
+        "kitty",
+        "rofi",
+        "mako",
+        "nvim",
+        "templates",
+        "matugen"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.colorizeShell": {
+      "title": "Colorize shell",
+      "type": "bool"
+    },
+    "appearance.accentColor": {
+      "title": "Accent colour",
+      "keywords": [
+        "colour",
+        "highlight"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.cornerRadius": {
+      "title": "Corner radius",
+      "min": 0,
+      "max": 32,
+      "backend": "quickshell"
+    },
+    "appearance.density": {
+      "title": "Density",
+      "enum": [
+        "comfortable"
+      ],
+      "backend": "quickshell"
+    },
+    "appearance.reduceMotion": {
+      "title": "Reduce motion",
+      "keywords": [
+        "animation",
+        "accessibility"
+      ]
+    },
+    "appearance.reduceTransparency": {
+      "title": "Reduce transparency",
+      "keywords": [
+        "blur",
+        "opacity"
+      ]
+    },
+    "appearance.font.sizePt": {
+      "title": "Interface font size",
+      "min": 7,
+      "max": 18
+    },
+    "appearance.font.hinting": {
+      "title": "Font hinting",
+      "enum": [
+        "none",
+        "slight",
+        "full"
+      ]
+    },
+    "appearance.fontFamily": {
+      "title": "Interface font family",
+      "keywords": [
+        "font",
+        "interface",
+        "typography"
+      ]
+    },
+    "appearance.monospaceFont": {
+      "title": "Monospace font family",
+      "keywords": [
+        "font",
+        "monospace",
+        "code",
+        "terminal"
+      ]
+    },
+    "appearance.fontSize": {
+      "title": "Base font size",
+      "min": 7,
+      "max": 24,
+      "keywords": [
+        "font",
+        "size",
+        "typography"
+      ]
+    },
+    "appearance.fontHinting": {
+      "title": "Font hinting",
+      "enum": [
+        "none",
+        "slight",
+        "medium",
+        "full"
+      ]
+    },
+    "appearance.fontAntialiasing": {
+      "title": "Font antialiasing"
+    },
+    "appearance.fontSubpixel": {
+      "title": "Font subpixel geometry",
+      "enum": [
+        "rgb",
+        "bgr",
+        "none"
+      ]
+    },
+    "appearance.iconTheme": {
+      "title": "Icon theme",
+      "keywords": [
+        "icon",
+        "theme",
+        "icons"
+      ]
+    },
+    "appearance.cursorTheme": {
+      "title": "Cursor theme",
+      "keywords": [
+        "cursor",
+        "theme",
+        "pointer",
+        "mouse"
+      ]
+    },
+    "appearance.presetCursorTheme": {
+      "title": "Preset cursor theme",
+      "keywords": [
+        "cursor",
+        "preset",
+        "theme"
+      ]
+    },
+    "appearance.cursorSize": {
+      "title": "Cursor size",
+      "min": 16,
+      "max": 48,
+      "keywords": [
+        "cursor",
+        "size",
+        "pointer",
+        "scale"
+      ]
+    },
+    "appearance.cursorShape": {
+      "title": "Cursor shape",
+      "enum": [
+        "modern",
+        "classic",
+        "dot",
+        "crosshair"
+      ],
+      "keywords": [
+        "cursor",
+        "shape",
+        "pointer"
+      ]
+    },
+    "appearance.cursorFillColor": {
+      "title": "Cursor fill color",
+      "keywords": [
+        "cursor",
+        "color",
+        "fill"
+      ]
+    },
+    "appearance.cursorOutlineColor": {
+      "title": "Cursor outline color",
+      "keywords": [
+        "cursor",
+        "stroke",
+        "outline"
+      ]
+    },
+    "appearance.effects.blurPasses": {
+      "title": "Blur passes",
+      "min": 1,
+      "max": 6,
+      "backend": "hyprland"
+    },
+    "appearance.effects.blurSize": {
+      "title": "Blur size",
+      "min": 1,
+      "max": 24,
+      "backend": "hyprland"
+    },
+    "appearance.effects.blurEnabled": {
+      "title": "Window blur",
+      "backend": "hyprland"
+    },
+    "appearance.effects.shadows": {
+      "title": "Window shadows",
+      "backend": "hyprland"
+    },
+    "appearance.effects.shadowRange": {
+      "title": "Shadow range",
+      "min": 0,
+      "max": 60,
+      "backend": "hyprland"
+    },
+    "appearance.effects.opacityActive": {
+      "title": "Active window opacity",
+      "min": 0.4,
+      "max": 1.0,
+      "backend": "hyprland"
+    },
+    "appearance.effects.opacityInactive": {
+      "title": "Inactive window opacity",
+      "min": 0.4,
+      "max": 1.0,
+      "backend": "hyprland"
+    },
+    "appearance.controlCenter.mode": {
+      "title": "Sidebar mode",
+      "type": "string"
+    },
+    "appearance.controlCenter.width": {
+      "title": "Sidebar width",
+      "type": "integer",
+      "min": 180,
+      "max": 400
+    },
+    "appearance.sidebar.colorMode": {
+      "title": "Sidebar color mode",
+      "type": "string"
+    },
+    "appearance.sidebar.customColor": {
+      "title": "Sidebar custom color",
+      "type": "string"
+    },
+    "appearance.sidebar.widgetColorMode": {
+      "title": "Island colour",
+      "type": "string",
+      "enum": [
+        "default",
+        "accent",
+        "custom"
+      ]
+    },
+    "appearance.sidebar.widgetColor": {
+      "title": "Sidebar widget custom color",
+      "type": "string"
+    },
+    "appearance.sidebar.widgetFrames": {
+      "title": "Sidebar widget capsule frames",
+      "type": "boolean"
+    },
+    "appearance.sidebar.widgetRadius": {
+      "title": "Sidebar widget corner radius",
+      "type": "integer",
+      "min": 0,
+      "max": 14
+    },
+    "appearance.sidebar.dockRoundIcons": {
+      "title": "Circular dock app icons",
+      "type": "boolean"
+    },
+    "appearance.sidebar.textColorMode": {
+      "title": "Sidebar text color mode",
+      "type": "string",
+      "enum": [
+        "auto",
+        "custom",
+        "accent",
+        "default"
+      ]
+    },
+    "appearance.sidebar.textColor": {
+      "title": "Sidebar text custom color",
+      "type": "string"
+    },
+    "appearance.sidebar.opacity": {
+      "title": "Sidebar opacity",
+      "type": "integer",
+      "min": 10,
+      "max": 100
+    },
+    "appearance.sidebar.blur": {
+      "title": "Sidebar acrylic blur",
+      "type": "boolean"
+    },
+    "appearance.sidebar.border": {
+      "title": "Sidebar border divider",
+      "type": "boolean"
+    },
+    "appearance.sidebar.iconSize": {
+      "title": "Sidebar icon size",
+      "type": "integer",
+      "min": 14,
+      "max": 32
+    },
+    "appearance.sidebar.iconStyle": {
+      "title": "Sidebar icon style",
+      "type": "string"
+    },
+    "appearance.controlCenter.showProfile": {
+      "title": "Sidebar show user profile",
+      "type": "boolean"
+    },
+    "appearance.controlCenter.showSearch": {
+      "title": "Sidebar show search",
+      "type": "boolean"
+    },
+    "appearance.sidebar.position": {
+      "title": "Primary bar position",
+      "type": "string",
+      "enum": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ]
+    },
+    "appearance.sidebar.shape": {
+      "title": "Bar shape",
+      "type": "string",
+      "enum": [
+        "edge",
+        "island",
+        "groups"
+      ]
+    },
+    "appearance.sidebar.islandGap": {
+      "title": "Island gap",
+      "type": "integer",
+      "min": 0,
+      "max": 40
+    },
+    "appearance.sidebar.islandRadius": {
+      "title": "Island corner radius",
+      "type": "integer",
+      "min": 0,
+      "max": 40
+    },
+    "appearance.sidebar.autohide": {
+      "title": "Primary bar autohide mode",
+      "type": "string",
+      "enum": [
+        "none",
+        "dodge",
+        "always"
+      ]
+    },
+    "appearance.sidebar.modules": {
+      "title": "Enabled primary bar widget modules",
+      "type": "array"
+    },
+    "appearance.sidebar.pinnedApps": {
+      "title": "Pinned applications list",
+      "type": "array"
+    },
+    "appearance.sidebar.workspacesCount": {
+      "title": "Number of workspaces in pager",
+      "type": "integer",
+      "min": 1,
+      "max": 9,
+      "default": 5
+    },
+    "appearance.sidebar.telemetryModules": {
+      "title": "Enabled telemetry status capsules",
+      "type": "array"
+    },
+    "appearance.sidebar.showDividers": {
+      "title": "Show vertical dividers between modules",
+      "type": "boolean",
+      "default": true
+    },
+    "appearance.sidebar.showWindowContent": {
+      "title": "Show window content in title",
+      "type": "boolean",
+      "default": true
+    },
+    "appearance.sidebar.windowTitleWidth": {
+      "title": "Maximum window title width in pixels",
+      "type": "integer",
+      "default": 280,
+      "min": 80,
+      "max": 1600
+    },
+    "appearance.sidebar.showTaskView": {
+      "title": "Show task view window switcher button",
+      "type": "boolean",
+      "default": true
+    },
+    "appearance.sidebar.showRunningApps": {
+      "title": "Show running applications on taskbar",
+      "type": "boolean",
+      "default": true
+    },
+    "appearance.sidebar.showPinnedApps": {
+      "title": "Show pinned applications on taskbar",
+      "type": "boolean",
+      "default": true
+    },
+    "appearance.sidebar.backgroundMode": {
+      "title": "Sidebar background style mode",
+      "type": "string",
+      "enum": [
+        "glass",
+        "solid",
+        "transparent"
+      ],
+      "default": "glass"
+    },
+    "windowManager.gapsIn": {
+      "title": "Inner gaps",
+      "min": 0,
+      "max": 60,
+      "backend": "hyprland"
+    },
+    "windowManager.gapsOut": {
+      "title": "Outer gaps",
+      "min": 0,
+      "max": 120,
+      "backend": "hyprland"
+    },
+    "windowManager.borderSize": {
+      "title": "Border size",
+      "min": 0,
+      "max": 12,
+      "backend": "hyprland"
+    },
+    "windowManager.layout": {
+      "title": "Tiling layout",
+      "enum": [
+        "dwindle",
+        "master"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.animations.enabled": {
+      "title": "Animations",
+      "backend": "hyprland"
+    },
+    "windowManager.animations.speedMultiplier": {
+      "title": "Animation speed",
+      "type": "double",
+      "min": 0.25,
+      "max": 3.0,
+      "backend": "hyprland"
+    },
+    "windowManager.animations.preset": {
+      "title": "Animation preset",
+      "enum": [
+        "snappy",
+        "smooth",
+        "spring",
+        "minimal"
+      ],
+      "default": "smooth",
+      "backend": "hyprland"
+    },
+    "windowManager.animations.curve": {
+      "title": "Animation curve",
+      "enum": [
+        "standard",
+        "emphasized",
+        "linear",
+        "fluent",
+        "ios",
+        "gaming",
+        "spring"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.switcher.style": {
+      "title": "Window switcher style",
+      "enum": [
+        "isometric3d",
+        "gnome",
+        "windows"
+      ],
+      "keywords": [
+        "alt tab",
+        "task switcher",
+        "3d",
+        "overview",
+        "activities",
+        "gnome",
+        "windows"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.wallpaper.mode": {
+      "title": "Wallpaper mode",
+      "enum": [
+        "single",
+        "slideshow",
+        "perMonitor"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.wallpaper.slideshow.intervalMinutes": {
+      "title": "Slideshow interval",
+      "min": 1,
+      "max": 1440,
+      "backend": "quickshell"
+    },
+    "desktop.wallpaperHub": {
+      "title": "Wallpaper hub",
+      "enum": [
+        "quickswitcher",
+        "qml"
+      ]
+    },
+    "desktop.weather.city": {
+      "title": "Weather city",
+      "type": "string",
+      "keywords": [
+        "weather",
+        "forecast",
+        "city",
+        "погода"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.osd.anchor": {
+      "title": "OSD anchor",
+      "enum": [
+        "topRight",
+        "topLeft",
+        "bottomRight",
+        "bottomLeft",
+        "center"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.osd.style": {
+      "title": "OSD style",
+      "enum": [
+        "compact",
+        "pill",
+        "banner",
+        "centered"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.notifications.position": {
+      "title": "Notification position",
+      "enum": [
+        "topLeft",
+        "topRight",
+        "bottomLeft",
+        "bottomRight"
+      ],
+      "backend": "quickshell"
+    },
+    "desktop.notifications.dnd": {
+      "title": "Do Not Disturb",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.banners": {
+      "title": "Notification banners",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.lockScreen": {
+      "title": "Show on lock screen",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.sound": {
+      "title": "Play alert sound",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.suppressFullscreen": {
+      "title": "Suppress during fullscreen",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.durationIndex": {
+      "title": "Duration index",
+      "min": 0,
+      "max": 4,
+      "backend": "quickshell"
+    },
+    "desktop.notifications.apps.quasar": {
+      "title": "Quasar app permissions",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.apps.browser": {
+      "title": "Browser app permissions",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.apps.terminal": {
+      "title": "Terminal app permissions",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.apps.messaging": {
+      "title": "Messaging app permissions",
+      "type": "boolean",
+      "backend": "quickshell"
+    },
+    "desktop.notifications.timeoutMs": {
+      "title": "Notification timeout",
+      "min": 0,
+      "max": 30000,
+      "backend": "quickshell"
+    },
+    "input.keyboard.repeatRate": {
+      "title": "Repeat rate",
+      "min": 1,
+      "max": 100,
+      "backend": "hyprland"
+    },
+    "input.keyboard.repeatDelayMs": {
+      "title": "Repeat delay",
+      "min": 100,
+      "max": 2000,
+      "backend": "hyprland"
+    },
+    "input.mouse.sensitivity": {
+      "title": "Pointer speed",
+      "type": "double",
+      "min": -1.0,
+      "max": 1.0,
+      "backend": "hyprland"
+    },
+    "input.mouse.accelProfile": {
+      "title": "Acceleration profile",
+      "enum": [
+        "adaptive",
+        "flat"
+      ],
+      "backend": "hyprland"
+    },
+    "input.mouse.scrollFactor": {
+      "title": "Scroll speed",
+      "min": 0.1,
+      "max": 5.0,
+      "backend": "hyprland"
+    },
+    "input.touchpad.scrollFactor": {
+      "title": "Touchpad scroll speed",
+      "min": 0.1,
+      "max": 5.0,
+      "backend": "hyprland"
+    },
+    "system.power.profile": {
+      "title": "Power profile",
+      "enum": [
+        "powersave",
+        "balanced",
+        "performance"
+      ],
+      "privileged": true
+    },
+    "system.power.screenOffMinutes": {
+      "title": "Turn off screen after",
+      "min": 0,
+      "max": 240
+    },
+    "system.power.suspendMinutes": {
+      "title": "Suspend after",
+      "min": 0,
+      "max": 480
+    },
+    "system.power.screenOffIndex": {
+      "title": "Screen off timeout index",
+      "min": 0,
+      "max": 5
+    },
+    "system.power.sleepIndex": {
+      "title": "Sleep timeout index",
+      "min": 0,
+      "max": 5
+    },
+    "system.power.lidActionIndex": {
+      "title": "Lid action index",
+      "min": 0,
+      "max": 3
+    },
+    "system.power.chargeLimit": {
+      "title": "Battery charge limit",
+      "min": 20,
+      "max": 100
+    },
+    "system.display.nightLight.temperature": {
+      "title": "Colour temperature",
+      "min": 2500,
+      "max": 6500
+    },
+    "system.display.nightLight.schedule": {
+      "title": "Night light schedule",
+      "enum": [
+        "always",
+        "sunset",
+        "custom"
+      ]
+    },
+    "system.display.vrr": {
+      "title": "Variable refresh rate",
+      "enum": [
+        "off",
+        "on",
+        "fullscreenOnly"
+      ],
+      "backend": "hyprland"
+    },
+    "accessibility.textScale": {
+      "title": "Text scale",
+      "min": 0.75,
+      "max": 2.0
+    },
+    "advanced.hyprland.writeGeneratedConf": {
+      "title": "Write quasar-generated.conf",
+      "backend": "hyprland"
+    },
+    "appearance.theme": {
+      "title": "Theme",
+      "default": "quasar",
+      "keywords": [
+        "theme",
+        "preset",
+        "look",
+        "appearance"
+      ],
+      "backend": "quickshell"
+    },
+    "windowManager.borderColorActive": {
+      "title": "Active window border",
+      "default": "#7CD9A2",
+      "keywords": [
+        "border",
+        "colour",
+        "focus",
+        "window"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.borderColorInactive": {
+      "title": "Inactive window border",
+      "default": "#39423D",
+      "keywords": [
+        "border",
+        "colour",
+        "unfocused",
+        "window"
+      ],
+      "backend": "hyprland"
+    },
+    "desktop.gestures.workspaceSwipe": {
+      "title": "Workspace swipe",
+      "type": "bool",
+      "keywords": [
+        "gestures",
+        "swipe",
+        "workspace",
+        "trackpad"
+      ],
+      "backend": "hyprland"
+    },
+    "desktop.gestures.swipeFingers": {
+      "title": "Swipe fingers",
+      "type": "int",
+      "min": 3,
+      "max": 4,
+      "backend": "hyprland"
+    },
+    "desktop.gestures.swipeDistance": {
+      "title": "Swipe distance",
+      "type": "int",
+      "min": 100,
+      "max": 1000,
+      "backend": "hyprland"
+    },
+    "desktop.gestures.swipeInvert": {
+      "title": "Invert swipe direction",
+      "type": "bool",
+      "backend": "hyprland"
+    },
+    "desktop.gestures.pinchOverview": {
+      "title": "Pinch to open Overview",
+      "type": "bool",
+      "keywords": [
+        "pinch",
+        "overview",
+        "switcher",
+        "trackpad"
+      ],
+      "backend": "hyprland"
+    },
+    "desktop.workspaces.mode": {
+      "title": "Workspace mode",
+      "enum": [
+        "dynamic",
+        "fixed"
+      ],
+      "backend": "hyprland"
+    },
+    "desktop.workspaces.count": {
+      "title": "Workspace count",
+      "type": "int",
+      "min": 1,
+      "max": 10,
+      "backend": "hyprland"
+    },
+    "desktop.workspaces.perMonitor": {
+      "title": "Per-monitor workspaces",
+      "type": "bool",
+      "backend": "hyprland"
+    },
+    "desktop.workspaces.scratchpad": {
+      "title": "Enable scratchpad",
+      "type": "bool",
+      "backend": "hyprland"
+    },
+    "desktop.workspaces.cycle": {
+      "title": "Cycle workspaces",
+      "type": "bool",
+      "backend": "hyprland"
+    },
+    "desktop.wallpaper.folders": {
+      "title": "Wallpaper folders",
+      "keywords": [
+        "wallpaper",
+        "folder",
+        "gallery",
+        "pictures"
+      ],
+      "backend": "quickshell"
+    },
+    "accessibility.cursorTimeout": {
+      "title": "Hide pointer when idle",
+      "type": "int",
+      "min": 0,
+      "max": 15,
+      "keywords": [
+        "cursor",
+        "pointer",
+        "idle",
+        "hide"
+      ],
+      "backend": "hyprland"
+    },
+    "appearance.sidebar.height": {
+      "title": "Bar thickness",
+      "type": "int",
+      "min": 24,
+      "max": 64,
+      "keywords": [
+        "bar",
+        "panel",
+        "height",
+        "thickness",
+        "taskbar"
+      ],
+      "backend": "quickshell"
+    },
+    "input.mouse.middleEmulation": {
+      "title": "Middle-click emulation",
+      "type": "bool",
+      "keywords": [
+        "mouse",
+        "middle",
+        "emulation"
+      ],
+      "backend": "hyprland"
+    },
+    "input.touchpad.tapAndDrag": {
+      "title": "Tap and drag",
+      "type": "bool",
+      "keywords": [
+        "touchpad",
+        "tap",
+        "drag"
+      ],
+      "backend": "hyprland"
+    },
+    "input.touchpad.clickfinger": {
+      "title": "Clickfinger behaviour",
+      "type": "bool",
+      "keywords": [
+        "touchpad",
+        "click",
+        "right-click"
+      ],
+      "backend": "hyprland"
+    },
+    "input.touchpad.sensitivity": {
+      "title": "Touchpad pointer speed",
+      "type": "double",
+      "min": -1.0,
+      "max": 1.0,
+      "keywords": [
+        "touchpad",
+        "speed",
+        "sensitivity"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.tiling.followMouse": {
+      "title": "Focus follows mouse",
+      "type": "int",
+      "min": 0,
+      "max": 2,
+      "keywords": [
+        "focus",
+        "mouse",
+        "hover"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.tiling.preserveSplit": {
+      "title": "Preserve split",
+      "type": "bool",
+      "keywords": [
+        "dwindle",
+        "split"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.tiling.smartSplit": {
+      "title": "Smart split",
+      "type": "bool",
+      "keywords": [
+        "dwindle",
+        "split",
+        "cursor"
+      ],
+      "backend": "hyprland"
+    },
+    "windowManager.tiling.floatOnTop": {
+      "title": "Floating windows on top",
+      "type": "bool",
+      "keywords": [
+        "float",
+        "stacking"
+      ],
+      "backend": "hyprland"
+    },
+    "system.storage.sense.enabled": {
+      "title": "Storage Sense",
+      "type": "bool",
+      "keywords": [
+        "cleanup",
+        "storage",
+        "automatic"
+      ]
+    },
+    "system.storage.sense.threshold": {
+      "title": "Free space threshold",
+      "type": "int",
+      "min": 50,
+      "max": 99,
+      "keywords": [
+        "cleanup",
+        "storage"
+      ]
+    },
+    "system.storage.sense.schedule": {
+      "title": "Cleanup schedule",
+      "type": "int",
+      "min": 0,
+      "max": 3,
+      "keywords": [
+        "cleanup",
+        "storage",
+        "schedule"
+      ]
+    },
+    "system.storage.sense.trashDays": {
+      "title": "Delete trash after",
+      "type": "int",
+      "min": 0,
+      "max": 365,
+      "keywords": [
+        "trash",
+        "cleanup",
+        "days"
+      ]
+    },
+    "system.removableMedia.automount": {
+      "title": "Automount removable media",
+      "type": "bool",
+      "keywords": [
+        "usb",
+        "mount",
+        "removable"
+      ]
+    },
+    "system.removableMedia.openFolder": {
+      "title": "Open file manager after mounting",
+      "type": "bool",
+      "keywords": [
+        "usb",
+        "mount",
+        "file manager"
+      ]
+    },
+    "appearance.controlCenter.windowWidth": {
+      "title": "Window width",
+      "type": "int",
+      "min": 480,
+      "max": 6000
+    },
+    "appearance.controlCenter.windowHeight": {
+      "title": "Window height",
+      "type": "int",
+      "min": 400,
+      "max": 4000
+    },
+    "appearance.controlCenter.rememberPage": {
+      "title": "Reopen the last page",
+      "type": "bool",
+      "keywords": [
+        "restore",
+        "session",
+        "startup"
+      ]
+    },
+    "appearance.controlCenter.lastPage": {
+      "title": "Last page",
+      "type": "string"
+    },
+    "advanced.activeProfile": {
+      "title": "Active profile",
+      "type": "string",
+      "keywords": [
+        "profile",
+        "preset",
+        "snapshot"
+      ]
+    },
+    "lockscreen.enabled": {
+      "title": "Lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "screen",
+        "security"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.engine": {
+      "title": "Lock screen engine",
+      "enum": [
+        "quickshell",
+        "hyprlock"
+      ],
+      "keywords": [
+        "lock",
+        "engine",
+        "hyprlock",
+        "quickshell"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.wallpaperType": {
+      "title": "Lock backdrop",
+      "enum": [
+        "image",
+        "video",
+        "aurora"
+      ],
+      "keywords": [
+        "lock",
+        "wallpaper",
+        "background",
+        "video",
+        "aurora"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.wallpaperPath": {
+      "title": "Lock backdrop file",
+      "type": "string",
+      "keywords": [
+        "lock",
+        "wallpaper",
+        "image",
+        "video",
+        "path"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.wallpaperBlur": {
+      "title": "Lock backdrop blur",
+      "type": "int",
+      "min": 0,
+      "max": 64,
+      "keywords": [
+        "lock",
+        "blur",
+        "privacy"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.wallpaperDim": {
+      "title": "Lock backdrop dimming",
+      "type": "int",
+      "min": 0,
+      "max": 80,
+      "keywords": [
+        "lock",
+        "dim",
+        "darken",
+        "brightness"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.clockStyle": {
+      "title": "Lock clock style",
+      "enum": [
+        "modern",
+        "bold",
+        "split",
+        "stacked"
+      ],
+      "keywords": [
+        "lock",
+        "clock",
+        "typography",
+        "style"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.clockFormat": {
+      "title": "Lock clock format",
+      "enum": [
+        "24h",
+        "12h"
+      ],
+      "keywords": [
+        "lock",
+        "clock",
+        "24",
+        "12",
+        "time"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.clockFontSize": {
+      "title": "Lock clock size",
+      "type": "int",
+      "min": 48,
+      "max": 120,
+      "keywords": [
+        "lock",
+        "clock",
+        "font",
+        "size"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showClock": {
+      "title": "Show clock on the lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "clock"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showDate": {
+      "title": "Show date on the lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "date"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.dateFormat": {
+      "title": "Lock date format",
+      "enum": [
+        "full",
+        "short"
+      ],
+      "keywords": [
+        "lock",
+        "date",
+        "format"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showGreeting": {
+      "title": "Show a greeting",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "greeting",
+        "welcome"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.greetingText": {
+      "title": "Greeting text",
+      "type": "string",
+      "keywords": [
+        "lock",
+        "greeting",
+        "welcome",
+        "message"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.userDisplayName": {
+      "title": "Name on the lock screen",
+      "type": "string",
+      "keywords": [
+        "lock",
+        "user",
+        "name"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.userAvatarPath": {
+      "title": "Lock screen avatar",
+      "type": "string",
+      "keywords": [
+        "lock",
+        "avatar",
+        "picture",
+        "face"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.avatarShape": {
+      "title": "Avatar shape",
+      "enum": [
+        "circle",
+        "squircle",
+        "rounded"
+      ],
+      "keywords": [
+        "lock",
+        "avatar",
+        "shape"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showCapsLockWarning": {
+      "title": "Caps Lock warning",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "caps",
+        "warning"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showMedia": {
+      "title": "Media player on the lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "media",
+        "music",
+        "mpris"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showStatusPills": {
+      "title": "Status pills on the lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "battery",
+        "wifi",
+        "layout",
+        "status"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.showPowerButtons": {
+      "title": "Power buttons on the lock screen",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "power",
+        "reboot",
+        "shutdown",
+        "sleep"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.glassAcrylic": {
+      "title": "Acrylic glass panels",
+      "type": "bool",
+      "keywords": [
+        "lock",
+        "glass",
+        "acrylic",
+        "blur"
+      ],
+      "backend": "quickshell"
+    },
+    "lockscreen.idleLockMinutes": {
+      "title": "Lock after inactivity",
+      "type": "int",
+      "min": 0,
+      "max": 240,
+      "keywords": [
+        "lock",
+        "idle",
+        "timeout",
+        "automatic",
+        "hypridle"
+      ],
+      "backend": "hyprland"
+    },
+    "ai.mode": {
+      "title": "AI agent",
+      "enum": [
+        "hermes",
+        "antigravity",
+        "claude",
+        "codex"
+      ],
+      "keywords": [
+        "ai",
+        "agent",
+        "assistant",
+        "claude",
+        "codex",
+        "hermes",
+        "antigravity"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.permissions.hermes": {
+      "title": "Hermes permissions",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "permissions",
+        "hermes"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.permissions.antigravity": {
+      "title": "Antigravity permissions",
+      "enum": [
+        "all",
+        "ask"
+      ],
+      "keywords": [
+        "ai",
+        "permissions",
+        "antigravity",
+        "agy"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.permissions.claude": {
+      "title": "Claude Code permissions",
+      "enum": [
+        "ask",
+        "edits",
+        "all"
+      ],
+      "keywords": [
+        "ai",
+        "permissions",
+        "claude"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.permissions.codex": {
+      "title": "Codex permissions",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "permissions",
+        "codex"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.recentFolders": {
+      "title": "Recent AI working folders",
+      "type": "array",
+      "keywords": [
+        "ai",
+        "folder",
+        "directory",
+        "recent",
+        "workspace"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.panelWidth": {
+      "title": "AI panel width",
+      "type": "int",
+      "min": 300,
+      "max": 900,
+      "keywords": [
+        "ai",
+        "panel",
+        "width",
+        "size"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.openExpanded": {
+      "title": "Open the AI panel expanded",
+      "type": "boolean",
+      "keywords": [
+        "ai",
+        "panel",
+        "fullscreen",
+        "expanded"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.showThoughts": {
+      "title": "Show agent thinking",
+      "type": "boolean",
+      "keywords": [
+        "ai",
+        "thoughts",
+        "thinking",
+        "reasoning"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.warmOnOpen": {
+      "title": "Start the agent when the panel opens",
+      "type": "boolean",
+      "keywords": [
+        "ai",
+        "warm",
+        "start",
+        "preload"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.sendOnEnter": {
+      "title": "Enter sends the message",
+      "type": "boolean",
+      "keywords": [
+        "ai",
+        "enter",
+        "send",
+        "keyboard"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.reuseLastFolder": {
+      "title": "Reuse the last working folder",
+      "type": "boolean",
+      "keywords": [
+        "ai",
+        "folder",
+        "directory",
+        "reuse"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.terminal": {
+      "title": "Terminal used by the AI widget",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "terminal",
+        "kitty",
+        "install"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.disabledAgents": {
+      "title": "Hidden AI agents",
+      "type": "array",
+      "keywords": [
+        "ai",
+        "agent",
+        "hide",
+        "remove",
+        "disable"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.maxBudgetUsd": {
+      "title": "Spend cap per Claude Code conversation",
+      "type": "double",
+      "min": 0,
+      "max": 100,
+      "keywords": [
+        "ai",
+        "budget",
+        "cost",
+        "spend",
+        "limit",
+        "usd"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.models.antigravity": {
+      "title": "Antigravity model",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "model",
+        "antigravity",
+        "agy"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.models.claude": {
+      "title": "Claude Code model",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "model",
+        "claude"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.models.codex": {
+      "title": "Codex model",
+      "type": "string",
+      "keywords": [
+        "ai",
+        "model",
+        "codex"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.efforts.antigravity": {
+      "title": "Antigravity reasoning effort",
+      "enum": [
+        "",
+        "low",
+        "medium",
+        "high"
+      ],
+      "keywords": [
+        "ai",
+        "effort",
+        "reasoning",
+        "antigravity"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.efforts.claude": {
+      "title": "Claude Code reasoning effort",
+      "enum": [
+        "",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "keywords": [
+        "ai",
+        "effort",
+        "reasoning",
+        "claude"
+      ],
+      "backend": "quickshell"
+    },
+    "ai.extraDirs": {
+      "title": "Folders agents may touch beyond the working folder",
+      "type": "array",
+      "keywords": [
+        "ai",
+        "folder",
+        "directory",
+        "add-dir",
+        "access",
+        "allow"
+      ],
+      "backend": "quickshell"
+    }
+  },
+  "display.monitors": {
+    "type": "map",
+    "default": {},
+    "backend": "hyprland",
+    "title": "Monitor configuration"
+  }
+}

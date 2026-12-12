@@ -1,0 +1,12 @@
+ReadoutPopover 1.0 ReadoutPopover.qml
+CalendarPopover 1.0 CalendarPopover.qml
+ClockPopover 1.0 ClockPopover.qml
+CpuPopover 1.0 CpuPopover.qml
+TemperaturePopover 1.0 TemperaturePopover.qml
+MemoryPopover 1.0 MemoryPopover.qml
+SwapPopover 1.0 SwapPopover.qml
+VolumePopover 1.0 VolumePopover.qml
+BrightnessPopover 1.0 BrightnessPopover.qml
+NetworkPopover 1.0 NetworkPopover.qml
+BatteryPopover 1.0 BatteryPopover.qml
+KeyboardPopover 1.0 KeyboardPopover.qml
