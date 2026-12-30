@@ -1,8 +1,16 @@
 # Quasar Desktop
 
 A personal Hyprland and Quickshell desktop for Arch Linux, with a custom control center and an AI companion that lives on your desktop.
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/29134064-b661-4990-9fcf-cb7b14685b9b" />
+<img width="1190" height="784" alt="image" src="https://github.com/user-attachments/assets/2c1b4c4c-637d-4de4-a6c0-38f8f8116b41" />
+<img width="394" height="1078" alt="image" src="https://github.com/user-attachments/assets/5003b9d1-5f55-43fa-9ad9-5320526edab2" />
+<img width="392" height="1077" alt="image" src="https://github.com/user-attachments/assets/7b95152d-a4d6-4e30-ac37-5a332e54c01a" />
+<img width="391" height="1075" alt="image" src="https://github.com/user-attachments/assets/e9648872-603c-433c-a8df-7cd079342d48" />
+<img width="381" height="1078" alt="image" src="https://github.com/user-attachments/assets/e8c6dca3-d8f8-4a35-bbae-f4ef45d58283" />
+<img width="679" height="451" alt="image" src="https://github.com/user-attachments/assets/27e58bf7-aab2-4ba1-a602-6489aed8a723" />
 
-<img src="docs/images/companion-panel.png" alt="Quasar companion settings panel" width="380">
+
+
 
 Quasar brings desktop controls, chat, character avatars and integrations into one workspace. It is an early release: the installer and a graphical session have been tested in an Arch virtual machine, but different hardware and service providers still need testing.
 
