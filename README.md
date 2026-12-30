@@ -128,7 +128,7 @@ inside its `screencopy` section yourself.
 
 Choose the source carefully. In the tested Hyprland portal, a request limited
 to a window can still offer the whole screen, and the custom picker does not
-receive the application's requested source types. See [known issues](KNOWN_ISSUES.md).
+receive the application's requested source types.
 
 ## What has been tested
 
@@ -144,7 +144,7 @@ The standard Hyprland screen picker did not render in the software-rendered VM;
 the opt-in fallback above worked for a whole-screen capture. It has not been
 verified on other hardware or with every source type. The complete `--full`
 installation combined with a fresh local-model download has not been repeated
-end to end. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for details and other limitations.
+end to end.
 
 ## Repository layout
 
