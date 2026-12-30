@@ -254,7 +254,10 @@ Singleton {
     Timer {
         id: periodicScanTimer
         interval: 15000
-        running: root.wifiEnabled
+        // Disabled: background scanning every 15s forces rtw89_8852be into
+        // WL_25G_MCC channel-hopping (100ms+ latency spikes). Users can still
+        // scan on demand when opening the Wi-Fi popover or clicking Refresh.
+        running: false
         repeat: true
         onTriggered: root.scan()
     }
@@ -396,6 +399,25 @@ Singleton {
         _executeFallback(cmd);
     }
 
+    // Auto-disable native continuous Wi-Fi scanning so it doesn't force MCC
+    // channel-hopping (100ms+ latency sawtooth on Realtek rtw89_8852be).
+    Timer {
+        id: scanStopTimer
+        interval: 4500
+        repeat: false
+        onTriggered: {
+            if (root._wifiDevice && typeof root._wifiDevice.scannerEnabled !== "undefined") {
+                try {
+                    root._wifiDevice.scannerEnabled = false;
+                } catch (e) {
+                    // Fallback
+                }
+            }
+            root.scanning = false;
+            root.scanCompleted();
+        }
+    }
+
     /**
      * Trigger access point discovery scan
      */
@@ -408,6 +430,7 @@ Singleton {
                 // Fallback
             }
         }
+        scanStopTimer.restart();
         _executeFallback("nmcli dev wifi rescan 2>/dev/null; nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY dev wifi list 2>/dev/null | sed 's/:/|/g; s/\\\\|/:/g' || true");
     }
 

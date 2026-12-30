@@ -109,7 +109,18 @@ Scope {
                 }
                 return !targetFound && (Quickshell.screens.length > 0 && Quickshell.screens[0] === panelWindow.modelData);
             }
-            visible: AppearanceService.ready && ((GlobalService.overviewOpen && overviewScope.targetReady) || hideDelay.running) && panelWindow.isTargetScreen
+            property bool keepVisible: false
+            property bool animationOpen: false
+            visible: AppearanceService.ready && panelWindow.keepVisible && panelWindow.isTargetScreen
+            onVisibleChanged: {
+                if (visible && GlobalService.overviewOpen) openingDelay.restart();
+                else if (!visible) { openingDelay.stop(); animationOpen = false; }
+            }
+            Timer {
+                id: openingDelay
+                interval: 40
+                onTriggered: if (panelWindow.visible && GlobalService.overviewOpen) panelWindow.animationOpen = true
+            }
 
             WlrLayershell.namespace: "quickshell:overview"
             WlrLayershell.layer: WlrLayer.Top
@@ -170,7 +181,8 @@ Scope {
             // with the last frame of it still on screen -- less than one frame
             // of headroom -- and the tail end of the close read as a snap
             // rather than a fade. One frame of slack costs nothing.
-            interval: 170
+            interval: 220
+            onTriggered: panelWindow.keepVisible = false
         }
 
         Connections {
@@ -178,9 +190,21 @@ Scope {
             function onOverviewOpenChanged() {
                 if (GlobalService.overviewOpen) {
                     hideDelay.stop();
-                } else {
+                    if (overviewScope.targetReady) panelWindow.keepVisible = true;
+                    if (panelWindow.visible) openingDelay.restart();
+                } else if (panelWindow.keepVisible) {
+                    openingDelay.stop();
+                    panelWindow.animationOpen = false;
                     hideDelay.restart();
                 }
+            }
+        }
+
+        Connections {
+            target: overviewScope
+            function onTargetReadyChanged() {
+                if (overviewScope.targetReady && GlobalService.overviewOpen)
+                    panelWindow.keepVisible = true;
             }
         }
 
@@ -215,11 +239,11 @@ Scope {
             anchors.leftMargin: AppearanceService.barPosition === "left" ? contentWrap.barReach : 0
             anchors.rightMargin: AppearanceService.barPosition === "right" ? contentWrap.barReach : 0
 
-            opacity: GlobalService.overviewOpen ? 1.0 : 0.0
-            scale: GlobalService.overviewOpen ? 1.0 : 0.97
+            opacity: panelWindow.animationOpen ? 1.0 : 0.0
+            scale: panelWindow.animationOpen ? 1.0 : 0.97
 
-            Behavior on opacity { NumberAnimation { duration: 130; easing.type: Easing.OutQuad } }
-            Behavior on scale { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutQuad } }
+            Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
             Loader {
                 id: overviewLoader
