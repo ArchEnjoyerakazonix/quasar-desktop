@@ -1,29 +1,55 @@
 # Quasar Desktop
 
-A personal Hyprland and Quickshell desktop for Arch Linux, with a custom control center and an AI companion that lives on your desktop.
-<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/29134064-b661-4990-9fcf-cb7b14685b9b" />
-<img width="1190" height="784" alt="image" src="https://github.com/user-attachments/assets/2c1b4c4c-637d-4de4-a6c0-38f8f8116b41" />
-<img width="394" height="1078" alt="image" src="https://github.com/user-attachments/assets/5003b9d1-5f55-43fa-9ad9-5320526edab2" />
-<img width="392" height="1077" alt="image" src="https://github.com/user-attachments/assets/7b95152d-a4d6-4e30-ac37-5a332e54c01a" />
-<img width="391" height="1075" alt="image" src="https://github.com/user-attachments/assets/e9648872-603c-433c-a8df-7cd079342d48" />
-<img width="381" height="1078" alt="image" src="https://github.com/user-attachments/assets/e8c6dca3-d8f8-4a35-bbae-f4ef45d58283" />
-<img width="679" height="451" alt="image" src="https://github.com/user-attachments/assets/27e58bf7-aab2-4ba1-a602-6489aed8a723" />
+A personal Hyprland and Quickshell desktop for Arch Linux, with a custom control center, app launcher, wallpaper controls, and an AI companion that lives on your desktop.
 
+<p align="center">
+  <img width="100%" alt="Quasar Desktop" src="https://github.com/user-attachments/assets/29134064-b661-4990-9fcf-cb7b14685b9b" />
+</p>
 
+<p align="center">
+  <img width="62%" alt="Quasar Control Center" src="https://github.com/user-attachments/assets/2c1b4c4c-637d-4de4-a6c0-38f8f8116b41" />
+  <img width="35%" alt="Quasar Desktop App" src="https://github.com/user-attachments/assets/27e58bf7-aab2-4ba1-a602-6489aed8a723" />
+</p>
 
+<p align="center">
+  <img width="23%" alt="Quasar Panel 1" src="https://github.com/user-attachments/assets/5003b9d1-5f55-43fa-9ad9-5320526edab2" />
+  <img width="23%" alt="Quasar Panel 2" src="https://github.com/user-attachments/assets/7b95152d-a4d6-4e30-ac37-5a332e54c01a" />
+  <img width="23%" alt="Quasar Panel 3" src="https://github.com/user-attachments/assets/e9648872-603c-433c-a8df-7cd079342d48" />
+  <img width="23%" alt="Quasar Panel 4" src="https://github.com/user-attachments/assets/e8c6dca3-d8f8-4a35-bbae-f4ef45d58283" />
+</p>
 
 Quasar brings desktop controls, chat, character avatars and integrations into one workspace. It is an early release: the installer and a graphical session have been tested in an Arch virtual machine, but different hardware and service providers still need testing.
 
 ## What's included
 
-- **Desktop shell:** a bar, quick settings, notifications, workspace overview, media controls, and desktop customization.
-- **AI companion:** selectable characters with animated states, chat, voice settings, and editable behavior and character profiles.
+- **Quasar Control Center (`apps/control-center/`):** custom Qt/QML settings app for Hyprland, desktop personalization, display, sound, Bluetooth, network, battery, storage, updates, keyboard/input, and shell quick settings.
+- **Quasar Launcher (`apps/quasar/`):** fast Qt/QML application launcher and manager.
+- **Session Dialog (`apps/session-dialog/`):** custom power/session menu (lock, logout, reboot, shutdown).
+- **Desktop shell (`config/quickshell/quasar/`):** status bar, quick settings, notifications, workspace overview, media controls, screen-snip/OCR tools, and desktop customization.
+- **Wallpaper Manager (`config/hypr/wallpaper-daemon/`, `config/hypr/scripts/wallpaper_gui.py`):** separate static, GIF, and video (`hyprpaper` / `mpvpaper`) wallpapers per workspace and monitor. *(Note: the standalone QuickSwitcher hub is not bundled in this repo.)*
+- **AI companion (`config/quickshell/chibi-pet/`):** selectable characters with animated states, chat, voice settings, and editable behavior and character profiles.
 - **Models and integrations:** agent backends and direct OpenAI-compatible endpoints, including local Ollama. The plugin registry supports integrations such as MCP and n8n; individual providers and services need their own setup and credentials.
-- **Wallpaper controls:** separate static, GIF, or video wallpapers for workspaces and monitors.
-- **Desktop apps:** a launcher, control center, and session dialog.
 - **Installer and recovery:** package installation, configuration backup, first-login guidance, and a restore tool.
+- **Optional hardware fixes (`system/`):** opt-in templates for Realtek `rtw89` Wi-Fi latency/power-save tweaks (not installed automatically).
 
 Plugin entries and provider options are not a guarantee that the corresponding service is installed, authenticated, or available. The local text model is optional and does not provide voice by itself.
+
+## Default Keybinds
+
+| Shortcut | Action |
+| --- | --- |
+| `Super + Space` / `Super + D` / `Super + R` / `Alt + Space` | Toggle Quasar Launcher |
+| `Super + I` | Open Quasar Control Center (Settings) |
+| `Super + W` | Open Wallpaper Picker |
+| `Super + A` | Open Kitty terminal |
+| `Super + F` | Open Dolphin file manager |
+| `Super + Q` | Smart close active window |
+| `Super + Z` | Toggle fullscreen |
+| `Super + U` | Toggle left control/companion panel |
+| `Super + H` / `Super + G` (hold) | Toggle AI voice companion / Push-to-talk |
+| `Super + M` | Toggle audio visualizer |
+| `Super + Shift + S` / `Super + Shift + X` | Screenshot / OCR snip |
+| `Ctrl + Alt + Delete` / `Power` | Open Session Dialog |
 
 ## Requirements
 
@@ -62,6 +88,10 @@ To also install Ollama and download a local text model:
 The model download needs additional bandwidth, storage, and memory. If an AI backend profile already exists, the installer keeps it; select the local model in the panel instead. See `./install.sh --help` for all options, including `--skip-packages` for systems where the listed packages are already installed.
 
 Log in to a **Hyprland** session after installation. If you enabled SDDM, graphical login takes effect on the next boot. The first session displays a welcome notification with setup guidance. Cloud models, voice providers, external accounts and workflows must be connected separately.
+
+## Optional Realtek `rtw89` Wi-Fi Fix
+
+If you experience 100ms+ periodic latency spikes on Realtek `rtw89_8852be` cards, `config/quickshell/quasar/services/NetworkService.qml` already disables periodic 15s background scanning. Optional modprobe and NetworkManager templates are documented in [system/README.md](system/README.md).
 
 ## Status, backups and recovery
 
@@ -123,7 +153,8 @@ end to end. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for details and other limitat
 | `config/hypr/` | Hyprland configuration, bindings and wallpaper integration |
 | `config/quickshell/quasar/` | Shell, panels and services |
 | `config/quickshell/chibi-pet/` | Companion, voice code and bundled assets |
-| `apps/` | Launcher, control center and session dialog |
+| `apps/` | Quasar Launcher, Control Center and Session Dialog |
+| `system/` | Optional hardware fixes (`rtw89` Wi-Fi modprobe & NetworkManager templates) |
 | `data/` | Default avatars and optional companion services |
 | `installer/` | Installation, deployment and recovery tests |
 
