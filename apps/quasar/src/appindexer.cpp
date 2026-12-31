@@ -217,8 +217,8 @@ void AppIndexer::launch(const QString& execStr)
         return;
     }
 
-    // 3. Slash action command launch
-    if (exec.startsWith("/")) {
+    // 3. Slash action command launch (single-segment "/cmd", not absolute paths like "/opt/app/bin %u")
+    if (exec.startsWith('/') && exec.indexOf('/', 1) == -1) {
         Platform::detachedStart("bash", {"-c", exec});
         return;
     }
