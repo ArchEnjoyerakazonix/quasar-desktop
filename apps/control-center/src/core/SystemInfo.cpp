@@ -74,11 +74,12 @@ QString SystemInfo::ramAmount() const
 {
     QFile file(QStringLiteral("/proc/meminfo"));
     if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QTextStream in(&file);
-        while (!in.atEnd()) {
-            QString line = in.readLine();
-            if (line.startsWith(QLatin1String("MemTotal:"))) {
-                QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        // /proc/meminfo reports size 0, so QTextStream::atEnd() returns true immediately.
+        const QByteArray data = file.readAll();
+        for (const QByteArray &rawLine : data.split('\n')) {
+            if (rawLine.startsWith("MemTotal:")) {
+                const QString line = QString::fromLatin1(rawLine);
+                const QStringList parts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
                 if (parts.size() >= 2) {
                     double kb = parts[1].toDouble();
                     double gb = kb / (1024.0 * 1024.0);
@@ -87,7 +88,7 @@ QString SystemInfo::ramAmount() const
             }
         }
     }
-    return QStringLiteral("16.0 GB RAM");
+    return QStringLiteral("Unknown RAM");
 }
 
 void SystemInfo::scanGpus()

@@ -124,7 +124,7 @@ private:
 
     QString m_layoutMode = "list";
     QString m_backgroundColor = "#11111b";
-    double m_bgOpacity = 0.85;
+    double m_bgOpacity = 0.94;
     QString m_cardColor = "#1e1e2e";
     double m_cardOpacity = 0.90;
     QString m_accentColor = "#89b4fa";
