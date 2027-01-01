@@ -20,7 +20,7 @@ import Quickshell
 Singleton {
     id: root
 
-    // "<menuId>@<screenName>", e.g. "files@DP-2". Empty string = nothing open.
+    // "<menuId>@<screenName>", e.g. "files@HDMI-A-1". Empty string = nothing open.
     property string activeKey: ""
     property string hoverOpenedKey: ""
 

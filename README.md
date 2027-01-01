@@ -22,11 +22,11 @@ Quasar brings desktop controls, chat, character avatars and integrations into on
 
 ## What's included
 
-- **Quasar Control Center (`apps/control-center/`):** custom Qt/QML settings app for Hyprland, desktop personalization, display, sound, Bluetooth, network, battery, storage, updates, keyboard/input, and shell quick settings.
-- **Quasar Launcher (`apps/quasar/`):** fast Qt/QML application launcher and manager.
-- **Session Dialog (`apps/session-dialog/`):** custom power/session menu (lock, logout, reboot, shutdown).
-- **Desktop shell (`config/quickshell/quasar/`):** status bar, quick settings, notifications, workspace overview, media controls, screen-snip/OCR tools, and desktop customization.
-- **Wallpaper Manager (`config/hypr/wallpaper-daemon/`, `config/hypr/scripts/wallpaper_gui.py`):** separate static, GIF, and video (`hyprpaper` / `mpvpaper`) wallpapers per workspace and monitor. *(Note: the standalone QuickSwitcher hub is not bundled in this repo.)*
+- **Quasar Control Center (`apps/control-center/`):** custom Qt/QML settings app for Hyprland, desktop personalization (including built-in **Default** and **Apple Liquid Glass** themes), display, sound, Bluetooth, network, battery, storage, updates, keyboard/input, and shell quick settings.
+- **Quasar Launcher (`apps/quasar/`):** fast Qt/QML application launcher and manager with Liquid Glass support.
+- **Session Dialog (`apps/session-dialog/`):** custom power/session menu (lock, logout, reboot, shutdown) with 2-click confirmation against accidental presses.
+- **Desktop shell (`config/quickshell/quasar/`):** status bar, quick settings (with live power profile refresh and 2-click reboot/shutdown confirmation), notifications, workspace overview, **Quasar Video widget** (`VideoMenu.qml` reading `quasar-video` state live), media controls, screen-snip/OCR tools, and Apple Liquid Glass surfaces.
+- **Wallpaper Switcher & Manager (`apps/wallpaper-switcher/`, `config/hypr/wallpaper-daemon/`, `config/hypr/scripts/wallpaper_gui.py`):** QML wallpaper switcher with Liquid Glass styling plus separate static, GIF, and video (`hyprpaper` / `mpvpaper`) wallpapers per workspace and monitor.
 - **AI companion (`config/quickshell/chibi-pet/`):** selectable characters with animated states, chat, voice settings, and editable behavior and character profiles.
 - **Models and integrations:** agent backends and direct OpenAI-compatible endpoints, including local Ollama. The plugin registry supports integrations such as MCP and n8n; individual providers and services need their own setup and credentials.
 - **Installer and recovery:** package installation, configuration backup, first-login guidance, and a restore tool.

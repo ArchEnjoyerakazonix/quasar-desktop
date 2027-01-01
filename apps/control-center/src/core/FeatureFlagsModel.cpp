@@ -60,10 +60,10 @@ void FeatureFlagsModel::loadFlags()
         {QStringLiteral("title"), QStringLiteral("Experimental HDR / Wide Color Gamut")},
         {QStringLiteral("description"), QStringLiteral("Enables 10-bit color pipelines and experimental HDR tonemapping curves.")},
         {QStringLiteral("maturity"), QStringLiteral("experimental")},
-        {QStringLiteral("supported"), false}, // I12: Hardware display eDP-1 is 8-bit SDR
+        {QStringLiteral("supported"), false}, // Hardware check: assumes standard 8-bit SDR display unless overridden
         {QStringLiteral("enabled"), false},
         {QStringLiteral("requiresRestart"), true},
-        {QStringLiteral("warning"), QStringLiteral("Display eDP-1 reports standard 8-bit sRGB color gamut. Hardware unsupported.")}
+        {QStringLiteral("warning"), QStringLiteral("Your display may only support standard 8-bit sRGB color gamut.")}
     });
 
     m_flags = list;

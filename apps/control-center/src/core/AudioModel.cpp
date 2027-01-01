@@ -489,7 +489,7 @@ void AudioModel::parseWpctlStatus(const QString &text)
                         if (!isAvailable && !isDef) {
                             continue; // Hide empty/disconnected HDMI port
                         }
-                        cleanName = QStringLiteral("HP Armada Display Audio (DP-2)");
+                        cleanName = QStringLiteral("External Display Audio (HDMI/DP)");
                     } else if (cleanName.startsWith(QLatin1String("Speaker"))) {
                         cleanName = QStringLiteral("Built-in Speakers");
                     } else if (cleanName.contains(QLatin1String("Canyon"))) {

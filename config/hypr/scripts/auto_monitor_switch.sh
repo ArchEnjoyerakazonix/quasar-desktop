@@ -40,14 +40,42 @@ external_connected() {
 # Проверено дословно на живом композиторе: action -> dpms=true, state ->
 # dpms=false. Отсюда и брался чёрный экран после загрузки, который оживал от
 # первого щелчка мышью: рабочий стол был поднят, панель — выключена.
+detect_external_output() {
+    local status_file name
+    for status_file in /sys/class/drm/card*-*/status; do
+        [[ "$status_file" == *"eDP"* ]] && continue
+        [ -f "$status_file" ] || continue
+        if [ "$(cat "$status_file" 2>/dev/null)" = "connected" ]; then
+            name="$(basename "$(dirname "$status_file")")"
+            # Strip cardN- prefix (e.g. card1-HDMI-A-1 -> HDMI-A-1)
+            echo "${name#card*-}"
+            return 0
+        fi
+    done
+    return 1
+}
+
+detect_internal_output() {
+    local status_file name
+    for status_file in /sys/class/drm/card*-*eDP*/status; do
+        [ -f "$status_file" ] || continue
+        name="$(basename "$(dirname "$status_file")")"
+        echo "${name#card*-}"
+        return 0
+    done
+    echo "eDP-1"
+}
+
 handle_event() {
-    if external_connected; then
-        # Внешний — главный, ноутбук слева от него.
-        place "DP-2" "0x0"
-        place "eDP-1" "-1920x0"
+    local ext_out int_out
+    int_out="$(detect_internal_output)"
+    if ext_out="$(detect_external_output)"; then
+        # External display as primary, internal panel to its left.
+        place "$ext_out" "0x0"
+        place "$int_out" "-1920x0"
         hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' >/dev/null 2>&1
     else
-        place "eDP-1" "0x0"
+        place "$int_out" "0x0"
         hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' >/dev/null 2>&1
     fi
 }
