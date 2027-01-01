@@ -154,3 +154,6 @@ hl.window_rule({ name = "chatgpt-pet-floating", match = { class = "^Chatgpt$", f
 
 -- GeForce NOW desktop client (XWayland CEF): skip heavy blur/shadow passes
 hl.window_rule({ name = "geforcenow-perf", match = { class = "^GeForceNOW$" }, no_blur = true, no_shadow = true })
+
+-- Quasar Glass Browser (Rust + GTK4 + WebKitGTK 6.0): Apple Liquid Glass blur & rounding
+hl.window_rule({ name = "quasar-browser-glass", match = { class = "^org\\.quasar\\.Browser$" }, rounding = 20, border_size = 1 })

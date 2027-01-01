@@ -956,6 +956,9 @@ Scope {
                                 AmbientMenu   { screenName: barWindow.screenName
                                                 visible: !barWindow.isVertical
                                                          && AppearanceService.isModuleEnabled("ambient") }
+                                VideoMenu     { screenName: barWindow.screenName
+                                                visible: !barWindow.isVertical
+                                                         && AppearanceService.isModuleEnabled("video") }
                                 CompanionMenu { screenName: barWindow.screenName
                                                 visible: !barWindow.isVertical
                                                          && AppearanceService.isModuleEnabled("companion") }
@@ -2527,6 +2530,9 @@ Scope {
                                 AmbientMenu   { screenName: barWindow.screenName
                                                 visible: barWindow.isVertical
                                                          && AppearanceService.isModuleEnabled("ambient") }
+                                VideoMenu     { screenName: barWindow.screenName
+                                                visible: barWindow.isVertical
+                                                         && AppearanceService.isModuleEnabled("video") }
                                 CompanionMenu { screenName: barWindow.screenName
                                                 visible: barWindow.isVertical
                                                          && AppearanceService.isModuleEnabled("companion") }

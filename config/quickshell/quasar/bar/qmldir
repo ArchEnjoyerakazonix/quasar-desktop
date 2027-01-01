@@ -17,6 +17,7 @@ InfoMenu 1.0 InfoMenu.qml
 TasksMenu 1.0 TasksMenu.qml
 AudioMenu 1.0 AudioMenu.qml
 AmbientMenu 1.0 AmbientMenu.qml
+VideoMenu 1.0 VideoMenu.qml
 CompanionMenu 1.0 CompanionMenu.qml
 BarIsland 1.0 BarIsland.qml
 MediaPill 1.0 MediaPill.qml
