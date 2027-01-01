@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Keep startup and IPC serialized so rapid invocations cannot open two overlays.
+set -u
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+lock_dir="${XDG_RUNTIME_DIR:-/tmp}/quickswitcher-${UID}"
+mkdir -p -m 700 -- "$lock_dir" || exit 1
+exec 9>"$lock_dir/instance.lock"
+if ! flock -n 9; then
+    # The first process can hold the lock before its IPC handler is ready.
+    for ((attempt=0; attempt<50; attempt++)); do
+        if quickshell ipc -p "$DIR" call switcher openPicker &>/dev/null; then exit 0; fi
+        sleep 0.1
+    done
+    printf '%s\n' 'QuickSwitcher is starting but its IPC endpoint did not become ready.' >&2
+    exit 1
+fi
+# Recover from an orphaned Quickshell process if its launcher was killed.
+if quickshell ipc -p "$DIR" call switcher openPicker &>/dev/null; then exit 0; fi
+focused_mon="$(hyprctl monitors -j 2>/dev/null | jq -r '.[] | select(.focused) | .name' 2>/dev/null | head -n1)"
+QUICKSWITCHER_MONITOR="$focused_mon" quickshell -p "$DIR" "$@" 9>&- &
+child=$!
+wait "$child"
