@@ -94,12 +94,18 @@ ColumnLayout {
         implicitHeight: root.cardHeight
         Layout.preferredHeight: root.cardHeight
 
-        radius: 16
-        color: AppearanceService.colSurfaceContainerHigh
+        radius: AppearanceService.isLiquidGlass ? 20 : 16
+        color: AppearanceService.isLiquidGlass ? AppearanceService.glassCardFill : AppearanceService.colSurfaceContainerHigh
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, 0.06)
+        border.color: AppearanceService.isLiquidGlass ? AppearanceService.glassRimSoft : Qt.rgba(1, 1, 1, 0.06)
         clip: true
         antialiasing: true
+
+        LiquidGlassOverlay {
+            radius: cardBody.radius
+            sheenOpacity: 0.14
+            showBorder: false
+        }
 
         // ── верх: место и температура слева, состояние справа ────────────────
         Item {

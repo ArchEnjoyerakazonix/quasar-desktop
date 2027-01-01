@@ -47,6 +47,24 @@ hl.layer_rule({ match = { namespace = "quickshell:statusbar" }, xray = false })
 hl.layer_rule({ match = { namespace = "quickshell:popup" }, blur = true })
 hl.layer_rule({ match = { namespace = "quickshell:popup" }, ignore_alpha = 0.05 })
 hl.layer_rule({ match = { namespace = "quickshell:popup" }, xray = false })
+hl.layer_rule({ match = { namespace = "quickshell:dock" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickshell:dock" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quickshell:dock" }, xray = false })
+hl.layer_rule({ match = { namespace = "quickshell:leftcenter" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickshell:leftcenter" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quickshell:leftcenter" }, xray = false })
+hl.layer_rule({ match = { namespace = "quickshell:notifications" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickshell:notifications" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quickshell:notifications" }, xray = false })
+hl.layer_rule({ match = { namespace = "quickshell:tasks" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickshell:tasks" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quickshell:tasks" }, xray = false })
+hl.layer_rule({ match = { namespace = "quasar" }, blur = true })
+hl.layer_rule({ match = { namespace = "quasar" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quasar" }, xray = false })
+hl.layer_rule({ match = { namespace = "quickswitcher:overlay" }, blur = true })
+hl.layer_rule({ match = { namespace = "quickswitcher:overlay" }, ignore_alpha = 0.05 })
+hl.layer_rule({ match = { namespace = "quickswitcher:overlay" }, xray = false })
 
 -- Quasar / Quasar Session Dialog
 hl.window_rule({match = {class = "^org.quasar.SessionDialog$"}, float = true})
@@ -133,3 +151,6 @@ hl.window_rule({ match = { class = "^zen-drawer$" }, animation = "slide left" })
 -- ChatGPT's floating XWayland pet uses a large transparent surface.
 -- Blurring that surface obscures the entire desktop; allow activation for its input.
 hl.window_rule({ name = "chatgpt-pet-floating", match = { class = "^Chatgpt$", float = true, xwayland = true }, no_blur = true, pin = true, focus_on_activate = true })
+
+-- GeForce NOW desktop client (XWayland CEF): skip heavy blur/shadow passes
+hl.window_rule({ name = "geforcenow-perf", match = { class = "^GeForceNOW$" }, no_blur = true, no_shadow = true })

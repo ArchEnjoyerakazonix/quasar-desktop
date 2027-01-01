@@ -31,17 +31,23 @@ Item {
         anchors.rightMargin: 4
         anchors.topMargin: 2
         anchors.bottomMargin: 2
-        radius: typeof ThemeManager !== "undefined" ? Math.min(ThemeManager.borderRadius, 6) : 6
+        radius: (typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+            ? 14
+            : (typeof ThemeManager !== "undefined" ? Math.min(ThemeManager.borderRadius, 6) : 6)
 
         // Glass "pill" highlight: translucent accent fill + hairline border
         // instead of a solid slab — reads as premium and keeps text legible.
         color: (mouseArea.containsMouse || isCurrentItem) ?
-            Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa",
-                     isCurrentItem ? 0.22 : 0.12) :
+            ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+                ? Qt.rgba(1, 1, 1, isCurrentItem ? 0.16 : 0.09)
+                : Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa",
+                           isCurrentItem ? 0.22 : 0.12)) :
             "transparent"
         border.color: (mouseArea.containsMouse || isCurrentItem) ?
-            Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa",
-                     isCurrentItem ? 0.55 : 0.25) :
+            ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+                ? Qt.rgba(1, 1, 1, isCurrentItem ? 0.34 : 0.18)
+                : Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa",
+                           isCurrentItem ? 0.55 : 0.25)) :
             "transparent"
         border.width: 1
 

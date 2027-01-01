@@ -19,6 +19,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import "../services"
+import "../widgets"
 
 Rectangle {
     id: card
@@ -36,9 +37,17 @@ Rectangle {
     antialiasing: true
     clip: true
     border.width: 1
-    border.color: AppearanceService.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06)
+    border.color: AppearanceService.isLiquidGlass
+        ? AppearanceService.glassRimSoft
+        : (AppearanceService.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06))
 
     color: card.interactive && card.hovered ? CCTheme.cardBgHover : CCTheme.cardBg
+
+    LiquidGlassOverlay {
+        radius: card.radius
+        sheenOpacity: 0.12
+        showBorder: false
+    }
 
     implicitWidth: (card.contentItem ? card.contentItem.implicitWidth : holder.childrenRect.width)
                    + card.padding * 2

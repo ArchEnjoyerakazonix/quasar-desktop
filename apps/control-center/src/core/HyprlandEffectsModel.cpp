@@ -169,7 +169,8 @@ HyprlandEffectsModel::HyprlandEffectsModel(QObject *parent)
 {
     if (m_store) {
         connect(m_store, &SettingsStore::changed, this, [this](const QString &path) {
-            if (path.startsWith(QLatin1String("appearance.cornerRadius")) ||
+            if (path == QLatin1String("appearance.theme") ||
+                path.startsWith(QLatin1String("appearance.cornerRadius")) ||
                 path.startsWith(QLatin1String("appearance.effects.")) ||
                 path.startsWith(QLatin1String("windowManager.")) ||
                 path.startsWith(QLatin1String("appearance.accentColor"))) {
@@ -501,8 +502,14 @@ void HyprlandEffectsModel::persistEffectsToLua()
       << "-- Do not edit manually; changes will be overwritten.\n\n";
 
     // Decoration + blur
+    const bool isLiquidGlass = m_store && m_store->value(QStringLiteral("appearance.theme")).toString() == QLatin1String("liquid-glass");
     double activeOp = activeOpacity() / 100.0;
     double inactiveOp = inactiveOpacity() / 100.0;
+    const QString blurSize       = isLiquidGlass ? QStringLiteral("8") : QStringLiteral("10");
+    const QString blurBrightness = isLiquidGlass ? QStringLiteral("0.90") : QStringLiteral("0.75");
+    const QString blurContrast   = isLiquidGlass ? QStringLiteral("1.05") : QStringLiteral("1.15");
+    const QString blurVibrancy   = isLiquidGlass ? QStringLiteral("0.35") : QStringLiteral("0.25");
+    const QString blurNoise      = isLiquidGlass ? QStringLiteral("0.01") : QStringLiteral("0.02");
     s << "hl.config({\n"
       << "    decoration = {\n"
       << "        rounding = " << cornerRadius() << ",\n"
@@ -510,7 +517,20 @@ void HyprlandEffectsModel::persistEffectsToLua()
       << "        inactive_opacity = " << QString::number(inactiveOp, 'f', 2) << ",\n"
       << "        blur = {\n"
       << "            enabled = " << (blurEnabled() ? "true" : "false") << ",\n"
+      << "            size = " << blurSize << ",\n"
       << "            passes = " << blurPasses() << ",\n"
+      << "            brightness = " << blurBrightness << ",\n"
+      << "            contrast = " << blurContrast << ",\n"
+      << "            vibrancy = " << blurVibrancy << ",\n"
+      << "            new_optimizations = true,\n";
+    if (isLiquidGlass) {
+        s << "            vibrancy_darkness = 0.0,\n";
+    }
+    s << "            noise = " << blurNoise << ",\n"
+      << "            ignore_opacity = true,\n"
+      << "            popups = true,\n"
+      << "            popups_ignorealpha = 0.05,\n"
+      << "            xray = false,\n"
       << "        },\n"
       << "    },\n"
       << "    general = {\n"
@@ -575,9 +595,35 @@ void HyprlandEffectsModel::applyAllToHyprland()
     if (inactBorder.isEmpty())
         inactBorder = QStringLiteral("#565f89");
 
+    const bool isLiquidGlass = m_store->value(QStringLiteral("appearance.theme")).toString() == QLatin1String("liquid-glass");
+
     int borderSize = m_store->value(QStringLiteral("windowManager.borderSize")).toInt();
     if (borderSize <= 0)
         borderSize = 0;
+
+    const QString activeBorderColor = (isLiquidGlass && borderSize > 0)
+        ? QStringLiteral("rgba(ffffff48)")
+        : toHyprColor(actBorder);
+    const QString inactiveBorderColor = (isLiquidGlass && borderSize > 0)
+        ? QStringLiteral("rgba(ffffff1c)")
+        : toHyprColor(inactBorder, 80);
+
+    const QString blurExtra = isLiquidGlass
+        ? QStringLiteral(
+            "            size = 8,\n"
+            "            brightness = 0.90,\n"
+            "            contrast = 1.05,\n"
+            "            vibrancy = 0.35,\n"
+            "            vibrancy_darkness = 0.0,\n"
+            "            noise = 0.01,\n"
+            "            new_optimizations = true,\n")
+        : QStringLiteral(
+            "            size = 10,\n"
+            "            brightness = 0.75,\n"
+            "            contrast = 1.15,\n"
+            "            vibrancy = 0.25,\n"
+            "            noise = 0.02,\n"
+            "            new_optimizations = true,\n");
 
     QString lua = QStringLiteral(
         "hl.config({\n"
@@ -596,20 +642,26 @@ void HyprlandEffectsModel::applyAllToHyprland()
         "        inactive_opacity = %8,\n"
         "        blur = {\n"
         "            enabled = %9,\n"
-        "            passes = %10\n"
+        "            passes = %10,\n"
+        "%11"
+        "            ignore_opacity = true,\n"
+        "            popups = true,\n"
+        "            popups_ignorealpha = 0.05,\n"
+        "            xray = false\n"
         "        }\n"
         "    }\n"
         "})")
         .arg(QString::number(gapsIn))
         .arg(QString::number(gapsOut))
         .arg(QString::number(borderSize))
-        .arg(toHyprColor(actBorder))
-        .arg(toHyprColor(inactBorder, 80))
+        .arg(activeBorderColor)
+        .arg(inactiveBorderColor)
         .arg(QString::number(rounding))
         .arg(QString::number(actOp, 'f', 2))
         .arg(QString::number(inactOp, 'f', 2))
         .arg(blur ? QStringLiteral("true") : QStringLiteral("false"))
-        .arg(QString::number(passes));
+        .arg(QString::number(passes))
+        .arg(blurExtra);
 
     sendHyprlandEval(lua);
 

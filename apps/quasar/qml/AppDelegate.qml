@@ -27,13 +27,19 @@ Item {
         id: background
         anchors.fill: parent
         anchors.margins: 4
-        radius: typeof ThemeManager !== "undefined" ? ThemeManager.borderRadius : 12
-        color: (mouseArea.containsMouse || isCurrentItem) ? 
-            Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa", 0.25) : 
+        radius: (typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+            ? 14
+            : (typeof ThemeManager !== "undefined" ? ThemeManager.borderRadius : 12)
+        color: (mouseArea.containsMouse || isCurrentItem) ?
+            ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+                ? Qt.rgba(1, 1, 1, isCurrentItem ? 0.18 : 0.10)
+                : Qt.alpha(typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa", 0.25)) :
             "transparent"
 
-        border.color: isCurrentItem ? 
-            (typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa") : 
+        border.color: isCurrentItem ?
+            ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+                ? Qt.rgba(1, 1, 1, 0.36)
+                : (typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa")) :
             "transparent"
         border.width: isCurrentItem ? 1 : 0
 

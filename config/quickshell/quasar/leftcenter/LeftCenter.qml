@@ -256,6 +256,15 @@ Scope {
             bottomLeftRadius: root.expanded ? card.radius : 0
             clip: true
 
+            LiquidGlassOverlay {
+                topLeftRadius: card.topLeftRadius
+                topRightRadius: card.topRightRadius
+                bottomLeftRadius: card.bottomLeftRadius
+                bottomRightRadius: card.bottomRightRadius
+                sheenOpacity: 0.14
+                showBorder: false
+            }
+
             // Свой щелчок наружу не пускаем, иначе шторка закрывалась бы от
             // нажатия на собственное содержимое.
             MouseArea { anchors.fill: parent }
@@ -271,7 +280,11 @@ Scope {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 34
                     radius: 17
-                    color: Qt.alpha(AppearanceService.colOnSurface, 0.06)
+                    color: AppearanceService.isLiquidGlass
+                        ? AppearanceService.glassPillFill
+                        : Qt.alpha(AppearanceService.colOnSurface, 0.06)
+                    border.width: AppearanceService.isLiquidGlass ? 1 : 0
+                    border.color: AppearanceService.glassRimSoft
 
                     RowLayout {
                         anchors.fill: parent

@@ -9,19 +9,25 @@ Rectangle {
 
     width: parent ? parent.width - 32 : 600
     height: (typeof ThemeManager !== "undefined" ? ThemeManager.fontSize : 14) * 2 + 16
-    radius: typeof ThemeManager !== "undefined" ? ThemeManager.borderRadius : 10
+    radius: (typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+        ? height / 2
+        : (typeof ThemeManager !== "undefined" ? ThemeManager.borderRadius : 10)
 
-    color: Qt.alpha(
-        typeof ThemeManager !== "undefined" ? ThemeManager.cardColor : "#1e1e2e",
-        typeof ThemeManager !== "undefined" ? ThemeManager.cardOpacity : 0.9
-    )
-    border.color: isFocused ? 
-        (typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa") : 
-        (typeof ThemeManager !== "undefined" ? ThemeManager.borderColor : "#313244")
+    color: (typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+        ? (ThemeManager.darkScheme ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.65))
+        : Qt.alpha(
+            typeof ThemeManager !== "undefined" ? ThemeManager.cardColor : "#1e1e2e",
+            typeof ThemeManager !== "undefined" ? ThemeManager.cardOpacity : 0.9
+        )
+    border.color: (typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass)
+        ? (isFocused ? "#64D2FF" : (ThemeManager.darkScheme ? Qt.rgba(1, 1, 1, 0.30) : Qt.rgba(1, 1, 1, 0.85)))
+        : (isFocused ?
+            (typeof ThemeManager !== "undefined" ? ThemeManager.accentColor : "#89b4fa") :
+            (typeof ThemeManager !== "undefined" ? ThemeManager.borderColor : "#313244"))
     // Focus glow: the border thickens slightly and stays animated
     border.width: isFocused ?
-        (typeof ThemeManager !== "undefined" ? ThemeManager.borderWidth : 1) + 1 :
-        (typeof ThemeManager !== "undefined" ? ThemeManager.borderWidth : 1)
+        ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass) ? 1.5 : (typeof ThemeManager !== "undefined" ? ThemeManager.borderWidth : 1) + 1) :
+        ((typeof ThemeManager !== "undefined" && ThemeManager.liquidGlass) ? 1 : (typeof ThemeManager !== "undefined" ? ThemeManager.borderWidth : 1))
 
     Behavior on border.color {
         ColorAnimation { duration: 150 }

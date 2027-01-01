@@ -249,6 +249,15 @@ Scope {
             Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
             Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
+            LiquidGlassOverlay {
+                topLeftRadius: card.topLeftRadius
+                topRightRadius: card.topRightRadius
+                bottomLeftRadius: card.bottomLeftRadius
+                bottomRightRadius: card.bottomRightRadius
+                sheenOpacity: 0.14
+                showBorder: false
+            }
+
             // Swallow clicks so the dismiss handler underneath never sees them,
             // and put the caret back in the composer: a planner you have to
             // click before you can type is a planner you stop using.

@@ -46,8 +46,6 @@ Scope {
                 // 36 written here, so the slider in the settings app moved a
                 // number that nothing read.
                 readonly property int thickness: Math.max(24, AppearanceService.barCustomHeight)
-                // Keep the essential controls readable on narrow displays.
-                readonly property bool compactWidth: !isVertical && screen && screen.width < 1100
                 // The bar's insides were drawn for a 36px bar. A thicker bar
                 // should be a bigger bar, not the same one with dead space
                 // above and below it, so the pills and icons are multiples of
@@ -516,7 +514,8 @@ Scope {
                         target: typeof GlobalService !== "undefined" ? GlobalService : null
                         property: "barSurfaceVisible"
                         value: barWindow.barRevealed
-                               && AppearanceService.barBackgroundMode !== "transparent"
+                               && (AppearanceService.isLiquidGlass
+                                   || AppearanceService.barBackgroundMode !== "transparent")
                     }
                     Binding {
                         target: typeof GlobalService !== "undefined" ? GlobalService : null
@@ -601,14 +600,28 @@ Scope {
                         // видны обои.
                         visible: AppearanceService.barShape !== "groups"
 
-                        color: AppearanceService.barBackgroundMode === "transparent" ? "transparent" : AppearanceService.barBgColor
-                        opacity: AppearanceService.barBackgroundMode === "glass" ? AppearanceService.barOpacity : 1.0
-                        border.width: (AppearanceService.barBackgroundMode === "transparent" || !AppearanceService.barBorder) ? 0 : 1.5
-                        border.color: AppearanceService.barBackgroundMode === "transparent" ? "transparent" : AppearanceService.barBorderColor
+                        color: AppearanceService.isLiquidGlass
+                               ? AppearanceService.glassFill
+                               : (AppearanceService.barBackgroundMode === "transparent" ? "transparent" : AppearanceService.barBgColor)
+                        opacity: AppearanceService.isLiquidGlass
+                                 ? 1.0
+                                 : (AppearanceService.barBackgroundMode === "glass" ? AppearanceService.barOpacity : 1.0)
+                        border.width: AppearanceService.isLiquidGlass
+                                      ? 1
+                                      : ((AppearanceService.barBackgroundMode === "transparent" || !AppearanceService.barBorder) ? 0 : 1.5)
+                        border.color: AppearanceService.isLiquidGlass
+                                      ? AppearanceService.glassRimSoft
+                                      : (AppearanceService.barBackgroundMode === "transparent" ? "transparent" : AppearanceService.barBorderColor)
 
                         Behavior on color { ColorAnimation { duration: 180 } }
                         Behavior on opacity { NumberAnimation { duration: 180 } }
                         Behavior on border.color { ColorAnimation { duration: 180 } }
+
+                        LiquidGlassOverlay {
+                            radius: barHull.radius
+                            sheenOpacity: 0.14
+                            showBorder: false
+                        }
 
                         // Legibility scrim.
                         //
@@ -626,7 +639,8 @@ Scope {
                         Rectangle {
                             anchors.fill: parent
                             z: -1
-                            visible: AppearanceService.barBackgroundMode === "transparent"
+                            visible: !AppearanceService.isLiquidGlass
+                                     && AppearanceService.barBackgroundMode === "transparent"
                                      && AppearanceService.barAutohide !== "none"
                             gradient: Gradient {
                                 orientation: barWindow.isVertical ? Gradient.Horizontal
@@ -706,13 +720,27 @@ Scope {
                                     const r = AppearanceService.barIslandRadius;
                                     return r > 0 ? r : Math.round(height / 2);
                                 }
-                                color: AppearanceService.barBackgroundMode === "transparent"
-                                       ? "transparent" : AppearanceService.barBgColor
-                                opacity: AppearanceService.barBackgroundMode === "glass"
-                                         ? AppearanceService.barOpacity : 1.0
-                                border.width: (AppearanceService.barBackgroundMode === "transparent"
-                                               || !AppearanceService.barBorder) ? 0 : 1.5
-                                border.color: AppearanceService.barBorderColor
+                                color: AppearanceService.isLiquidGlass
+                                       ? AppearanceService.glassFill
+                                       : (AppearanceService.barBackgroundMode === "transparent"
+                                          ? "transparent" : AppearanceService.barBgColor)
+                                opacity: AppearanceService.isLiquidGlass
+                                         ? 1.0
+                                         : (AppearanceService.barBackgroundMode === "glass"
+                                            ? AppearanceService.barOpacity : 1.0)
+                                border.width: AppearanceService.isLiquidGlass
+                                              ? 1
+                                              : ((AppearanceService.barBackgroundMode === "transparent"
+                                                  || !AppearanceService.barBorder) ? 0 : 1.5)
+                                border.color: AppearanceService.isLiquidGlass
+                                              ? AppearanceService.glassRimSoft
+                                              : AppearanceService.barBorderColor
+
+                                LiquidGlassOverlay {
+                                    radius: parent.radius
+                                    sheenOpacity: 0.14
+                                    showBorder: false
+                                }
 
                                 Behavior on x { NumberAnimation { duration: 140 } }
                                 Behavior on width { NumberAnimation { duration: 140 } }
@@ -1004,10 +1032,7 @@ Scope {
 
                         RowLayout {
                             id: centerTaskbarDock
-                            // On very narrow outputs the fixed task/search buttons
-                            // cannot fit between the two edge sections. Hide the
-                            // centred dock until there is room rather than overlap.
-                            visible: (!screen || screen.width >= 1000) && AppearanceService.isModuleEnabled("pinnedApps") && (AppearanceService.barShowTaskView || AppearanceService.barShowRunningApps || AppearanceService.barShowPinnedApps)
+                            visible: AppearanceService.isModuleEnabled("pinnedApps") && (AppearanceService.barShowTaskView || AppearanceService.barShowRunningApps || AppearanceService.barShowPinnedApps)
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.verticalCenter: parent.verticalCenter
                             width: implicitWidth
@@ -1034,7 +1059,7 @@ Scope {
                                 const w = horizontalBarContent.width;
                                 if (w <= 0)
                                     return 0;
-                                const leftEdge  = leftSection.x + Math.max(winTitleCapsule.x, menuCluster.x + (menuCluster.visible ? menuCluster.width : 0)) + 8;
+                                const leftEdge  = leftSection.x + winTitleCapsule.x + 24;
                                 const rightEdge = (rightSection.x > 0 ? rightSection.x : w) - 8;
                                 const half = Math.min(w / 2 - leftEdge, rightEdge - w / 2);
                                 return Math.max(0, half * 2);
@@ -1588,7 +1613,7 @@ Scope {
                             // whatever was playing and however far in it was.
                             Item {
                                 id: mediaPill
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("media")
+                                visible: AppearanceService.isModuleEnabled("media")
                                          && (typeof MprisService !== "undefined" && MprisService.hasPlayer)
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: mediaRow.implicitWidth + 12
@@ -1889,7 +1914,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:cpu", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("cpu")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("cpu")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: cpuLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)
@@ -1934,7 +1959,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:temp", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("temp")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("temp")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: tempLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)
@@ -1979,7 +2004,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:ram", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("ram")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("ram")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: memLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)
@@ -2024,7 +2049,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:swap", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("swap")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("swap")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: swapLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)
@@ -2128,7 +2153,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:network", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("network")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("network")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: netSpeedLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)
@@ -2173,7 +2198,7 @@ Scope {
                                         onDismissed: MenuBarService.close("readout:brightness", barWindow.screenName)
                                     }
                                 }
-                                visible: !barWindow.compactWidth && AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("brightness")
+                                visible: AppearanceService.isModuleEnabled("telemetry") && AppearanceService.isTelemetryEnabled("brightness")
                                 implicitHeight: barWindow.sz(22)
                                 implicitWidth: brightLabel.implicitWidth + 12
                                 radius: ((AppearanceService.barWidgetRadius !== undefined) ? AppearanceService.barWidgetRadius : 4)

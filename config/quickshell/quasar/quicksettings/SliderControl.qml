@@ -112,9 +112,16 @@ Item {
             antialiasing: true
             clip: true
             color: sliderMouse.containsMouse ? CCTheme.sliderTrackHover : CCTheme.sliderTrack
-            border.width: 0
+            border.width: AppearanceService.isLiquidGlass ? 1 : 0
+            border.color: AppearanceService.glassRimSoft
 
             Behavior on color { ColorAnimation { duration: CCTheme.durFast } }
+
+            LiquidGlassOverlay {
+                radius: track.radius
+                sheenOpacity: 0.14
+                showBorder: false
+            }
 
             // Fill Bar — sleek neutral frosted pill (Apple/macOS CC style)
             Rectangle {
@@ -169,10 +176,6 @@ Item {
 
                 function updateFromX(mouseX) {
                     var availableW = track.width;
-                    if (availableW <= 0) {
-                        root.moved(root.minValue);
-                        return;
-                    }
                     var ratio = Math.max(0.0, Math.min(1.0, mouseX / availableW));
                     var newVal = root.minValue + ratio * root.span;
                     root.moved(newVal);

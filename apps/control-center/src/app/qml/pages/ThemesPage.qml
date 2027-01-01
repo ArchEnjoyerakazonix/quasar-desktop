@@ -66,20 +66,21 @@ PageScaffold {
 
             Layout.fillWidth: true
 
-            readonly property int columns: Math.max(2, Math.floor(width / 240))
+            readonly property int columns: Math.max(2, Math.min(3, Math.floor(width / 260)))
 
             cellWidth: width / columns
-            cellHeight: 180
+            cellHeight: 204
             implicitHeight: Math.ceil(Themes.count / columns) * cellHeight
             interactive: false
 
             model: Themes
 
-            delegate: ThemeCard {
-                id: themeCardDelegate
+            delegate: Item {
+                id: delegateRoot
                 required property string themeId
                 required property string name
                 required property string author
+                required property string description
                 required property color accent
                 required property color surface
                 required property bool isDark
@@ -89,25 +90,30 @@ PageScaffold {
                 width: grid.cellWidth
                 height: grid.cellHeight
 
-                themeId: themeCardDelegate.themeId
-                name: themeCardDelegate.name
-                author: themeCardDelegate.author
-                accent: themeCardDelegate.accent
-                surfaceColor: themeCardDelegate.surface
-                isDark: themeCardDelegate.isDark
-                isBuiltin: themeCardDelegate.isBuiltin
-                isCurrent: themeCardDelegate.isCurrent
+                ThemeCard {
+                    anchors.fill: parent
 
-                onClicked: Themes.apply(themeCardDelegate.themeId)
-                onExportRequested: {
-                    exportDialog.themeId = themeCardDelegate.themeId
-                    exportDialog.currentFile = "file://" + themeCardDelegate.themeId + ".json"
-                    exportDialog.open()
-                }
-                onDeleteRequested: {
-                    deleteDialog.themeId = themeCardDelegate.themeId
-                    deleteDialog.themeName = themeCardDelegate.name
-                    deleteDialog.open()
+                    themeId: delegateRoot.themeId
+                    name: delegateRoot.name
+                    author: delegateRoot.author
+                    description: delegateRoot.description
+                    accent: delegateRoot.accent
+                    surfaceColor: delegateRoot.surface
+                    isDark: delegateRoot.isDark
+                    isBuiltin: delegateRoot.isBuiltin
+                    isCurrent: delegateRoot.isCurrent
+
+                    onClicked: Themes.apply(delegateRoot.themeId)
+                    onExportRequested: {
+                        exportDialog.themeId = delegateRoot.themeId
+                        exportDialog.currentFile = "file://" + delegateRoot.themeId + ".json"
+                        exportDialog.open()
+                    }
+                    onDeleteRequested: {
+                        deleteDialog.themeId = delegateRoot.themeId
+                        deleteDialog.themeName = delegateRoot.name
+                        deleteDialog.open()
+                    }
                 }
             }
         }

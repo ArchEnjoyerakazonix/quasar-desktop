@@ -15,6 +15,9 @@ QtObject {
         return (v === undefined || v === null || v === "") ? fallback : v
     }
 
+    property string activeTheme: _setting("appearance.theme", "default")
+    readonly property bool isLiquidGlass: activeTheme === "liquid-glass"
+
     property string colorScheme: _setting("appearance.colorScheme", "dark")
     property string contrast:    _setting("appearance.contrast", "standard")
     // The palette the shell is wearing, when there is one. The settings
@@ -33,7 +36,8 @@ QtObject {
     }
 
     readonly property bool followsWallpaper:
-        _setting("appearance.accentSource", "wallpaper") === "wallpaper"
+        !isLiquidGlass
+        && _setting("appearance.accentSource", "wallpaper") === "wallpaper"
         && _setting("appearance.themeSync.enabled", true) !== false
         && _setting("appearance.themeSync.settingsApp", true) !== false
         && theme.derived["primary"] !== undefined
@@ -76,18 +80,23 @@ QtObject {
     readonly property color primaryContainer:    dark ? Qt.darker(accentColor, 2.6) : Qt.lighter(accentColor, 1.6)
 
     readonly property color surface: highContrast ? (dark ? "#000000" : "#FFFFFF")
+        : isLiquidGlass ? (dark ? Qt.rgba(0.06, 0.09, 0.14, 0.72) : Qt.rgba(0.92, 0.96, 1.0, 0.78))
         : wallpaperSurfaces ? theme._derived("surface", dark ? "#0e1311" : "#F4F6F4")
         : (dark ? "#0e1311" : "#F4F6F4")
     readonly property color surfaceContainerLow: highContrast ? (dark ? "#0a0a0a" : "#F2F2F2")
+        : isLiquidGlass ? (dark ? Qt.rgba(0.08, 0.12, 0.18, 0.44) : Qt.rgba(0.95, 0.98, 1.0, 0.56))
         : wallpaperSurfaces ? (dark ? Qt.lighter(surface, 1.10) : Qt.darker(surface, 1.04))
         : (dark ? "#151b18" : "#E8ECE8")
     readonly property color surfaceContainer: highContrast ? (dark ? "#121212" : "#FFFFFF")
+        : isLiquidGlass ? (dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(1, 1, 1, 0.56))
         : wallpaperSurfaces ? theme._derived("surfaceContainer", dark ? "#1c2320" : "#FFFFFF")
         : (dark ? "#1c2320" : "#FFFFFF")
     readonly property color surfaceContainerHigh: highContrast ? (dark ? "#1e1e1e" : "#E4E4E4")
+        : isLiquidGlass ? (dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.74))
         : wallpaperSurfaces ? (dark ? Qt.lighter(surfaceContainer, 1.28) : Qt.darker(surfaceContainer, 1.06))
         : (dark ? "#26302c" : "#DFE5DF")
     readonly property color surfaceContainerHighest: highContrast ? (dark ? "#2a2a2a" : "#D6D6D6")
+        : isLiquidGlass ? (dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.86))
         : wallpaperSurfaces ? (dark ? Qt.lighter(surfaceContainer, 1.55) : Qt.darker(surfaceContainer, 1.12))
         : (dark ? "#323e39" : "#D4DCD4")
 
@@ -101,6 +110,7 @@ QtObject {
         : wallpaperSurfaces ? theme._derived("outline", dark ? "#606c66" : "#8A968E")
         : (dark ? "#606c66" : "#8A968E")
     readonly property color outlineVariant: highContrast ? (dark ? "#9AA5A0" : "#4A4A4A")
+        : isLiquidGlass ? (dark ? Qt.rgba(1, 1, 1, 0.24) : Qt.rgba(1, 1, 1, 0.72))
         : wallpaperSurfaces ? Qt.alpha(theme._derived("outline", "#606c66"), 0.45)
         : (dark ? "#3d4943" : "#D0D8D2")
 
@@ -131,7 +141,7 @@ QtObject {
     readonly property int contentMaxWidth: 1000
     readonly property int gutter: 24
     readonly property int cardGap: 3
-    readonly property int radiusCard: Math.max(0, Math.round(cornerRadius * 0.67))
+    readonly property int radiusCard: isLiquidGlass ? Math.max(14, cornerRadius) : Math.max(0, Math.round(cornerRadius * 0.67))
     readonly property int radiusControl: cornerRadius
     readonly property int iconSize: 20
 
@@ -158,6 +168,7 @@ QtObject {
         target: typeof Settings !== "undefined" ? Settings : null
         function onValueChanged(path, value) {
             switch (path) {
+            case "appearance.theme":              theme.activeTheme = String(value); break
             case "appearance.colorScheme":        theme.colorScheme = String(value); break
             case "appearance.contrast":           theme.contrast = String(value); break
             case "appearance.accentColor":        theme.accentColor = String(value); break

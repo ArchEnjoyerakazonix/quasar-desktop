@@ -93,11 +93,17 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: !root.collapsed
         implicitHeight: col.implicitHeight + 20
-        radius: 16
-        color: AppearanceService.colSurfaceContainerHigh
+        radius: AppearanceService.isLiquidGlass ? 20 : 16
+        color: AppearanceService.isLiquidGlass ? AppearanceService.glassCardFill : AppearanceService.colSurfaceContainerHigh
         border.width: 1
-        border.color: Qt.rgba(1, 1, 1, 0.06)
+        border.color: AppearanceService.isLiquidGlass ? AppearanceService.glassRimSoft : Qt.rgba(1, 1, 1, 0.06)
         clip: true
+
+        LiquidGlassOverlay {
+            radius: parent.radius
+            sheenOpacity: 0.12
+            showBorder: false
+        }
 
         ColumnLayout {
             id: col

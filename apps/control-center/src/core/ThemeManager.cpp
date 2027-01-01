@@ -29,19 +29,21 @@ namespace {
 // a fresh account, and a user cannot delete themselves into a themeless state.
 constexpr const char *kBuiltinsJson = R"JSON([
   {
-    "id": "quasar",
-    "name": "Quasar",
+    "id": "default",
+    "name": "Default",
     "author": "Quasar",
-    "description": "The default dark look.",
+    "description": "Classic Quasar desktop look.",
     "values": {
       "appearance.colorScheme": "dark",
+      "appearance.accentSource": "wallpaper",
       "appearance.accentColor": "#7CD9A2",
       "appearance.cornerRadius": 12,
-      "appearance.font.interface": "Inter",
       "appearance.effects.blurEnabled": true,
+      "appearance.effects.blurPasses": 3,
       "appearance.effects.shadows": true,
+      "appearance.effects.opacityActive": 1.0,
       "appearance.effects.opacityInactive": 0.94,
-      "windowManager.borderSize": 2,
+      "windowManager.borderSize": 0,
       "windowManager.borderColorActive": "#7CD9A2",
       "windowManager.borderColorInactive": "#39423D",
       "windowManager.gapsIn": 6,
@@ -50,65 +52,27 @@ constexpr const char *kBuiltinsJson = R"JSON([
     }
   },
   {
-    "id": "quasar-light",
-    "name": "Quasar Light",
+    "id": "liquid-glass",
+    "name": "Liquid Glass",
     "author": "Quasar",
-    "description": "Same shapes, daylight palette.",
-    "values": {
-      "appearance.colorScheme": "light",
-      "appearance.accentColor": "#1E6B45",
-      "appearance.cornerRadius": 12,
-      "appearance.font.interface": "Inter",
-      "appearance.effects.blurEnabled": true,
-      "appearance.effects.shadows": true,
-      "appearance.effects.opacityInactive": 1.0,
-      "windowManager.borderSize": 2,
-      "windowManager.borderColorActive": "#1E6B45",
-      "windowManager.borderColorInactive": "#C0C9C3",
-      "windowManager.gapsIn": 6,
-      "windowManager.gapsOut": 12,
-      "windowManager.animations.enabled": true
-    }
-  },
-  {
-    "id": "carbon",
-    "name": "Carbon",
-    "author": "Quasar",
-    "description": "Neutral greys, square corners, no blur.",
+    "description": "Translucent optical glass, specular highlights, and fluid refraction.",
     "values": {
       "appearance.colorScheme": "dark",
-      "appearance.accentColor": "#8AB4F8",
-      "appearance.cornerRadius": 2,
-      "appearance.effects.blurEnabled": false,
-      "appearance.effects.shadows": false,
-      "appearance.effects.opacityInactive": 1.0,
-      "windowManager.borderSize": 1,
-      "windowManager.borderColorActive": "#8AB4F8",
-      "windowManager.borderColorInactive": "#2A2E33",
-      "windowManager.gapsIn": 2,
-      "windowManager.gapsOut": 4,
-      "windowManager.animations.enabled": false
-    }
-  },
-  {
-    "id": "ember",
-    "name": "Ember",
-    "author": "Quasar",
-    "description": "Warm accents, generous gaps, soft shadows.",
-    "values": {
-      "appearance.colorScheme": "dark",
-      "appearance.accentColor": "#FF8A65",
+      "appearance.accentSource": "custom",
+      "appearance.accentColor": "#64D2FF",
       "appearance.cornerRadius": 18,
       "appearance.effects.blurEnabled": true,
-      "appearance.effects.blurPasses": 4,
+      "appearance.effects.blurPasses": 2,
+      "appearance.effects.blurSize": 8,
       "appearance.effects.shadows": true,
-      "appearance.effects.shadowRange": 30,
-      "appearance.effects.opacityInactive": 0.9,
-      "windowManager.borderSize": 3,
-      "windowManager.borderColorActive": "#FF8A65",
-      "windowManager.borderColorInactive": "#3B2A26",
-      "windowManager.gapsIn": 10,
-      "windowManager.gapsOut": 20,
+      "appearance.effects.shadowRange": 38,
+      "appearance.effects.opacityActive": 1.0,
+      "appearance.effects.opacityInactive": 0.94,
+      "windowManager.borderSize": 1,
+      "windowManager.borderColorActive": "#B8E4FF",
+      "windowManager.borderColorInactive": "#405064",
+      "windowManager.gapsIn": 8,
+      "windowManager.gapsOut": 14,
       "windowManager.animations.enabled": true
     }
   }
@@ -242,8 +206,10 @@ void ThemeManager::loadUserThemes()
 
 void ThemeManager::syncCurrentFromSettings()
 {
-    const QString id =
+    QString id =
         SettingsStore::instance()->value(QStringLiteral("appearance.theme")).toString();
+    if (id.isEmpty() || id == QLatin1String("quasar"))
+        id = QStringLiteral("default");
     if (id == m_currentThemeId)
         return;
 
@@ -507,6 +473,8 @@ QVariant ThemeManager::data(const QModelIndex &index, int role) const
     case AccentRole:
         return value("appearance.accentColor").toString(QStringLiteral("#7CD9A2"));
     case SurfaceRole:
+        if (theme.id == QLatin1String("liquid-glass"))
+            return QStringLiteral("#13263E");
         // Cards preview light/dark without shipping a palette per theme.
         return value("appearance.colorScheme").toString() == QLatin1String("light")
             ? QStringLiteral("#F7FAF7")

@@ -24,7 +24,15 @@ Scope {
     property bool isOpen: false
     property bool sourcesOpen: false
     property string activeSubpage: "main" // "main" | "network" | "bluetooth" | "customize"
+    property string pendingSessionAction: ""
     readonly property int shadowMargin: 0
+
+    Timer {
+        id: sessionConfirmTimer
+        interval: 4000
+        repeat: false
+        onTriggered: root.pendingSessionAction = ""
+    }
 
     // Bar position helpers — reactive to AppearanceService.barPosition
     readonly property bool barIsBottom:   AppearanceService.barPosition === "bottom"
@@ -55,11 +63,17 @@ Scope {
     //
     // On a welded edge the bottom of the card is the bar's colour, so the two
     // meet with no seam to see; unwelded it keeps its own darker foot.
-    readonly property color panelTop: root.tint(AppearanceService.colSurfaceContainer, 0.94)
-    readonly property color panelMid: root.tint(AppearanceService.colSurfaceContainerLow, 0.96)
+    readonly property color panelTop: AppearanceService.isLiquidGlass
+        ? (AppearanceService.isDark ? Qt.rgba(0.08, 0.12, 0.19, 0.42) : Qt.rgba(0.95, 0.98, 1.0, 0.56))
+        : root.tint(AppearanceService.colSurfaceContainer, 0.94)
+    readonly property color panelMid: AppearanceService.isLiquidGlass
+        ? (AppearanceService.isDark ? Qt.rgba(0.06, 0.10, 0.16, 0.44) : Qt.rgba(0.93, 0.97, 1.0, 0.58))
+        : root.tint(AppearanceService.colSurfaceContainerLow, 0.96)
     readonly property color panelEdge: root.hullWeld
         ? root.hullColour
-        : root.tint(AppearanceService.colSurfaceContainerLowest, 0.98)
+        : (AppearanceService.isLiquidGlass
+            ? (AppearanceService.isDark ? Qt.rgba(0.05, 0.08, 0.14, 0.48) : Qt.rgba(0.92, 0.96, 1.0, 0.62))
+            : root.tint(AppearanceService.colSurfaceContainerLowest, 0.98))
     readonly property color panelHairline: Qt.rgba(1, 1, 1, 0.10)
 
     function tint(base: color, alpha: real): color {
@@ -135,7 +149,7 @@ Scope {
     property bool sinksOpen: false
     property bool calendarOpen: false
 
-    onIsOpenChanged: if (!root.isOpen) { root.sinksOpen = false; root.sourcesOpen = false; root.calendarOpen = false; }
+    onIsOpenChanged: if (!root.isOpen) { root.sinksOpen = false; root.sourcesOpen = false; root.calendarOpen = false; root.pendingSessionAction = ""; sessionConfirmTimer.stop(); }
 
     Process { id: pickerProc }
 
@@ -265,6 +279,15 @@ Scope {
     /// Leaving the session. Each goes through loginctl / hyprctl rather than
     /// through a desktop-specific helper that may not be installed.
     function session(action: string): void {
+        if (action === "reboot" || action === "poweroff" || action === "logout") {
+            if (root.pendingSessionAction !== action) {
+                root.pendingSessionAction = action;
+                sessionConfirmTimer.restart();
+                return;
+            }
+            root.pendingSessionAction = "";
+            sessionConfirmTimer.stop();
+        }
         root.close();
         switch (action) {
         case "settings":
@@ -588,7 +611,18 @@ Scope {
             }
 
             border.width: 1
-            border.color: Qt.alpha(AppearanceService.colOnSurface, 0.08)
+            border.color: AppearanceService.isLiquidGlass
+                ? AppearanceService.glassRim
+                : Qt.alpha(AppearanceService.colOnSurface, 0.08)
+
+            LiquidGlassOverlay {
+                topLeftRadius: cardContainer.topLeftRadius
+                topRightRadius: cardContainer.topRightRadius
+                bottomLeftRadius: cardContainer.bottomLeftRadius
+                bottomRightRadius: cardContainer.bottomRightRadius
+                sheenOpacity: 0.16
+                showBorder: false
+            }
 
             // The card's hairline would draw a seam straight across the joint,
             // so on the welded edge it is painted over with the card's own fill.
@@ -656,20 +690,29 @@ Scope {
 
                     Rectangle {
                         required property var modelData
+                        readonly property bool isArmed: root.pendingSessionAction === modelData.act
                         implicitWidth: 36
                         implicitHeight: 36
                         radius: height / 2
-                        color: powerArea.containsMouse
-                            ? (modelData.danger ? Qt.rgba(0.90, 0.25, 0.28, 0.30)
-                                                : Qt.alpha(AppearanceService.colPrimary, 0.18))
-                            : Qt.alpha(AppearanceService.colOnSurface, 0.07)
+                        color: isArmed
+                            ? (modelData.act === "poweroff"
+                                ? Qt.rgba(0.95, 0.28, 0.25, 0.88)
+                                : Qt.rgba(0.98, 0.62, 0.18, 0.88))
+                            : (powerArea.containsMouse
+                                ? (modelData.danger ? Qt.rgba(0.90, 0.25, 0.28, 0.30)
+                                                    : Qt.alpha(AppearanceService.colPrimary, 0.18))
+                                : (AppearanceService.isLiquidGlass ? AppearanceService.glassPillFill
+                                                                   : Qt.alpha(AppearanceService.colOnSurface, 0.07)))
+                        border.width: isArmed ? 1.5 : (AppearanceService.isLiquidGlass ? 1 : 0)
+                        border.color: isArmed ? "#FFFFFF" : AppearanceService.glassRimSoft
                         Behavior on color { ColorAnimation { duration: AppearanceService.anim.fast } }
 
                         MaterialSymbol {
                             anchors.centerIn: parent
                             iconSize: 18
-                            text: modelData.icon
-                            color: powerArea.containsMouse && modelData.danger ? "#ffffff"
+                            text: parent.isArmed ? "check" : modelData.icon
+                            color: parent.isArmed ? "#ffffff"
+                                 : powerArea.containsMouse && modelData.danger ? "#ffffff"
                                  : powerArea.containsMouse ? AppearanceService.colPrimary
                                  : AppearanceService.colOnSurfaceVariant
                         }
@@ -682,6 +725,37 @@ Scope {
                             onClicked: root.session(modelData.act)
                         }
                     }
+                }
+            }
+
+            Rectangle {
+                id: sessionConfirmHint
+                z: 10
+                visible: panelHeader.visible && root.pendingSessionAction !== ""
+                anchors.right: powerRow.right
+                anchors.top: powerRow.bottom
+                anchors.topMargin: 6
+                height: 22
+                width: confirmHintText.implicitWidth + 16
+                radius: 11
+                color: root.pendingSessionAction === "poweroff"
+                    ? Qt.rgba(0.95, 0.28, 0.25, 0.90)
+                    : Qt.rgba(0.98, 0.62, 0.18, 0.90)
+                border.width: 1
+                border.color: Qt.rgba(1, 1, 1, 0.45)
+
+                Text {
+                    id: confirmHintText
+                    anchors.centerIn: parent
+                    color: "#FFFFFF"
+                    font.family: AppearanceService.fontFamily
+                    font.pixelSize: 10
+                    font.weight: Font.DemiBold
+                    text: root.pendingSessionAction === "poweroff"
+                        ? LocaleService.t("quick.confirm_power", "Click again to confirm Shut down")
+                        : (root.pendingSessionAction === "reboot"
+                            ? LocaleService.t("quick.confirm_reboot", "Click again to confirm Restart")
+                            : LocaleService.t("quick.confirm_logout", "Click again to confirm Log out"))
                 }
             }
 

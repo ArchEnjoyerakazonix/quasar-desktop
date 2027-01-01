@@ -123,8 +123,10 @@ AbstractButton {
                                               : Theme.surfaceContainer
         Behavior on color { ColorAnimation { duration: Theme.durShort } }
 
-        border.width: row.flashing || row.activeFocus ? 2 : 0
-        border.color: row.flashing ? Theme.error : Theme.primary
+        border.width: row.flashing || row.activeFocus ? 2 : (Theme.isLiquidGlass ? 1 : 0)
+        border.color: row.flashing ? Theme.error
+                    : row.activeFocus ? Theme.primary
+                    : Theme.outlineVariant
 
         SequentialAnimation on opacity {
             running: row.flashing && !Theme.reduceMotion

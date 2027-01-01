@@ -22,3 +22,4 @@ MeterBar 1.0 MeterBar.qml
 CircleButton 1.0 CircleButton.qml
 AudioVisualizer 1.0 AudioVisualizer.qml
 PopoverSlider 1.0 PopoverSlider.qml
+LiquidGlassOverlay 1.0 LiquidGlassOverlay.qml

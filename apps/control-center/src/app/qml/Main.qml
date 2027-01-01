@@ -39,6 +39,33 @@ ApplicationWindow {
         onCloseRequested: window.close()
     }
 
+    // Subtle specular optical rim in Liquid Glass mode
+    Rectangle {
+        anchors.fill: parent
+        visible: Theme.isLiquidGlass
+        z: 999
+        color: "transparent"
+        radius: Theme.cornerRadius
+        border.width: 1
+        border.color: Theme.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.75)
+
+        Rectangle {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 1
+            height: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 0.25; color: Qt.rgba(1, 1, 1, Theme.dark ? 0.38 : 0.85) }
+                GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, Theme.dark ? 0.18 : 0.55) }
+                GradientStop { position: 0.75; color: Qt.rgba(1, 1, 1, Theme.dark ? 0.38 : 0.85) }
+                GradientStop { position: 1.0; color: "transparent" }
+            }
+        }
+    }
+
     // Undo affordance for instant-apply writes (P3).
     Snackbar { }
 

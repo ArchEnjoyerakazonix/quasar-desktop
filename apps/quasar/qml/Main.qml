@@ -68,11 +68,50 @@ Window {
         height: ThemeManager.windowHeight
         anchors.centerIn: parent
         z: 1
-        radius: ThemeManager.borderRadius
+        radius: ThemeManager.liquidGlass ? 24 : ThemeManager.borderRadius
 
-        color: Qt.alpha(ThemeManager.backgroundColor, ThemeManager.bgOpacity)
-        border.color: ThemeManager.borderColor
-        border.width: ThemeManager.borderWidth
+        color: ThemeManager.liquidGlass
+            ? (ThemeManager.darkScheme ? Qt.rgba(0.08, 0.11, 0.17, 0.44) : Qt.rgba(0.94, 0.97, 1.0, 0.58))
+            : Qt.alpha(ThemeManager.backgroundColor, ThemeManager.bgOpacity)
+        border.color: ThemeManager.liquidGlass
+            ? (ThemeManager.darkScheme ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(1, 1, 1, 0.85))
+            : ThemeManager.borderColor
+        border.width: ThemeManager.liquidGlass ? 1 : ThemeManager.borderWidth
+        clip: true
+
+        // Liquid Glass optical sheen + 1px top specular highlight
+        Rectangle {
+            visible: ThemeManager.liquidGlass
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: Math.round(parent.height * 0.42)
+            radius: parent.radius
+            bottomLeftRadius: 0
+            bottomRightRadius: 0
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, ThemeManager.darkScheme ? 0.16 : 0.34) }
+                GradientStop { position: 1.0; color: "transparent" }
+            }
+        }
+        Rectangle {
+            visible: ThemeManager.liquidGlass
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.topMargin: 1
+            anchors.leftMargin: 18
+            anchors.rightMargin: 18
+            height: 1
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.0; color: "transparent" }
+                GradientStop { position: 0.25; color: Qt.rgba(1, 1, 1, 0.58) }
+                GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, 0.28) }
+                GradientStop { position: 0.75; color: Qt.rgba(1, 1, 1, 0.58) }
+                GradientStop { position: 1.0; color: "transparent" }
+            }
+        }
 
         // Subtle appear animation: the panel slides/fades in on every open
         opacity: root.visible ? 1 : 0

@@ -268,7 +268,7 @@ Scope {
                 // окнами одного приложения — а ровно за этим меню и открывают.
                 width: dockWindow.menuWindows.length > 0 ? 272 : 178
                 height: menuCol.implicitHeight + menuBox.pad * 2
-                radius: 10
+                radius: AppearanceService.isLiquidGlass ? 16 : 10
 
                 x: Math.max(hitArea.x,
                             Math.min(dockWindow.menuCentreX - width / 2,
@@ -276,9 +276,19 @@ Scope {
                 // A little above the island, not overlapping it.
                 y: dockWindow.height - dockWindow.plateH - dockWindow.liftFromEdge - height - 8
 
-                color: Qt.alpha(AppearanceService.colSurfaceContainerHighest, 0.98)
+                color: AppearanceService.isLiquidGlass
+                    ? AppearanceService.glassFillDeep
+                    : Qt.alpha(AppearanceService.colSurfaceContainerHighest, 0.98)
                 border.width: 1
-                border.color: Qt.alpha(AppearanceService.colOutlineVariant, 0.7)
+                border.color: AppearanceService.isLiquidGlass
+                    ? AppearanceService.glassRim
+                    : Qt.alpha(AppearanceService.colOutlineVariant, 0.7)
+
+                LiquidGlassOverlay {
+                    radius: menuBox.radius
+                    sheenOpacity: 0.14
+                    showBorder: false
+                }
 
                 opacity: menuBox.shown ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: 110 } }
@@ -448,13 +458,23 @@ Scope {
                         return AppearanceService.colSurfaceContainer;
                     }
                     readonly property bool plateVisible:
-                        AppearanceService.dockBackgroundMode !== "none"
+                        AppearanceService.isLiquidGlass || AppearanceService.dockBackgroundMode !== "none"
 
-                    color: plate.plateVisible
-                        ? Qt.alpha(plate.plateColour, AppearanceService.dockBackgroundOpacity)
-                        : "transparent"
+                    color: AppearanceService.isLiquidGlass
+                        ? AppearanceService.glassFill
+                        : (plate.plateVisible
+                           ? Qt.alpha(plate.plateColour, AppearanceService.dockBackgroundOpacity)
+                           : "transparent")
                     border.width: plate.plateVisible ? 1 : 0
-                    border.color: Qt.alpha(AppearanceService.colOutlineVariant, 0.6)
+                    border.color: AppearanceService.isLiquidGlass
+                        ? AppearanceService.glassRim
+                        : Qt.alpha(AppearanceService.colOutlineVariant, 0.6)
+
+                    LiquidGlassOverlay {
+                        radius: plate.radius
+                        sheenOpacity: 0.20
+                        showBorder: false
+                    }
 
                     Behavior on width {
                         NumberAnimation { duration: 180; easing.type: Easing.OutCubic }

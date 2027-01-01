@@ -11,7 +11,7 @@ Item {
     signal menuRequested()
     signal closeRequested()
 
-    Rectangle { anchors.fill: parent; color: Theme.surface }
+    Rectangle { anchors.fill: parent; color: Theme.isLiquidGlass ? "transparent" : Theme.surface }
 
     function show(pageId) {
         const meta = Pages.page(pageId)

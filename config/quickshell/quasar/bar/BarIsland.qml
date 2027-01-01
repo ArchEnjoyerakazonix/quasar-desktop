@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import "../services"
+import "../widgets"
 
 /**
  * BarIsland.qml — Aurora Glass floating island container.
@@ -56,7 +57,24 @@ Rectangle {
     }
 
     border.width: 1
-    border.color: Qt.alpha(AppearanceService.colOutlineVariant, 0.12)
+    border.color: AppearanceService.isLiquidGlass
+        ? AppearanceService.glassRim
+        : Qt.alpha(AppearanceService.colOutlineVariant, 0.12)
+
+    Rectangle {
+        anchors.fill: parent
+        visible: AppearanceService.isLiquidGlass
+        color: AppearanceService.glassFill
+        radius: parent.radius
+        z: -1
+    }
+
+    LiquidGlassOverlay {
+        radius: parent.radius
+        sheenOpacity: 0.16
+        showBorder: false
+        z: -1
+    }
 
     Row {
         id: contentRow

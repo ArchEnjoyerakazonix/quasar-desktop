@@ -849,7 +849,7 @@
     },
     "appearance.theme": {
       "title": "Theme",
-      "default": "quasar",
+      "default": "default",
       "keywords": [
         "theme",
         "preset",

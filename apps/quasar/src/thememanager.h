@@ -31,6 +31,8 @@ class ThemeManager : public QObject {
     Q_PROPERTY(bool enableDimOverlay READ enableDimOverlay WRITE setEnableDimOverlay NOTIFY themeChanged)
     Q_PROPERTY(QString currentPresetName READ currentPresetName NOTIFY themeChanged)
     Q_PROPERTY(QStringList favoritePresets READ favoritePresets NOTIFY favoritesChanged)
+    Q_PROPERTY(bool liquidGlass READ liquidGlass NOTIFY themeChanged)
+    Q_PROPERTY(bool darkScheme READ darkScheme NOTIFY themeChanged)
 
 public:
     static ThemeManager* instance();
@@ -58,6 +60,8 @@ public:
     bool enableDimOverlay() const { return m_enableDimOverlay; }
     // Name of the last applied preset ("" for a hand-tuned theme).
     QString currentPresetName() const { return m_currentPresetName; }
+    bool liquidGlass() const { return m_liquidGlass; }
+    bool darkScheme() const { return m_darkScheme; }
 
     void setLayoutMode(const QString &v);
     void setBackgroundColor(const QString &v);
@@ -103,6 +107,8 @@ private slots:
 
 private:
     void load();
+    void loadDesktopTheme();
+    QString desktopSettingsPath() const;
     QString themeFilePath() const;
     QString favoritesFilePath() const;
     void loadFavorites();
@@ -143,6 +149,8 @@ private:
     bool m_enableDimOverlay = false;
     QString m_currentPresetName;
     QStringList m_favorites;
+    bool m_liquidGlass = false;
+    bool m_darkScheme = true;
 
     QFileSystemWatcher m_watcher;
     QTimer m_saveDebounce;

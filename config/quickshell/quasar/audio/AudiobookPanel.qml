@@ -198,6 +198,15 @@ Scope {
             topLeftRadius:     (root.welded && !root.barIsBottom) ? 0 : card.radius
             topRightRadius:    (root.welded && !root.barIsBottom) ? 0 : card.radius
             bottomLeftRadius:  (root.welded && root.barIsBottom)  ? 0 : card.radius
+
+            LiquidGlassOverlay {
+                topLeftRadius: card.topLeftRadius
+                topRightRadius: card.topRightRadius
+                bottomLeftRadius: card.bottomLeftRadius
+                bottomRightRadius: card.bottomRightRadius
+                sheenOpacity: 0.14
+                showBorder: false
+            }
             bottomRightRadius: (root.welded && root.barIsBottom)  ? 0 : card.radius
 
             color: BarSurface.material

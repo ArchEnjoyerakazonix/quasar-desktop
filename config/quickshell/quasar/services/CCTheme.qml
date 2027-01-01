@@ -23,6 +23,7 @@ Singleton {
 
     // ── Mode ────────────────────────────────────────────────────────────────
     readonly property bool dark: AppearanceService.isDark
+    readonly property bool glass: AppearanceService.isLiquidGlass
 
     // ── Tunables (change these, not the components) ─────────────────────────
     property bool translucent: true      // set false if your compositor has no blur
@@ -50,9 +51,9 @@ Singleton {
 
     // ── Geometry (Control Center metrics) ───────────────────────────────────
     readonly property int panelWidth: 350
-    readonly property int panelRadius: 14      // outer card (Windows 11 radius)
-    readonly property int cardRadius: 10       // inner tile card
-    readonly property int controlRadius: 8
+    readonly property int panelRadius: theme.glass ? 24 : 14
+    readonly property int cardRadius: theme.glass ? 20 : 10
+    readonly property int controlRadius: theme.glass ? 16 : 8
     readonly property int panelPadding: 12
     readonly property int cardPadding: 10
     readonly property int gap: 10              // between level-2 cards
@@ -84,18 +85,22 @@ Singleton {
     readonly property color outlineHairline: theme.dark ? Qt.rgba(1, 1, 1, 0.08) : theme.withAlpha(AppearanceService.colOutlineVariant, 0.16)
 
     // ── Fills (level 2: cards, tiles, rows) ─────────────────────────────────
-    readonly property color cardBg: theme.dark ? Qt.rgba(1, 1, 1, 0.05)
-                                               : Qt.rgba(1, 1, 1, 0.60)
-    readonly property color cardBgHover: theme.dark ? Qt.rgba(1, 1, 1, 0.10)
-                                                    : Qt.rgba(1, 1, 1, 0.78)
-    readonly property color cardBgActive: theme.dark ? Qt.rgba(1, 1, 1, 0.16)
-                                                     : Qt.rgba(1, 1, 1, 0.90)
+    readonly property color cardBg: theme.glass
+        ? AppearanceService.glassCardFill
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.05) : Qt.rgba(1, 1, 1, 0.60))
+    readonly property color cardBgHover: theme.glass
+        ? AppearanceService.glassCardHover
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.78))
+    readonly property color cardBgActive: theme.glass
+        ? Qt.rgba(1, 1, 1, theme.dark ? 0.24 : 0.88)
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.90))
     readonly property color hoverBg: theme.dark ? Qt.rgba(1, 1, 1, 0.07)
                                                 : Qt.rgba(0, 0, 0, 0.05)
     readonly property color hoverStrong: theme.dark ? Qt.rgba(1, 1, 1, 0.14)
                                                     : Qt.rgba(0, 0, 0, 0.10)
-    readonly property color controlOff: theme.dark ? Qt.rgba(1, 1, 1, 0.07)
-                                                   : Qt.rgba(0, 0, 0, 0.07)
+    readonly property color controlOff: theme.glass
+        ? Qt.rgba(1, 1, 1, theme.dark ? 0.14 : 0.50)
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(0, 0, 0, 0.07))
 
     // ── Separators / hairlines ──────────────────────────────────────────────
     readonly property color hairline: theme.dark ? Qt.rgba(1, 1, 1, 0.09)
@@ -119,11 +124,13 @@ Singleton {
     readonly property color danger: AppearanceService.colError
 
     // ── Sliders (Apple: neutral track, white fill, glyph knocked out) ───────
-    readonly property color sliderTrack: theme.dark ? Qt.rgba(1, 1, 1, 0.10)
-                                                    : Qt.rgba(0, 0, 0, 0.08)
-    readonly property color sliderTrackHover: theme.dark ? Qt.rgba(1, 1, 1, 0.16)
-                                                         : Qt.rgba(0, 0, 0, 0.12)
-    readonly property color sliderFill: "#FFFFFF"
+    readonly property color sliderTrack: theme.glass
+        ? Qt.rgba(1, 1, 1, theme.dark ? 0.14 : 0.35)
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.08))
+    readonly property color sliderTrackHover: theme.glass
+        ? Qt.rgba(1, 1, 1, theme.dark ? 0.22 : 0.48)
+        : (theme.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.12))
+    readonly property color sliderFill: theme.glass ? Qt.rgba(1, 1, 1, 0.92) : "#FFFFFF"
     readonly property color sliderFillMuted: theme.withAlpha(AppearanceService.colError, 0.92)
     readonly property color sliderGlyphOn: "#48484A"   // glyph sitting on the white fill
     readonly property color sliderGlyphOff: theme.textSecondary

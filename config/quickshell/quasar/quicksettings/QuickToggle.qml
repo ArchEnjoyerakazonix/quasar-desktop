@@ -35,7 +35,7 @@ Item {
     Rectangle {
         id: bg
         anchors.fill: parent
-        radius: 14
+        radius: AppearanceService.isLiquidGlass ? 22 : 14
         antialiasing: true
         clip: true
 
@@ -58,8 +58,16 @@ Item {
         }
 
         border.width: 1
-        border.color: root.active ? Qt.rgba(1, 1, 1, 0.15) : (mouseArea.containsMouse ? Qt.rgba(1, 1, 1, 0.14) : (AppearanceService.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06)))
+        border.color: AppearanceService.isLiquidGlass
+            ? (root.active ? Qt.rgba(1, 1, 1, 0.50) : AppearanceService.glassRimSoft)
+            : (root.active ? Qt.rgba(1, 1, 1, 0.15) : (mouseArea.containsMouse ? Qt.rgba(1, 1, 1, 0.14) : (AppearanceService.isDark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06))))
         Behavior on border.color { ColorAnimation { duration: CCTheme.durFast } }
+
+        LiquidGlassOverlay {
+            radius: bg.radius
+            sheenOpacity: root.active ? 0.22 : 0.12
+            showBorder: false
+        }
 
         MouseArea {
             id: mouseArea

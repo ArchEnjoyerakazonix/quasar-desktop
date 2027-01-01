@@ -22,6 +22,9 @@ ThemeManager::ThemeManager(QObject *parent)
     : QObject(parent)
 {
     connect(&m_watcher, &QFileSystemWatcher::fileChanged, this, &ThemeManager::onFileChanged);
+    connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this](const QString &) {
+        loadDesktopTheme();
+    });
 
     m_saveDebounce.setSingleShot(true);
     m_saveDebounce.setInterval(300);
@@ -31,6 +34,7 @@ ThemeManager::ThemeManager(QObject *parent)
     loadUserThemes();
     loadFavorites();
     load();
+    loadDesktopTheme();
 }
 
 ThemeManager::~ThemeManager()
@@ -45,6 +49,41 @@ ThemeManager::~ThemeManager()
 QString ThemeManager::themeFilePath() const
 {
     return Platform::configDir() + "/theme.json";
+}
+
+QString ThemeManager::desktopSettingsPath() const
+{
+    return QDir::homePath() + "/.config/quasar/settings.json";
+}
+
+void ThemeManager::loadDesktopTheme()
+{
+    const QString path = desktopSettingsPath();
+    const QString dirPath = QFileInfo(path).absolutePath();
+    if (!m_watcher.directories().contains(dirPath) && QDir(dirPath).exists()) {
+        m_watcher.addPath(dirPath);
+    }
+    if (!m_watcher.files().contains(path) && QFile::exists(path)) {
+        m_watcher.addPath(path);
+    }
+
+    bool nextGlass = false;
+    bool nextDark = true;
+    QFile file(path);
+    if (file.open(QIODevice::ReadOnly)) {
+        const QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+        if (doc.isObject()) {
+            const QJsonObject app = doc.object().value(QStringLiteral("appearance")).toObject();
+            nextGlass = (app.value(QStringLiteral("theme")).toString() == QLatin1String("liquid-glass"));
+            nextDark = (app.value(QStringLiteral("colorScheme")).toString() != QLatin1String("light"));
+        }
+    }
+
+    if (nextGlass != m_liquidGlass || nextDark != m_darkScheme) {
+        m_liquidGlass = nextGlass;
+        m_darkScheme = nextDark;
+        emit themeChanged();
+    }
 }
 
 QString ThemeManager::favoritesFilePath() const
@@ -124,6 +163,8 @@ void ThemeManager::onFileChanged(const QString &path)
         qCDebug(lcLauncher) << "theme.json changed on disk — live-reloading";
         load();
         emit themeChanged();
+    } else if (path == desktopSettingsPath()) {
+        loadDesktopTheme();
     }
 }
 
@@ -231,10 +272,8 @@ void ThemeManager::loadBuiltinPresets()
     // build-tree locations (tests run from the build dir).
     QJsonDocument doc;
     const QStringList candidates = {
-        QStringLiteral(":/qt/qml/com/quasar/launcher/assets/presets.json"),
-        QStringLiteral(":/qt/qml/com/quasar/themeselector/assets/presets.json"),
-        QStringLiteral(":/com/quasar/launcher/assets/presets.json"),
-        QStringLiteral(":/com/quasar/themeselector/assets/presets.json"),
+        QStringLiteral(":com/quasar/launcher/assets/presets.json"),
+        QStringLiteral(":com/quasar/themeselector/assets/presets.json"),
         qEnvironmentVariable("QUASAR_PRESETS"),
         QStringLiteral("assets/presets.json"),
         QCoreApplication::applicationDirPath() + QStringLiteral("/../assets/presets.json"),

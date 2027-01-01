@@ -114,12 +114,6 @@ Scope {
 
             FileView {
                 id: posFile
-                printErrors: false
-                onSaveFailed: error => console.warn("[FileView] Cannot save " + posFile.path + ": " + FileViewError.toString(error))
-                onLoadFailed: error => {
-                    if (error !== FileViewError.FileNotFound)
-                        console.warn("[FileView] " + posFile.path + ": " + FileViewError.toString(error));
-                }
                 path: Quickshell.env("HOME") + "/.config/quickshell/quasar/desktop/positions.json"
                 watchChanges: true
                 preload: true
@@ -678,10 +672,31 @@ Scope {
                     y: contextPopup.targetY
                     width: 210
                     height: menuCol.implicitHeight + 16
-                    radius: 12
-                    color: Qt.alpha(AppearanceService.colSurfaceContainer || "#1C241E", 0.94)
-                    border.color: Qt.alpha(AppearanceService.colPrimary || "#7CD9A2", 0.3)
+                    radius: AppearanceService.isLiquidGlass ? 18 : 12
+                    color: AppearanceService.isLiquidGlass
+                        ? AppearanceService.glassFillDeep
+                        : Qt.alpha(AppearanceService.colSurfaceContainer || "#1C241E", 0.94)
+                    border.color: AppearanceService.isLiquidGlass
+                        ? AppearanceService.glassRim
+                        : Qt.alpha(AppearanceService.colPrimary || "#7CD9A2", 0.3)
                     border.width: 1
+                    clip: true
+
+                    // Liquid Glass optical sheen
+                    Rectangle {
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.right: parent.right
+                        height: Math.round(parent.height * 0.45)
+                        visible: AppearanceService.isLiquidGlass
+                        radius: parent.radius
+                        bottomLeftRadius: 0
+                        bottomRightRadius: 0
+                        gradient: Gradient {
+                            GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.16) }
+                            GradientStop { position: 1.0; color: "transparent" }
+                        }
+                    }
 
                     // Drop shadow effect
                     Rectangle {

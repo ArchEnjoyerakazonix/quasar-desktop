@@ -81,16 +81,24 @@ Item {
 
         gradient: Gradient {
             orientation: Gradient.Vertical
-            GradientStop { position: 0.0; color: Qt.alpha(AppearanceService.colSurfaceContainerHigh, 0.97) }
-            GradientStop { position: 0.5; color: Qt.alpha(AppearanceService.colSurfaceContainer, 0.97) }
-            GradientStop { position: 1.0; color: Qt.alpha(AppearanceService.colSurfaceContainerLow, 0.98) }
+            GradientStop { position: 0.0; color: AppearanceService.isLiquidGlass ? AppearanceService.glassFillDeep : Qt.alpha(AppearanceService.colSurfaceContainerHigh, 0.97) }
+            GradientStop { position: 0.5; color: AppearanceService.isLiquidGlass ? AppearanceService.glassFill : Qt.alpha(AppearanceService.colSurfaceContainer, 0.97) }
+            GradientStop { position: 1.0; color: AppearanceService.isLiquidGlass ? AppearanceService.glassFillDeep : Qt.alpha(AppearanceService.colSurfaceContainerLow, 0.98) }
         }
         border.color: root.isCritical
-            ? Qt.alpha(AppearanceService.colError, 0.55)
-            : (cardHoverArea.containsMouse ? Qt.alpha(AppearanceService.colOutline, 0.9) : Qt.alpha(AppearanceService.colOutlineVariant, 0.22))
+            ? Qt.alpha(AppearanceService.colError, AppearanceService.isLiquidGlass ? 0.75 : 0.55)
+            : (AppearanceService.isLiquidGlass
+                ? AppearanceService.glassRim
+                : (cardHoverArea.containsMouse ? Qt.alpha(AppearanceService.colOutline, 0.9) : Qt.alpha(AppearanceService.colOutlineVariant, 0.22)))
         border.width: 1
-        radius: 14
+        radius: AppearanceService.isLiquidGlass ? 20 : 14
         clip: true
+
+        LiquidGlassOverlay {
+            radius: cardBackground.radius
+            sheenOpacity: 0.16
+            showBorder: false
+        }
 
         Behavior on border.color { ColorAnimation { duration: AppearanceService.anim.fast } }
 
@@ -123,6 +131,7 @@ Item {
         // DotGrid subtle texture
         DotGridTexture {
             anchors.fill: parent
+            visible: !AppearanceService.isLiquidGlass
             dotSpacing: 18
             dotOpacity: 0.02
         }
@@ -130,8 +139,6 @@ Item {
         // Card Content Column
         ColumnLayout {
             id: layoutColumn
-            // Keep close and action controls above the full-card click area.
-            z: 5
             anchors {
                 left: parent.left
                 right: parent.right

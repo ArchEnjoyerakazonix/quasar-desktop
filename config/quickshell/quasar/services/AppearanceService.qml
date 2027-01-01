@@ -27,6 +27,34 @@ Singleton {
     property bool isDark: true
     property string mode: "dark"
     property string wallpaperPath: ""
+    property string activeTheme: "default"
+    readonly property bool isLiquidGlass: root.activeTheme === "liquid-glass"
+
+    // ── Apple Liquid Glass optical tokens ───────────────────────────────────
+    readonly property color glassFill: root.isDark
+        ? Qt.rgba(0.08, 0.11, 0.17, 0.34)
+        : Qt.rgba(0.95, 0.98, 1.0, 0.44)
+    readonly property color glassFillDeep: root.isDark
+        ? Qt.rgba(0.06, 0.09, 0.15, 0.44)
+        : Qt.rgba(0.93, 0.96, 1.0, 0.56)
+    readonly property color glassCardFill: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.10)
+        : Qt.rgba(1, 1, 1, 0.48)
+    readonly property color glassCardHover: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.18)
+        : Qt.rgba(1, 1, 1, 0.66)
+    readonly property color glassPillFill: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.14)
+        : Qt.rgba(1, 1, 1, 0.58)
+    readonly property color glassRim: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.32)
+        : Qt.rgba(1, 1, 1, 0.82)
+    readonly property color glassRimSoft: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.18)
+        : Qt.rgba(1, 1, 1, 0.55)
+    readonly property color glassHighlightTop: root.isDark
+        ? Qt.rgba(1, 1, 1, 0.38)
+        : Qt.rgba(1, 1, 1, 0.90)
 
     // ── Palette seed ────────────────────────────────────────────────────────
     // The whole Material palette is derived from one seed, so the bar, the
@@ -269,6 +297,8 @@ Singleton {
     // The widgetKey argument is kept so the hundred call sites stay untouched;
     // it no longer selects a colour.
     readonly property color barIslandColour: {
+        if (root.isLiquidGlass)
+            return root.glassPillFill;
         if (root.shellFollowsPalette && root.colorizeShell)
             return root.colSurfaceContainerHigh;
         if (root.barWidgetColorMode === "accent")
@@ -281,6 +311,8 @@ Singleton {
     }
 
     readonly property color barIslandForeground: {
+        if (root.isLiquidGlass)
+            return root.isDark ? "#F5F9FF" : "#0D1520";
         if (root.shellFollowsPalette && root.colorizeShell)
             return root.colOnSurface;
         if (root.barTextColorMode === "custom" && root.barCustomTextColor)
@@ -302,12 +334,16 @@ Singleton {
     }
 
     function getWidgetBorderColor(widgetKey, fallbackColor) {
+        if (root.isLiquidGlass)
+            return root.glassRimSoft;
         // One hairline for the whole bar, so a run of adjacent islands reads as
         // one edge instead of a fence of outlines.
         return root.barWidgetFrames ? Qt.lighter(root.barIslandColour, 1.18) : "transparent";
     }
 
     function getWidgetHoverColor(widgetKey, fallbackColor) {
+        if (root.isLiquidGlass)
+            return root.glassCardHover;
         return root.barWidgetFrames ? Qt.lighter(root.barIslandColour, 1.16)
                                     : Qt.rgba(1, 1, 1, 0.12);
     }
@@ -1438,6 +1474,7 @@ Singleton {
         if (data.barShape) root.barShape = data.barShape;
         if (data.barIslandGap !== undefined) root.barIslandGap = data.barIslandGap;
         if (data.barIslandRadius !== undefined) root.barIslandRadius = data.barIslandRadius;
+        if (data.activeTheme !== undefined) root.activeTheme = data.activeTheme;
         if (data.accentColor && data.accentColor.startsWith('#')) root.accentColor = data.accentColor;
         if (data.accentSource) root.accentSource = data.accentSource;
         if (data.colorScheme) root.colorScheme = data.colorScheme;
@@ -1556,12 +1593,6 @@ Singleton {
     // has to ask.
     FileView {
         id: settingsFile
-        printErrors: false
-        onSaveFailed: error => console.warn("[FileView] Cannot save " + settingsFile.path + ": " + FileViewError.toString(error))
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound)
-                console.warn("[FileView] " + settingsFile.path + ": " + FileViewError.toString(error));
-        }
         path: Quickshell.env("HOME") + "/.config/quasar/settings.json"
         watchChanges: true
         preload: true
@@ -1575,12 +1606,6 @@ Singleton {
 
     FileView {
         id: switcherFile
-        printErrors: false
-        onSaveFailed: error => console.warn("[FileView] Cannot save " + switcherFile.path + ": " + FileViewError.toString(error))
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound)
-                console.warn("[FileView] " + switcherFile.path + ": " + FileViewError.toString(error));
-        }
         path: Quickshell.env("HOME") + "/.config/QuickSwitcher/state.json"
         watchChanges: true
         preload: true
@@ -1598,12 +1623,6 @@ Singleton {
     FileView {
         id: wallpaperDaemonFile
         path: Quickshell.env("HOME") + "/.config/hypr/wallpaper-daemon/config/current.conf"
-        printErrors: false
-        onSaveFailed: error => console.warn("[FileView] Cannot save " + wallpaperDaemonFile.path + ": " + FileViewError.toString(error))
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound)
-                console.warn("[FileView] " + wallpaperDaemonFile.path + ": " + FileViewError.toString(error));
-        }
         watchChanges: true
         preload: true
         onFileChanged: wallpaperDaemonFile.reload()
@@ -1671,12 +1690,6 @@ Singleton {
 
     FileView {
         id: appIconsFile
-        printErrors: false
-        onSaveFailed: error => console.warn("[FileView] Cannot save " + appIconsFile.path + ": " + FileViewError.toString(error))
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound)
-                console.warn("[FileView] " + appIconsFile.path + ": " + FileViewError.toString(error));
-        }
         path: Quickshell.env("HOME") + "/.config/quasar/app_icons.json"
         watchChanges: true
         preload: true
@@ -1736,6 +1749,7 @@ Singleton {
                 res.overviewLayoutMode = "windows";
 
             const app = d.appearance || {};
+            res.activeTheme = (app.theme === "liquid-glass") ? "liquid-glass" : "default";
             if (app.accentColor !== undefined) res.accentColor = app.accentColor;
             if (app.accentSource !== undefined) res.accentSource = app.accentSource;
             if (app.colorScheme !== undefined) res.colorScheme = app.colorScheme;

@@ -26,26 +26,49 @@ ApplicationWindow {
 
     // ---- model ------------------------------------------------------------
     readonly property var actions: [
-        { name: "Shut Down", icon: "power",     key: "S", accent: "#FF4A44" },
-        { name: "Restart",   icon: "restart",   key: "R", accent: "#FFA23A" },
+        { name: "Shut Down", icon: "power",     key: "",  accent: "#FF4A44" },
+        { name: "Restart",   icon: "restart",   key: "",  accent: "#FFA23A" },
         { name: "Sleep",     icon: "sleep",     key: "Z", accent: "#7AA2FF" },
         { name: "Hibernate", icon: "hibernate", key: "H", accent: "#B48CFF" },
         { name: "Lock",      icon: "lock",      key: "L", accent: "#5FD8B4" },
-        { name: "Log Out",   icon: "logout",    key: "O", accent: "#9AA6B2" }
+        { name: "Log Out",   icon: "logout",    key: "",  accent: "#9AA6B2" }
     ]
 
     property int current: 4          // Lock: the one action that costs nothing
+    property int armedAction: -1
     property bool shown: false
     property var now: new Date()
 
     readonly property color accent: actions[current].accent
 
+    Timer {
+        id: armResetTimer
+        interval: 4000
+        repeat: false
+        onTriggered: window.armedAction = -1
+    }
+
+    function isDestructive(i) {
+        return i === 0 || i === 1 || i === 5
+    }
+
     function step(delta) {
         current = (current + delta + actions.length) % actions.length
+        if (window.armedAction !== -1 && window.armedAction !== current) {
+            window.armedAction = -1
+            armResetTimer.stop()
+        }
     }
 
     function run(i) {
         current = i
+        if (window.isDestructive(i) && window.armedAction !== i) {
+            window.armedAction = i
+            armResetTimer.restart()
+            return
+        }
+        window.armedAction = -1
+        armResetTimer.stop()
         switch (i) {
         case 0: Session.powerOff(); break
         case 1: Session.reboot(); break
@@ -57,9 +80,13 @@ ApplicationWindow {
     }
 
     function runByKey(k) {
+        // Never allow instant single-key shortcuts for destructive actions (S/R/O)
+        if (k === "S" || k === "R" || k === "O" || k.length === 0)
+            return
         for (let i = 0; i < actions.length; ++i) {
             if (actions[i].key === k) {
-                run(i)
+                if (!window.isDestructive(i))
+                    run(i)
                 return
             }
         }
@@ -269,12 +296,16 @@ ApplicationWindow {
                         Rectangle {
                             id: ring
 
+                            readonly property bool isArmed: window.armedAction === slot.index
+
                             anchors.fill: parent
                             radius: width / 2
-                            color: slot.active ? Qt.rgba(slot.tone.r, slot.tone.g, slot.tone.b, 0.16)
-                                               : Qt.rgba(1, 1, 1, 0.045)
-                            border.width: slot.active ? 2 : 1
-                            border.color: slot.active ? slot.tone : Qt.rgba(1, 1, 1, 0.14)
+                            color: ring.isArmed ? Qt.rgba(slot.tone.r, slot.tone.g, slot.tone.b, 0.34)
+                                 : (slot.active ? Qt.rgba(slot.tone.r, slot.tone.g, slot.tone.b, 0.16)
+                                                : Qt.rgba(1, 1, 1, 0.045))
+                            border.width: ring.isArmed ? 3 : (slot.active ? 2 : 1)
+                            border.color: ring.isArmed ? "#FFFFFF"
+                                        : (slot.active ? slot.tone : Qt.rgba(1, 1, 1, 0.14))
 
                             Behavior on color { ColorAnimation { duration: 180 } }
                             Behavior on border.color { ColorAnimation { duration: 180 } }
@@ -310,6 +341,7 @@ ApplicationWindow {
 
                     // The shortcut, drawn as the key cap it actually is.
                     Rectangle {
+                        visible: slot.modelData.key.length > 0
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: 130
                         width: 20
@@ -333,6 +365,19 @@ ApplicationWindow {
                     }
                 }
             }
+        }
+
+        Item { width: 1; height: 22 }
+
+        Text {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: window.armedAction >= 0
+            text: window.armedAction >= 0
+                ? ("Confirm " + window.actions[window.armedAction].name + "? Click or press Enter again")
+                : ""
+            color: window.armedAction >= 0 ? window.actions[window.armedAction].accent : "#FFFFFF"
+            font.pixelSize: 13
+            font.weight: Font.DemiBold
         }
 
     }

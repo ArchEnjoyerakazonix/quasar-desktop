@@ -38,6 +38,8 @@ Singleton {
     readonly property bool followsIsland: !root.followsBar && GlobalService.barRevealed
 
     readonly property color material: {
+        if (AppearanceService.isLiquidGlass)
+            return AppearanceService.glassFillDeep;
         if (root.followsBar)
             return Qt.rgba(GlobalService.barSurfaceColour.r,
                            GlobalService.barSurfaceColour.g,
@@ -59,10 +61,14 @@ Singleton {
 
     readonly property real borderWidth: 1
 
-    readonly property color borderColour: Qt.alpha(AppearanceService.colOutlineVariant, 0.35)
+    readonly property color borderColour: AppearanceService.isLiquidGlass
+        ? AppearanceService.glassRim
+        : Qt.alpha(AppearanceService.colOutlineVariant, 0.35)
 
     /// Скругление бара, если он скруглён: карточка повторяет его, а не своё.
     function radiusOr(fallback: real): real {
+        if (AppearanceService.isLiquidGlass)
+            return Math.max(fallback, 20);
         return (root.followsBar && GlobalService.barSurfaceRadius > 0)
             ? GlobalService.barSurfaceRadius : fallback;
     }

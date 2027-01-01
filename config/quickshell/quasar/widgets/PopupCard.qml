@@ -381,8 +381,18 @@ PopupWindow {
 
         DotGridTexture {
             anchors.fill: parent
+            visible: !AppearanceService.isLiquidGlass
             dotSpacing: 16
             dotOpacity: AppearanceService.dotOpacityCard
+        }
+
+        LiquidGlassOverlay {
+            topLeftRadius: card.topLeftRadius
+            topRightRadius: card.topRightRadius
+            bottomLeftRadius: card.bottomLeftRadius
+            bottomRightRadius: card.bottomRightRadius
+            sheenOpacity: 0.14
+            showBorder: false
         }
 
         // Полосок, закрывавших обводку вдоль стыка, тоже нет: обводка теперь
