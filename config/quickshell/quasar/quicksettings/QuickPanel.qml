@@ -257,6 +257,7 @@ Scope {
     function refreshOptionalState(): void {
         airplaneQuery.running = true;
         recordQuery.running = true;
+        PowerProfileService.refresh();
     }
 
     Process {
