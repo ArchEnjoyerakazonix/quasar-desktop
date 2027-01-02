@@ -1026,13 +1026,13 @@ Flickable {
                     Repeater {
                         model: [
                             { name: "Black Hole", file: "acheron_black_hole.jpg" },
-                            { name: "Ranger",     file: "galaxy_ranger_acheron.jpg" },
+                            { name: "Raiden",     file: "acheron_raiden_mei.jpg" },
                             { name: "Pagoda",     file: "crimson_pagoda.jpg" },
                             { name: "Guts Rain",  file: "guts_rain_manga.jpg" }
                         ]
                         delegate: Rectangle {
                             required property var modelData
-                            readonly property string imgPath: Quickshell.env("HOME") + "/.config/quickshell/quasar/leftcenter/card-backgrounds/" + modelData.file
+                            readonly property string imgPath: "file://" + Quickshell.env("HOME") + "/.config/quickshell/quasar/leftcenter/card-backgrounds/" + modelData.file
                             readonly property bool selected: root.cardImage === imgPath
                             Layout.fillWidth: true
                             implicitHeight: 36
@@ -1047,7 +1047,7 @@ Flickable {
                                 id: thumbImg
                                 anchors.fill: parent
                                 anchors.margins: 1
-                                source: "file://" + parent.imgPath
+                                source: parent.imgPath
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
                             }
