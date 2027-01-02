@@ -3,19 +3,16 @@
 A personal Hyprland and Quickshell desktop for Arch Linux, with a custom control center, app launcher, wallpaper controls, and an AI companion that lives on your desktop.
 
 <p align="center">
-  <img width="100%" alt="Quasar Desktop" src="https://github.com/user-attachments/assets/29134064-b661-4990-9fcf-cb7b14685b9b" />
+  <img width="100%" alt="Quasar Desktop — Liquid Glass Bar & QuickPanel" src="docs/screenshots/liquid-glass-quickpanel.png" />
 </p>
 
 <p align="center">
-  <img width="62%" alt="Quasar Control Center" src="https://github.com/user-attachments/assets/2c1b4c4c-637d-4de4-a6c0-38f8f8116b41" />
-  <img width="35%" alt="Quasar Desktop App" src="https://github.com/user-attachments/assets/27e58bf7-aab2-4ba1-a602-6489aed8a723" />
+  <img width="49%" alt="Quasar Control Center — Liquid Glass Themes" src="docs/screenshots/liquid-glass-control-center.png" />
+  <img width="49%" alt="Quasar Companion Card — Anime Backdrop & Gallery" src="docs/screenshots/liquid-glass-companion.png" />
 </p>
 
 <p align="center">
-  <img width="23%" alt="Quasar Panel 1" src="https://github.com/user-attachments/assets/5003b9d1-5f55-43fa-9ad9-5320526edab2" />
-  <img width="23%" alt="Quasar Panel 2" src="https://github.com/user-attachments/assets/7b95152d-a4d6-4e30-ac37-5a332e54c01a" />
-  <img width="23%" alt="Quasar Panel 3" src="https://github.com/user-attachments/assets/e9648872-603c-433c-a8df-7cd079342d48" />
-  <img width="23%" alt="Quasar Panel 4" src="https://github.com/user-attachments/assets/e8c6dca3-d8f8-4a35-bbae-f4ef45d58283" />
+  <img width="100%" alt="Quasar Wallpaper Switcher — Liquid Glass" src="docs/screenshots/liquid-glass-wallpaper-switcher.png" />
 </p>
 
 Quasar brings desktop controls, chat, character avatars and integrations into one workspace. It is an early release: the installer and a graphical session have been tested in an Arch virtual machine, but different hardware and service providers still need testing.
