@@ -24,7 +24,9 @@ Scope {
 
     readonly property int weldFillet: 16
     readonly property int weldOverlap: Math.ceil(GlobalService.barSurfaceBorder) + 2
-    readonly property bool welded: GlobalService.barSurfaceVisible && !root.barIsVertical
+    readonly property bool welded: GlobalService.barSurfaceVisible
+                                   && !root.barIsVertical
+                                   && !AppearanceService.isLiquidGlass
     readonly property color weldColour: Qt.rgba(GlobalService.barSurfaceColour.r,
                                                 GlobalService.barSurfaceColour.g,
                                                 GlobalService.barSurfaceColour.b,
@@ -198,6 +200,7 @@ Scope {
             topLeftRadius:     (root.welded && !root.barIsBottom) ? 0 : card.radius
             topRightRadius:    (root.welded && !root.barIsBottom) ? 0 : card.radius
             bottomLeftRadius:  (root.welded && root.barIsBottom)  ? 0 : card.radius
+            bottomRightRadius: (root.welded && root.barIsBottom)  ? 0 : card.radius
 
             LiquidGlassOverlay {
                 topLeftRadius: card.topLeftRadius
@@ -207,7 +210,6 @@ Scope {
                 sheenOpacity: 0.14
                 showBorder: false
             }
-            bottomRightRadius: (root.welded && root.barIsBottom)  ? 0 : card.radius
 
             color: BarSurface.material
             border.width: 0
