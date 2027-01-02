@@ -1,0 +1,12 @@
+[Unit]
+Description=Quasar Battery Guard (15% Power Saver, 5% Critical Alert, 3% Safe Suspend)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/quasar-battery-guard
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

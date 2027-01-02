@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Quasar Battery Guard:
+#   <= 15% (discharging): notify + switch to power-saver
+#   <=  5% (discharging): critical urgent notification
+#   <=  3% (discharging): suspend to RAM to preserve open session before power-off
+
+set -u
+
+BAT="$(upower -e 2>/dev/null | grep -m1 'BAT')"
+[ -n "$BAT" ] || exit 0
+
+warned_15=0
+warned_5=0
+suspended_3=0
+prev_state=""
+
+while true; do
+    info="$(upower -i "$BAT" 2>/dev/null)" || { sleep 15; continue; }
+    pct="$(awk '/percentage:/ { gsub("%","",$2); print int($2); exit }' <<< "$info")"
+    state="$(awk '/state:/ { print $2; exit }' <<< "$info")"
+
+    [ -n "${pct:-}" ] || { sleep 15; continue; }
+
+    # Reset alerts once plugged in / charging or recovered above thresholds
+    if [ "$state" != "discharging" ]; then
+        if [ "$prev_state" = "discharging" ] && [ "$warned_15" -eq 1 ]; then
+            notify-send -a "Battery" -u low -i battery-good-charging \
+                "Зарядка подключена (${pct}%)" "Можно вернуть режим Balanced / Performance."
+        fi
+        warned_15=0
+        warned_5=0
+        suspended_3=0
+        prev_state="$state"
+        sleep 15
+        continue
+    fi
+
+    prev_state="$state"
+
+    if [ "$pct" -le 3 ] && [ "$suspended_3" -eq 0 ]; then
+        suspended_3=1
+        notify-send -a "Battery" -u critical -t 0 -i battery-empty \
+            "Батарея ${pct}% — переход в спящий режим" \
+            "Сессия сохраняется в памяти. Подключи зарядку и разбуди ноутбук."
+        sleep 3
+        # Recheck in case charger was plugged in during the 3s grace period
+        now_state="$(upower -i "$BAT" 2>/dev/null | awk '/state:/ { print $2; exit }')"
+        if [ "$now_state" = "discharging" ]; then
+            systemctl suspend
+        fi
+    elif [ "$pct" -le 5 ] && [ "$warned_5" -eq 0 ]; then
+        warned_5=1
+        warned_15=1
+        powerprofilesctl set power-saver 2>/dev/null || true
+        notify-send -a "Battery" -u critical -t 0 -i battery-caution \
+            "Критически низкий заряд: ${pct}%!" \
+            "Срочно подключи зарядку! На 3% ноутбук сам уснёт, чтобы сохранить все окна."
+    elif [ "$pct" -le 15 ] && [ "$warned_15" -eq 0 ]; then
+        warned_15=1
+        powerprofilesctl set power-saver 2>/dev/null || true
+        notify-send -a "Battery" -u normal -i battery-low \
+            "Низкий заряд: ${pct}% — Power Saver" \
+            "Включён режим энергосбережения (Power Saver)."
+    elif [ "$pct" -gt 18 ]; then
+        warned_15=0
+        warned_5=0
+        suspended_3=0
+    fi
+
+    sleep 15
+done
