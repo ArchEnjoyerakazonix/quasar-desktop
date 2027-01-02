@@ -1026,26 +1026,25 @@ Flickable {
                     Repeater {
                         model: [
                             { name: "Black Hole", file: "acheron_black_hole.jpg" },
-                            { name: "Lotus",      file: "acheron_crimson_lotus.jpg" },
-                            { name: "Red Form",   file: "acheron_red_form.jpg" },
-                            { name: "Raiden",     file: "acheron_raiden_mei.jpg" },
                             { name: "Ranger",     file: "galaxy_ranger_acheron.jpg" },
                             { name: "Pagoda",     file: "crimson_pagoda.jpg" },
                             { name: "Guts Rain",  file: "guts_rain_manga.jpg" }
                         ]
                         delegate: Rectangle {
                             required property var modelData
-                            readonly property string imgPath: Quickshell.env("HOME") + "/.local/share/chibi-pet/card-backgrounds/" + modelData.file
+                            readonly property string imgPath: Quickshell.env("HOME") + "/.config/quickshell/quasar/leftcenter/card-backgrounds/" + modelData.file
                             readonly property bool selected: root.cardImage === imgPath
                             Layout.fillWidth: true
                             implicitHeight: 36
                             radius: 6
                             clip: true
+                            visible: thumbImg.status !== Image.Error
                             color: Qt.rgba(0.1, 0.12, 0.16, 0.8)
                             border.width: selected ? 2 : 1
                             border.color: selected ? AppearanceService.accentColor : Qt.rgba(1, 1, 1, 0.18)
 
                             Image {
+                                id: thumbImg
                                 anchors.fill: parent
                                 anchors.margins: 1
                                 source: "file://" + parent.imgPath
