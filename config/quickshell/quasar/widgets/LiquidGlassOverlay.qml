@@ -40,24 +40,23 @@ Item {
         border.color: root.rimColor
     }
 
-    // Luminous top refraction sheen (upper 45% of surface)
+    // Luminous top refraction sheen — full-height matched geometry so curves ALWAYS align
+    // with the parent pill/card and never poke out past rounded borders.
     Rectangle {
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: Math.max(10, Math.round(parent.height * 0.46))
-        radius: root.radius
-        topLeftRadius: root.topLeftRadius
-        topRightRadius: root.topRightRadius
-        bottomLeftRadius: 0
-        bottomRightRadius: 0
-        clip: true
+        anchors.fill: parent
+        anchors.margins: 1
+        radius: Math.max(0, root.radius - 1)
+        topLeftRadius: Math.max(0, root.topLeftRadius - 1)
+        topRightRadius: Math.max(0, root.topRightRadius - 1)
+        bottomLeftRadius: Math.max(0, root.bottomLeftRadius - 1)
+        bottomRightRadius: Math.max(0, root.bottomRightRadius - 1)
 
         gradient: Gradient {
             orientation: Gradient.Vertical
-            GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, root.sheenOpacity) }
-            GradientStop { position: 0.55; color: Qt.rgba(1, 1, 1, root.sheenOpacity * 0.22) }
-            GradientStop { position: 1.0; color: "transparent" }
+            GradientStop { position: 0.00; color: Qt.rgba(1, 1, 1, root.sheenOpacity) }
+            GradientStop { position: 0.25; color: Qt.rgba(1, 1, 1, root.sheenOpacity * 0.22) }
+            GradientStop { position: 0.48; color: "transparent" }
+            GradientStop { position: 1.00; color: "transparent" }
         }
     }
 
