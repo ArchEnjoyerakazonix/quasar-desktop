@@ -84,8 +84,6 @@ Flickable {
     property string selectedVoice: ""
     property var voiceOptions: []
     property bool openaiKeyConfigured: false
-    property bool geminiKeyConfigured: false
-    property bool voiceSettingsLoaded: false
     property bool showVoiceKey: false
     property bool customHasKey: false
     property bool agentBusy: false
@@ -130,12 +128,6 @@ Flickable {
     }
     FileView {
         id: cardSettingsFile
-        printErrors: false
-        onSaveFailed: error => console.warn("[FileView] Cannot save " + cardSettingsFile.path + ": " + FileViewError.toString(error))
-        onLoadFailed: error => {
-            if (error !== FileViewError.FileNotFound)
-                console.warn("[FileView] " + cardSettingsFile.path + ": " + FileViewError.toString(error));
-        }
         path: Quickshell.env("HOME") + "/.config/quickshell/quasar/companion-card.json"
         preload: true
         onLoaded: {
@@ -512,8 +504,6 @@ Flickable {
                         root.voiceOptions = root.classifyVoices(result.voices || [], result.provider);
                     }
                     root.openaiKeyConfigured = Boolean(result.key_configured);
-                    root.geminiKeyConfigured = Boolean(result.gemini_key_configured);
-                    root.voiceSettingsLoaded = true;
                     if (result.custom) {
                         customVoiceUrl.text = result.custom.url || "";
                         customVoiceModel.text = result.custom.model || "";
@@ -608,7 +598,7 @@ Flickable {
         property bool toSpawn: false
         command: toSpawn
             ? ["bash", "-c", "systemctl --user start chibi-pet 2>/dev/null || nohup qs -c chibi-pet </dev/null >/dev/null 2>&1 &"]
-            : ["bash", "-c", "systemctl --user stop chibi-pet 2>/dev/null || true; qs -c chibi-pet kill 2>/dev/null || true"]
+            : ["bash", "-c", "systemctl --user stop chibi-pet 2>/dev/null; pkill -f 'qs -c chibi-pet' 2>/dev/null"]
         onExited: {
             checkSpawnTimer.restart();
             refreshAfterChange.restart();
@@ -617,17 +607,9 @@ Flickable {
 
     Process {
         id: checkSpawnProc
-        property bool found: false
-        command: ["qs", "-c", "chibi-pet", "list", "--json"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                try { const instances = JSON.parse(text); checkSpawnProc.found = Array.isArray(instances) && instances.length > 0; }
-                catch (e) { checkSpawnProc.found = false; }
-            }
-        }
-        onStarted: found = false
+        command: ["bash", "-c", "pgrep -f 'qs -c chibi-pet' >/dev/null"]
         onExited: code => {
-            root.petSpawned = code === 0 && found;
+            root.petSpawned = (code === 0);
             if (root.petSpawned && root.active && !screenShareSyncProc.running)
                 screenShareSyncProc.running = true;
         }
@@ -1036,6 +1018,53 @@ Flickable {
                         onClicked: { root.cardImage = ""; root.saveCardSettings(); }
                     }
                 }
+                GridLayout {
+                    Layout.fillWidth: true
+                    columns: 4
+                    columnSpacing: 4
+                    rowSpacing: 4
+                    Repeater {
+                        model: [
+                            { name: "Black Hole", file: "acheron_black_hole.jpg" },
+                            { name: "Lotus",      file: "acheron_crimson_lotus.jpg" },
+                            { name: "Red Form",   file: "acheron_red_form.jpg" },
+                            { name: "Raiden",     file: "acheron_raiden_mei.jpg" },
+                            { name: "Ranger",     file: "galaxy_ranger_acheron.jpg" },
+                            { name: "Pagoda",     file: "crimson_pagoda.jpg" },
+                            { name: "Guts Rain",  file: "guts_rain_manga.jpg" }
+                        ]
+                        delegate: Rectangle {
+                            required property var modelData
+                            readonly property string imgPath: Quickshell.env("HOME") + "/.local/share/chibi-pet/card-backgrounds/" + modelData.file
+                            readonly property bool selected: root.cardImage === imgPath
+                            Layout.fillWidth: true
+                            implicitHeight: 36
+                            radius: 6
+                            clip: true
+                            color: Qt.rgba(0.1, 0.12, 0.16, 0.8)
+                            border.width: selected ? 2 : 1
+                            border.color: selected ? AppearanceService.accentColor : Qt.rgba(1, 1, 1, 0.18)
+
+                            Image {
+                                anchors.fill: parent
+                                anchors.margins: 1
+                                source: "file://" + parent.imgPath
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    root.cardImage = parent.imgPath;
+                                    if (root.cardImageOpacity < 50) root.cardImageOpacity = 78;
+                                    root.saveCardSettings();
+                                }
+                            }
+                            ToolTip.visible: false
+                        }
+                    }
+                }
                 Caption {
                     Layout.fillWidth: true
                     visible: root.cardImage.length > 0
@@ -1360,11 +1389,8 @@ Flickable {
                 }
                 Caption {
                     visible: root.currentAgent.length > 0
-                    text: root.currentAgentDetails && !root.currentAgentDetails.available
-                        ? LocaleService.t("chibi.unavailable", "Unavailable")
-                        : LocaleService.t("chibi.active", "Active")
-                    color: root.currentAgentDetails && !root.currentAgentDetails.available
-                        ? AppearanceService.colOnSurfaceVariant : AppearanceService.colPrimary
+                    text: LocaleService.t("chibi.active", "Active")
+                    color: AppearanceService.colPrimary
                 }
                 MaterialSymbol {
                     text: root.backendExpanded ? "expand_less" : "expand_more"
@@ -1441,7 +1467,7 @@ Flickable {
                         }
                         Caption {
                             visible: text.length > 0
-                            text: agentButton.selected && !agentButton.modelData.available ? LocaleService.t("chibi.unavailable", "Unavailable") : agentButton.selected ? LocaleService.t("chibi.active", "Active") : agentButton.modelData.id === root.defaultAgent ? LocaleService.t("chibi.default", "Default") : ""
+                            text: agentButton.selected ? LocaleService.t("chibi.active", "Active") : agentButton.modelData.id === root.defaultAgent ? LocaleService.t("chibi.default", "Default") : ""
                         }
                     }
                 }
@@ -1707,10 +1733,8 @@ Flickable {
                 }
                 Caption {
                     visible: root.selectedVoice.length > 0
-                    text: root.voiceSettingsLoaded && ((root.voiceProvider === "gemini" && !root.geminiKeyConfigured) || (root.voiceProvider === "openai" && !root.openaiKeyConfigured))
-                        ? "API key required" : "Selected"
-                    color: root.voiceSettingsLoaded && ((root.voiceProvider === "gemini" && !root.geminiKeyConfigured) || (root.voiceProvider === "openai" && !root.openaiKeyConfigured))
-                        ? AppearanceService.colOnSurfaceVariant : AppearanceService.colPrimary
+                    text: LocaleService.t("chibi.active", "Active")
+                    color: AppearanceService.colPrimary
                 }
                 MaterialSymbol {
                     text: root.voiceExpanded ? "expand_less" : "expand_more"
@@ -1929,45 +1953,6 @@ Flickable {
                 Layout.fillWidth: true
                 visible: root.voiceProvider === "openai"
                 text: root.openaiKeyConfigured ? LocaleService.t("chibi.openai_key_configured", "OpenAI API key configured") : LocaleService.t("chibi.openai_key_required", "OpenAI API key required")
-            }
-
-            Caption {
-                Layout.fillWidth: true
-                visible: root.voiceProvider === "gemini"
-                text: root.geminiKeyConfigured ? "Gemini API key configured" : "Gemini API key required"
-            }
-            PanelButton {
-                Layout.fillWidth: true
-                objectName: "chibi-gemini-key-toggle"
-                visible: root.voiceProvider === "gemini"
-                text: root.showVoiceKey ? "Close key settings" : (root.geminiKeyConfigured ? "Change API key" : "Set API key")
-                onClicked: root.showVoiceKey = !root.showVoiceKey
-            }
-            RowLayout {
-                Layout.fillWidth: true
-                visible: root.voiceProvider === "gemini" && root.showVoiceKey
-                ChibiPathField {
-                    id: geminiKeyInput
-                    objectName: "chibi-gemini-key-input"
-                    Layout.fillWidth: true
-                    echoMode: TextInput.Password
-                    placeholderText: "Gemini API key"
-                    Accessible.name: "Gemini API key"
-                }
-                PanelButton {
-                    objectName: "chibi-gemini-key-save"
-                    text: LocaleService.t("chibi.save", "Save")
-                    enabled: geminiKeyInput.text.trim().length > 0 && !voiceSettingsProc.running
-                    onClicked: {
-                        voiceSettingsProc.saving = false;
-                        voiceSettingsProc.backend = root.currentAgent;
-                        voiceSettingsProc.keyInput = geminiKeyInput.text.trim();
-                        geminiKeyInput.text = "";
-                        root.showVoiceKey = false;
-                        voiceSettingsProc.command = ["python3", root.petDirectory + "/voice/voice_settings.py", "set-gemini-key", root.currentAgent];
-                        voiceSettingsProc.running = true;
-                    }
-                }
             }
 
             PanelButton {

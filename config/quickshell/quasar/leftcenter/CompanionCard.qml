@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
@@ -76,16 +77,51 @@ Rectangle {
         GradientStop { position: 1; color: AppearanceService.colSurfaceContainerLow }
     }
 
+    Rectangle {
+        id: bgMask
+        anchors.fill: parent
+        anchors.margins: 1
+        radius: Math.max(0, frame.radius - 1)
+        color: "#ffffff"
+        antialiasing: true
+        layer.enabled: true
+        visible: false
+    }
+
     Image {
         id: backgroundArt
         anchors.fill: parent
         anchors.margins: 1
         source: frame.backgroundImage
         fillMode: frame.imageFit === "fit" ? Image.PreserveAspectFit : frame.imageFit === "stretch" ? Image.Stretch : Image.PreserveAspectCrop
-        opacity: frame.imageOpacity / 100
         asynchronous: true
         cache: false
-        visible: source.toString().length > 0 && status === Image.Ready
+        layer.enabled: true
+        visible: false
+    }
+
+    MultiEffect {
+        id: backgroundArtMasked
+        anchors.fill: parent
+        anchors.margins: 1
+        source: backgroundArt
+        maskEnabled: true
+        maskSource: bgMask
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1.0
+        opacity: frame.imageOpacity / 100
+        visible: backgroundArt.source.toString().length > 0 && backgroundArt.status === Image.Ready
+    }
+
+    // Crisp outer border overlay so rounded frame always sits cleanly above background art
+    Rectangle {
+        anchors.fill: parent
+        z: 10
+        color: "transparent"
+        radius: frame.radius
+        border.width: 1
+        border.color: Qt.alpha(frame.accent, 0.42 * frame.borderStrength / 100)
+        antialiasing: true
     }
 
     Shape {

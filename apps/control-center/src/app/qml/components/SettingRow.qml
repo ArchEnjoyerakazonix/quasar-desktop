@@ -176,6 +176,7 @@ AbstractButton {
         RowLayout {
             id: trailingRow
             spacing: 10
+            Layout.rightMargin: row.showChevron ? 0 : 14
             Layout.alignment: Qt.AlignVCenter
         }
 
@@ -184,7 +185,7 @@ AbstractButton {
             name: "chevron-right"
             color: Theme.onSurfaceVariantColor
             size: 16
-            Layout.rightMargin: 10
+            Layout.rightMargin: 14
             Layout.alignment: Qt.AlignVCenter
         }
     }
